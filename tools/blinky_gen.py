@@ -245,9 +245,20 @@ LIS = opt("li_struct.json")            # structural (line, source) codes from .r
 GROUP = collections.defaultdict(set)        # line -> every position any known source code of it uses
 for key, bits_ in (LIS or {}).items():
     GROUP[int(key.split("|")[0])] |= {(df, db) for df, db, v in bits_}
+# PNR_HORIZ: a horizontal direct link (line k <- LE_BUFFER@+-1,0_Ib) with a measured fuzz/row_horiz_<x>.json code
+# uses that code instead of li_struct's, whose horizontal entries carry (-16,2)(-15,3)(8,0)(15,17), never set by
+# Quartus for these hops (checked on the natiso builds 37 -> 38, 2026-11-30)
+_HZ = {}
+if os.environ.get("PNR_HORIZ"):
+    import glob as _glob
+    for f_ in _glob.glob(R + "/fuzz/row_horiz_*.json"):
+        for e in json.load(open(f_)):
+            c_ = e["chain"]
+            if e.get("validated") and len(c_) == 2 and e["phase"] is None:
+                _HZ[(e["x"], f"{c_[1][3]}|LE_BUFFER@{c_[0][1]},{c_[0][2]}_I{c_[0][3]}")] = [[df, db, 1] for df, db in e["bits"]]
 for (x, y) in used_labs:
     for k, src_ in labline[(x, y)].items():
-        for df, db, v in (LIS or {}).get(f"{k}|{src_}", []):   # codes may reach into the neighbouring rows
+        for df, db, v in _HZ.get((x, f"{k}|{src_}")) or (LIS or {}).get(f"{k}|{src_}", []):   # codes may reach into the neighbouring rows
             model.pop(absbit(x, y, df, db), None)
             put(absbit(x, y, df, db), v, "LI-S")
 
@@ -287,6 +298,8 @@ for a, b in pips:
 import glob as _glob
 COLV = [e for f_ in _glob.glob(R + "/fuzz/col_vert_*.json") for e in json.load(open(f_))
         if not (os.environ.get("PNR_VALIDATED_ONLY") and e.get("validated") is False)]
+if os.environ.get("PNR_HORIZ"):        # horizontal hops (tools/row_horiz.py), validated only; same chain format
+    COLV += [e for f_ in _glob.glob(R + "/fuzz/row_horiz_*.json") for e in json.load(open(f_)) if e.get("validated")]
 _into = collections.defaultdict(list)
 for a, b in pips:
     _into[b].append(a)
@@ -311,6 +324,13 @@ for b in list(_into):
                 model.pop(absbit(x, y, df, db), None)
                 put(absbit(x, y, df, db), 1, "COLV")
 
+# measured clock-tree tables are exact for their LAB set: they win over LAB-relative rules (e.g. FEAT (18,30) of a
+# column-37 LAB lands in the spine frames 1836..1837 between columns 37 and 38, where it does not apply)
+if TREE:
+    for _k, _t in TREE.items():
+        for e in _t:
+            if e[0] == "cram" and model.get(tuple(e[1:4]), (None,))[0] != e[4]:
+                model[tuple(e[1:4])] = (e[4], "CLOCK-tree")
 # ---- check, assemble, residual
 score = collections.Counter()
 wrongs = collections.defaultdict(list)

@@ -661,3 +661,50 @@ our own routing clocks every FF from BLK_CLK_BUF).
   * Unvalidated single-row entries (14), not used by validated-only builds:
     19/8/12, 2/0/12, 27/10/11, 27/10/0, 17/6/11, 17/6/13, 19/7/3, 17/7/3, 8/14/13, 14/5/1, 21/8/12, 12/15/11,
     6/14/13, 23/8/12 (buffer/C4/line indices).
+
+## Horizontal hops, columns 37/38/39 (2026-11-30) — tools/row_horiz.py, row_horiz_accept.py
+- Method = column-38 natiso, generalised (tools/row_horiz.py, work/rhn_<xs>_<ys>_<xd>_<yd>_<sn>/): source FF at
+  (xs, y, sn+1) -> dest LUT (xd, y, N0).datab + dummy load in the source LAB; base = dest input tied off, every route
+  pinned by the natural .rcf. Diff window spans both columns' frames; code relative to (CB[xd], dest row). Default
+  fitter only (no QFAST; results carry "qfast").
+- Pilot (56 specimens, rows 30/31, 4 source slots): ADJACENT LABs ALWAYS use direct links
+  (LE_BUFFER(+-1,0) -> LOCAL_INTERCONNECT), never R4. R4 appears only from 2+ columns away (36/35/40 -> 38:
+  LE_BUFFER -> R4 -> line); those R4 chains vary per row and slot (few repeats), not yet accepted.
+- Direct-link codes are just the 2 dest line-select bits: into 38 from the left (-19,a)+(-17,b) (= li_struct's
+  first two bits), into 37 from the right (13,a)+(15,b). No source-side bit.
+- li_struct.json's horizontal entries carry 3-4 more bits (-16,2)(-15,3)(8,0)(15,17); Quartus never sets them in any
+  natural 37->38 build (nat and base checked) -> artefacts of that experiment. With PNR_HORIZ, blinky_gen uses the
+  measured row_horiz code for such a (line, source) instead.
+- Acceptance (tools/row_horiz_accept.py XD -> fuzz/row_horiz_<XD>.json): natiso_accept rules keyed by absolute
+  source column; LOO tolerates bits that are row-common artefacts (>= 40 % of that row's results), needed for the
+  column-37 artefact (23,-2)+(25,-1) which is absent at row 29 only. R4 chains also need a non-line-select bit.
+  Data: rows 28..32 (both parities, incl. 30/31/32), 16 source slots, 37<->38: 192 results.
+  Accepted: into 38 from 37: 11 hops; into 37 from 38: 13 hops (all phase-free, all 5 rows). Rejected 8 for
+  "unexplained local residue" (the dt line moves at row 29 etc.; conservative).
+- pnr.py: PNR_HORIZ=1 (default off) loads validated row_horiz entries into CHAINS/REACH and drops li_struct
+  horizontal options; PNR_HORIZ_ONLY="xs,xd,buf,line;..." restricts them. PNR_CLKLINE="x,y:i;.." sets a LAB's clock
+  line (default I5) - needed because Quartus's tree builds do not always use I5 (lset 37:32 used I3).
+  blinky_gen.py: PNR_HORIZ adds row_horiz entries to COLV; measured TREE tables are now re-applied last (they win
+  over LAB-relative rules; prior builds had no such conflicts, so they are unchanged).
+- Clock trees outside column 38: clk_rows.py lset "x:y,.." (set vote over LABs of several columns). The vote
+  drops pin-independent clock bits, and column-37 LAB rules land in the spine frames 1836/1837 between columns
+  37 and 38 (FEAT (18,30) "BLK_CLK_BUF_I0" clears (1837, row db 30), Quartus keeps 1; LABCLK-like (1836,..)=0 is
+  missed). tools/tree_gap.py adds, for the tree's own LAB set, the Quartus tree build's values in frames 1836/1837
+  where our rbf differs (table "R8_gap_frames"). (Frames 1833..1835 are column 37's own frames df 14..16 - not spine.)
+  Check: all frames 1210/1212/1216/1835..1837 of the final rbfs equal the Quartus tree build of the same LABs+lines.
+- Board tests (PNR_HORIZ=1 PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=99 (no vertical chains) PNR_NO_IO_RESERVE=1):
+  * work/pnr_hzA_open.rbf: work/pnr/hz_in.v, prescaler (17-bit a + 6-bit b, one carry chain each) entirely in
+    (37,32)/(37,31) (only dedicated carry between them), b[5] (37,31 N12) -> ONE hop LE_BUFFER(37,31) I12 ->
+    (38,31) line 20, code (-19,23)+(-17,23) -> LED register (38,31). TREE=clock_tree_L37x32_37x31_38x31.json,
+    PNR_CLKLINE="37,32:3". simcheck2 0 mismatches; qcheck2: Quartus routes the same hop, no difference at the hop
+    (clock area differs: Quartus clocks its own build on other lines).
+  * work/pnr_hzB_open.rbf: work/pnr/hz_out.v, prescaler in (38,32)/(38,31), b[5] -> (38,31) I15 -> (37,31) line 7
+    (13,28)+(15,28) -> r (37,31 N6) -> route-through N28 -> I29 -> (38,31) line 28 (-19,62)+(-17,62) -> LED reg.
+    TREE=clock_tree_L38x32_38x31_37x31.json (all I5). simcheck2 0; qcheck2: Quartus picks the same two hops,
+    models vs Quartus 1 bit = (1869,126,0), the known clock-pair bit (as board-proven cnt25_led0).
+  Expected each: LED0 starts off, steady ~6 Hz square wave (period 2^23 / 50 MHz = 0.168 s). hzB needs both hops;
+  interpret it after hzA (hzA FAIL + hzB FAIL -> suspect the column-37 clock first).
+- 2026-11-30 board (SRAM): pnr_hzA_open PASS and pnr_hzB_open PASS (both start off, steady ~6 Hz). Board-proven:
+  hops (37,31) I12 -> (38,31) line 20, (38,31) I15 -> (37,31) line 7, (37,31) I29 -> (38,31) line 28 (entries carry
+  "board": "PASS ..."), the column-37 clock trees with the spine-frame gap bits, PNR_CLKLINE (37,32 on I3), and the
+  column-37 carry chain across rows 32 -> 31. First open-flow logic outside column 38.

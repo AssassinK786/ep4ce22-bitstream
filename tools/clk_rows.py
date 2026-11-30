@@ -7,7 +7,12 @@ import os, sys, json, subprocess, concurrent.futures as cf
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, R + "/tools")
 from fuzz_vote import FF, vote
-MODE, X, ROWS = sys.argv[1], int(sys.argv[2]), [int(v) for v in sys.argv[3].split(",")]
+MODE = sys.argv[1]
+if MODE == "lset":                 # lset "37:31,38:31,..." : set tree over LABs in several columns
+    X, ROWS = 0, []
+    LABS = [tuple(map(int, v.split(":"))) for v in sys.argv[2].split(",")]
+else:
+    X, ROWS = int(sys.argv[2]), [int(v) for v in sys.argv[3].split(",")]
 OUT = R + f"/fuzz/clock_rows_{X}.json"
 
 
@@ -46,18 +51,20 @@ elif MODE == "tree":
     print(name, len(union), "entries")
 
 
-def set_tree(rows_):
+def set_tree(rows_, labs=None):
     """Clock tree of a LAB set (one FF per row, chained), by vote; writes fuzz/clock_tree_<X>_<rows>.json."""
     tags = []
     for pin in ("R8", "E1", "J15"):
-        tag = f"tree_s{X}_" + "_".join(map(str, rows_)) + f"_{pin}"; d = f"{R}/work/vt_{tag}"
+        labs = labs or [(X, y) for y in rows_]
+        lname = ("_".join(map(str, rows_)) if X else "L" + "_".join(f"{a}x{b}" for a, b in labs))
+        tag = f"tree_s{X}_{lname}_{pin}"; d = f"{R}/work/vt_{tag}"
         os.makedirs(d, exist_ok=True)
         v = ["module top(input clk, input a, output y);"] + [f"  wire q{i};" for i in range(len(rows_))]
         q = [f"set_location_assignment PIN_{pin} -to clk", "set_location_assignment PIN_M1 -to a", "set_location_assignment PIN_A15 -to y"]
         prev = "a"
-        for i, y in enumerate(rows_):
+        for i, (xx, y) in enumerate(labs):
             v.append("  " + FF.format(n=f"r{i}", c="clk", d=prev, q=f"q{i}")); prev = f"q{i}"
-            q.append(f"set_location_assignment FF_X{X}_Y{y}_N1 -to r{i}")
+            q.append(f"set_location_assignment FF_X{xx}_Y{y}_N1 -to r{i}")
         v += [f"  assign y = {prev};", "endmodule"]
         open(d + "/top.v", "w").write("\n".join(v) + "\n"); open(d + "/extra.qsf", "w").write("\n".join(q) + "\n")
         if not os.path.exists(d + "/top.rbf"):
@@ -65,10 +72,12 @@ def set_tree(rows_):
             subprocess.run(["rm", "-rf", f"{d}/db", f"{d}/incremental_db", f"{d}/top.sof"])
         tags.append(tag)
     t = vote(*tags)
-    name = f"clock_tree_{X}_" + "_".join(map(str, rows_)) + ".json"
+    name = f"clock_tree_{X}_{lname}.json" if X else f"clock_tree_{lname}.json"
     json.dump({"R8_set": t}, open(R + "/fuzz/" + name, "w"), indent=0)
     print(name, "cram", sum(e[0] == "cram" for e in t), "periph", sum(e[0] == "periph" for e in t))
 
 
 if MODE == "set":
     set_tree(ROWS)
+elif MODE == "lset":
+    set_tree([], LABS)

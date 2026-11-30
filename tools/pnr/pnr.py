@@ -34,11 +34,22 @@ for _r in (json.load(open(_wc)) if os.path.exists(_wc) else []):
         CHAINS[(_r[0][1], _r[0][2], _r[0][3])].append(_r)
 import glob as _glob                       # vertical column chains (tools/col_vert.py), expanded per row phase
 _LEGAL = {tuple(map(int, l.split())) for l in open(os.path.join(R, "work", "grid", "legal.txt"))}
-for _f in _glob.glob(os.path.join(R, "fuzz", "col_vert_*.json")):
+# PNR_HORIZ=1 (default off): also horizontal hops (tools/row_horiz.py -> fuzz/row_horiz_<dest x>.json, validated
+# entries only); PNR_HORIZ_ONLY="xs,xd,buf,..,line;..." restricts them (bisection). With PNR_HORIZ the li_struct
+# direct-link codes for horizontal sources (@+-1,0) are not offered: only the measured table is.
+HORIZ = bool(os.environ.get("PNR_HORIZ"))
+_files = [(_f, "v") for _f in _glob.glob(os.path.join(R, "fuzz", "col_vert_*.json"))]
+if HORIZ:
+    _files += [(_f, "h") for _f in _glob.glob(os.path.join(R, "fuzz", "row_horiz_*.json"))]
+for _f, _kind in _files:
     for _e in json.load(open(_f)):
         if os.environ.get("PNR_VALIDATED_ONLY") and _e.get("validated") is False:
             continue                       # single-row (unvalidated) chain codes excluded on request
-        if os.environ.get("PNR_COLV_ONLY") and [h[3] for h in _e["chain"]] not in \
+        if _kind == "h" and (_e.get("validated") is False or (os.environ.get("PNR_HORIZ_ONLY") and
+                [_e["xs"], _e["x"]] + [h[3] for h in _e["chain"]] not in
+                [[int(v) for v in c.split(",")] for c in os.environ["PNR_HORIZ_ONLY"].split(";")])):
+            continue
+        if _kind == "v" and os.environ.get("PNR_COLV_ONLY") and [h[3] for h in _e["chain"]] not in \
                 [[int(v) for v in c.split(",")] for c in os.environ["PNR_COLV_ONLY"].split(";")]:
             continue                       # bisection: only this chain (buffer,C4..,line indices)
         for _yd in range(1, 34):
@@ -51,6 +62,8 @@ REACH = collections.defaultdict(set)       # (src LAB, dst LAB) -> buffers with 
 for (_x, _y, _b), _rs in CHAINS.items():
     for _r in _rs:
         REACH[((_x, _y), (_r[-1][1], _r[-1][2]))].add(_b)
+# PNR_CLKLINE="37,32:3;..": LAB clock line per LAB (default I5) = the line Quartus used in the TREE measurement
+CLKLINE = {tuple(map(int, a.split(","))): int(b) for a, b in (t.split(":") for t in os.environ.get("PNR_CLKLINE", "").split(";") if t)}
 LED_LAB, LED_LE = (38, 31), 2           # FF N3 of LAB (38,31) drives LED0 (decoded output path)
 # measured pin paths (tools/pnr/io_probe.py): pin -> slot LE, its bits, and (inputs) the local line / LUT port
 # All pins are measured together (io_probe.py --all), so their routes don't collide: one bundle table,
@@ -487,6 +500,8 @@ def route(les, pos):
         rel = "" if (sx, sy) == lab else f"@{sx-x},{sy-y}"
         for b in (m, m + 1):
             for j in range(38):
+                if HORIZ and rel and sy == y:
+                    continue                 # horizontal source: measured table (CHAINS) only
                 if f"{j}|LE_BUFFER{rel}_I{b}" in LIS and f"LOCAL_INTERCONNECT_I{j}" in codes:
                     res = [((sx, sy, "buf", b), (net, kind)), ((lab, "line", j), net)]
                     out.append(("buf", res, [(src, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}"),
@@ -604,10 +619,11 @@ def write(name, les, pos, pm, hops, clk_net):
         if e["ff"]:
             q.append(f"set_location_assignment FF_X{x}_Y{y}_N{n+1} -to r{e['id']}")
             pips += [(f"LCCOMB_X{x}_Y{y}_N{n}", f"FF_X{x}_Y{y}_N{n+1}.d"),
-                     (f"BLK_CLK_BUF_X{x}_Y{y}_N0_I5", f"FF_X{x}_Y{y}_N{n+1}.clk")]
+                     (f"BLK_CLK_BUF_X{x}_Y{y}_N0_I{CLKLINE.get((x, y), 5)}", f"FF_X{x}_Y{y}_N{n+1}.clk")]
             labs_ff.add((x, y))
     for (x, y) in labs_ff:
-        pips.append((f"LAB_CLK_X{x}_Y{y}_N0_I5", f"BLK_CLK_BUF_X{x}_Y{y}_N0_I5"))
+        i_ = CLKLINE.get((x, y), 5)
+        pips.append((f"LAB_CLK_X{x}_Y{y}_N0_I{i_}", f"BLK_CLK_BUF_X{x}_Y{y}_N0_I{i_}"))
     open(d + "/extra.qsf", "w").write("\n".join(q) + "\n")
     open(d + "/simulation/modelsim/top.vo", "w").write("\n".join(vo) + "\n")
     json.dump(sorted(set(map(tuple, pips))), open(d + "/pips.json", "w"))
