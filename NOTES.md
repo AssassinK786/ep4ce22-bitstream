@@ -708,3 +708,37 @@ our own routing clocks every FF from BLK_CLK_BUF).
   hops (37,31) I12 -> (38,31) line 20, (38,31) I15 -> (37,31) line 7, (37,31) I29 -> (38,31) line 28 (entries carry
   "board": "PASS ..."), the column-37 clock trees with the spine-frame gap bits, PNR_CLKLINE (37,32 on I3), and the
   column-37 carry chain across rows 32 -> 31. First open-flow logic outside column 38.
+- 2-column lfsr_slow: work/pnr_lfsr2c_open.rbf (sha256 35add2768ae364eb...), work/pnr/lfsr_slow.v unchanged,
+  place work/pnr/place/pnr_lfsr2c.txt: prescaler a (37,32 N0 -> 37,31 N0), b + eb + t2 in (37,31), t2 at N12 ->
+  board-proven hop I12 -> (38,31) line 20 (the only inter-LAB net), LFSR l[6:0] in (38,31) N4..N16, LED reg N2.
+  PNR_CLKLINE="37,32:3" PNR_HORIZ=1 PNR_HORIZ_ONLY=37,38,12,20 PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=99
+  PNR_NO_IO_RESERVE=1, TREE=clock_tree_L37x32_37x31_38x31.json (same LAB set/lines as hzA; spine frames = tree build).
+  simcheck2 6000 cycles 0 mismatches; rbf.py OK. Expected: LED0 starts off, switches irregularly ~6 steps/s
+  (period 127 steps), like the board-proven pnr_lfsr_slow_v_open.
+- 38<->39 (rows 28..32, 16 slots, 160 results): accepted into 38 from 39: 8 hops, codes (13,a)+(15,b); into 39 from
+  38: 14 hops, codes (-19,a)+(-17,b) (two into lines 33/34 use (-16,a)+(-14,b)). Direct-link codes are the SAME
+  for 37->38 and 38->39 (and 38->37 and 39->38) wherever both were accepted: column-independent, depend only on
+  direction, buffer and line. Totals: fuzz/row_horiz_37.json 13, row_horiz_38.json 19, row_horiz_39.json 14 = 46.
+  Sha256 of the board-passed files: hzA 50abc7c35c227854..., hzB e903428d2d43d756....
+- work/pnr_hzC_open.rbf (sha256 559fe9aa75990d7e...): hz_in.v with the prescaler in (39,32)/(39,31), b[5] (39,31) ->
+  hop I24 -> (38,31) line 12, code (13,56)+(15,57) -> LED reg. TREE=clock_tree_L39x32_39x31_38x31.json (+1 spine
+  gap entry (1837,158)), PNR_CLKLINE="39,32:3". simcheck2 0; spine frames = tree build; qcheck2: Quartus picks the
+  same hop; 7 differing bits, all clock (1837 row 32, (1841,96)) because Quartus clocks its own build of (39,32) on
+  I5. Expected: LED0 starts off, steady ~6 Hz.
+- R4: not decoded yet. Natural R4 use needs sources 2+ columns away; pilot chains (36/35/40 -> 38) mostly differ
+  per row/slot, so they need a larger per-chain specimen set (or forcing by .rcf).
+- 2026-11-30 board: pnr_hzC_open (559fe9aa) PASS (hop (39,31) I24 -> (38,31) line 12 and tree L39x32_39x31_38x31 board-proven). pnr_lfsr2c_open (35add276) FAIL: LED0 does not blink; hzA reloaded after it still PASS.
+- lfsr2c FAIL (LED0 steady OFF) diagnosis: the XNOR LFSR's all-zero power-up state is valid (it steps to 1), so OFF
+  = the LFSR never steps = t2 never fires. Cause, found by qcheck2 (Quartus refuses the netlist, Error 14038 "LUT_MASK
+  dependent on unconnected input ports"): pnr gave the FIRST LE of carry chain b ((37,31) N14, b[0]) its own FF
+  on datac (mask 5AA0 = dataa + datac). pnr allowed datac for arith LE i==0; hzA/hzB had the same chain start on
+  dataa/datab (6688) and passed. Not the horizontal hop (same hop, same tree as hzA). The same datac-on-chain-start
+  is in pnr_chD (board FAIL, blamed on chain D's driver bits) and NOT in chD2 (PASS). So chain D's code
+  (LE(0,-1,I19)->C4(0,0,8)->line 4) is probably fine; re-test it with a fixed build before re-validating.
+  Also in pnr_pu_rot / pnr_pu_rot_s (not board-tested here).
+- Fix: pnr.py arithmetic LEs use dataa/datab only (PNR_ARITH_DATAC=1 restores the old set; backup scratchpad
+  pnr.py.bak_arithc). Rebuild work/pnr_lfsr2d_open.rbf (sha256 e75aecd219b8724b...), same place file and env as
+  lfsr2c: b[0] now on dataa/datab, only inter-LAB net = board-proven hop I12 -> line 20. simcheck2 6000 cycles 0;
+  rbf.py OK; qcheck2: Quartus accepts every cell, takes the same hop, 6 differing bits all column-37 clock spine
+  (1836, row 32; Quartus clocks its own build on other lines, as in hzA). Expected: LED0 starts off, then switches
+  irregularly ~6 steps/s (period 127 steps).

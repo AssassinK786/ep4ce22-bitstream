@@ -546,7 +546,10 @@ def route(les, pos):
             e, n, ins = work[idx]
             uniq = list(dict.fromkeys(ins))
             ar_ = e["lut"].get("arith")
-            pset = PORTS if not ar_ else (["dataa", "datab", "datac"] if ar_["i"] == 0 else ["dataa", "datab"])
+            # arithmetic LEs: operands on dataa/datab only. datac on a chain's first LE (e.g. its own FF fed back on
+            # datac) gives a mask Quartus rejects (Error 14038) and failed on the board (lfsr2c, chD, 2026-11-30);
+            # PNR_ARITH_DATAC=1 restores the old behaviour.
+            pset = PORTS if not ar_ else (["dataa", "datab", "datac"] if ar_["i"] == 0 and os.environ.get("PNR_ARITH_DATAC") else ["dataa", "datab"])
             for perm in itertools.permutations(pset, len(uniq)):
                 plan, added = [], []
                 ok = True
