@@ -742,3 +742,38 @@ our own routing clocks every FF from BLK_CLK_BUF).
   rbf.py OK; qcheck2: Quartus accepts every cell, takes the same hop, 6 differing bits all column-37 clock spine
   (1836, row 32; Quartus clocks its own build on other lines, as in hzA). Expected: LED0 starts off, then switches
   irregularly ~6 steps/s (period 127 steps).
+- Chain D re-test: work/pnr_chD3_open.rbf (sha256 7ebd2b1681600b29...), fixed pnr.py (no datac on arithmetic LEs).
+  The original ch_up.v layout no longer routes (b[0] at (38,30) N8 cannot read its own local line I4 on
+  dataa/datab), so work/pnr/ch_upD.v sources the chain from a plain register s <= b[5] pinned at (38,30) N18
+  (buffer I19); b chain (38,30) N2..N12, t at (38,31) N30 -> proven down link -> line 15.
+  PNR_COLV_ONLY=19,8,4 PNR_NO_IO_RESERVE=1 (no PNR_VALIDATED_ONLY: D is validated=false), place
+  work/pnr/place/pnr_chD3.txt, default tree clock_tree_pnr.json. Cross-row hops: chain D LE(38,30,I19) -> C4 X38 Y31
+  I8 -> (38,31) line 4 (bits (13,17)(14,16)(19,118)(21,119), same as chD) and the proven down link. simcheck2 0;
+  rbf.py OK; qcheck2: Quartus accepts every cell (it routes its own build via C4 I7 -> line 13, so the 4 non-clock
+  differences are that chain's, plus the known (1869,126,0)). Expected: LED0 starts off, steady ~6 Hz.
+  PASS -> chain D's code is good and chD failed only because of the datac bug; restore validated=true.
+- 2026-11-30 board: pnr_chD3_open (7ebd2b16) PASS. Chain D LE(0,-1,I19)->C4(0,0,8)->line 4 is validated again with board PASS in col_vert_38.json (backup scratchpad col_vert_38_before_D3.json); the old chD FAIL was the datac-on-carry-chain bug, not the chain code.
+
+## Column-37 vertical chains (2026-11-30) — col_vert.py natiso 37, natiso_accept.py 37
+- natiso run X=37, dest rows 29..32, dy +-1/+-2, 16 slots: 240 results, 197 distinct chains. Column-37 C4 chains often
+  use C4 wires of column 36 (e.g. LE(0,-1,I22) -> C4(-1,0,8) -> line 32).
+- Per-column artefacts re-checked: column 37's constant base artefact is (23,-2)+(25,-1) (= 38's (19,-2)/(21,-1)
+  shifted by the 4 spine frames); per-row dt/pin artefacts as in 38. natiso_accept.py: ART per column, residue
+  window frames -25..26 outside column 38 (C4 in the left neighbour), LOO tolerates row-common artefacts outside
+  column 38 (column-38 behaviour unchanged; backup scratchpad natiso_accept.py.bak_x37). Do NOT rerun it for 38
+  without carrying board notes (it recomputes natiso-core entries).
+- fuzz/col_vert_37.json: 4 accepted (190 chains seen at < 3 rows -> need dest rows 25..28/33 for more):
+  direct link LE(0,-1,I1) -> line 29 (-18,67)+(-17,66) (= column 38's, board-proven there), rows 29-32;
+  LE(0,-1,I22) -> C4(-1,0,8) -> line 32 (-16,20)(-16,119)(-15,21)(-15,119), rows 29-31;
+  LE(0,-2,I22) -> C4(-1,-1,8) -> line 19 (-19,18)(-17,18)(-16,189)(-15,189), rows 29-32;
+  LE(0,1,I9) -> C4(-1,-3,15) -> line 24: ONE line-select bit (-19,47) only -> set validated=false (suspect: the
+  second bit probably alternates with row parity, as chain A).
+- Board test work/pnr_v37_open.rbf (sha256 10827a64491139194b29...): work/pnr/v37.v, 20-bit counter (37,31) N14 ->
+  (37,30) N20 + 3-bit LUT divider in (37,30); d2 at (37,30) N22 -> ONE vertical hop LE I22 -> C4 X36 Y31 I8 ->
+  (37,31) line 32 -> r (37,31) N12 -> board-proven I12 -> (38,31) line 20 -> LED reg. Place
+  work/pnr/place/pnr_v37.txt; PNR_HORIZ=1 PNR_HORIZ_ONLY=37,38,12,20 PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=22,8,32
+  PNR_NO_IO_RESERVE=1; TREE=clock_tree_L37x31_37x30_38x31.json (all I5; + tree_gap). Checks: hop bits written;
+  spine frames = tree build; simcheck2 6000 cycles 0 (divider not reached); rbf.py OK; qcheck2: Quartus accepts all
+  cells and routes the SAME vertical chain and horizontal hop, 13 differing bits all clock (1836/1837 + (1841,98)).
+  Expected: LED0 starts off, steady ~6 Hz (period 2^23 clocks).
+- 2026-11-30 board: pnr_v37_open (10827a64) PASS. Board-proven: column-37 chain LE(0,-1,I22) -> C4(-1,0,8) -> line 32 (C4 of column 36) and tree clock_tree_L37x31_37x30_38x31.json. natiso_accept.py now keeps 'board' notes when it recomputes an entry (see below).

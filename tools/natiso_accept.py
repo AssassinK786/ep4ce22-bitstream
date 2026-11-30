@@ -21,7 +21,8 @@ sys.path.insert(0, R + "/tools")
 from wire_harvest import LIN
 X = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 38
 G = json.load(open(R + "/fuzz/lab_grid.json")); RW = {int(k): tuple(v) for k, v in G["row"].items()}
-ART = {(19, -2), (21, -1)}
+# constant base artefact: (19,-2)/(21,-1) in column 38; (23,-2)/(25,-1) in column 37 (4 spine frames between 37/38)
+ART = {(23, -2), (25, -1)} if X == 37 else {(19, -2), (21, -1)}
 TOP = LIN(*RW[max(RW)])
 res = []
 for p in glob.glob(f"{R}/work/cvn_{X}_*/result.json"):
@@ -40,7 +41,8 @@ groups = collections.defaultdict(list)
 for r in res:
     groups[json.dumps(r["chain"])].append(r)
 acc, single, rej = [], [], collections.Counter()
-LOCAL = lambda b: 12 <= b[0] <= 22 and -400 <= b[1] <= 400   # dest line mux / C4 driver area of the chain
+LOCAL = (lambda b: 12 <= b[0] <= 22 and -400 <= b[1] <= 400) if X == 38 else \
+        (lambda b: -25 <= b[0] <= 26 and -400 <= b[1] <= 400)   # other columns: C4 may sit in the left neighbour
 def common(y, b):                                  # bit seen in >= 25 % of all results at dest row y = design artefact
     return cnt[y][b] >= 0.25 * n[y]
 def try_group(o):
@@ -49,8 +51,10 @@ def try_group(o):
     core = frozenset.intersection(*[clean(r) for r in o])
     if not core:
         return None, "empty core"
-    if len(yds) >= 3 and any(frozenset.intersection(*[clean(r) for r in o if r["yd"] != y]) != core for y in yds):
-        return None, "leave-one-out"
+    tol = (lambda b: all(cnt[y][b] >= 0.4 * n[y] for y in yds if cnt[y][b])) if X != 38 else (lambda b: False)
+    if len(yds) >= 3 and any(not all(tol(b) for b in frozenset.intersection(*[clean(r) for r in o if r["yd"] != y]) - core)
+                             for y in yds):
+        return None, "leave-one-out"   # (outside column 38: extra bits that are row-common artefacts are tolerated)
     if any(all(cnt[y][b] >= 0.4 * n[y] for y in yds) for b in core):
         return None, "artefact guard"
     for r in o:
@@ -83,6 +87,12 @@ print(f"results {len(res)}, chains {len(groups)}: accepted {len(acc)}; rejected 
 p = f"{R}/fuzz/col_vert_{X}.json"
 prev = json.load(open(p)) if os.path.exists(p) else []
 ka = {json.dumps(e["chain"]) for e in acc} | {json.dumps(e["chain"]) for e in prev if e.get("method", "").startswith("natiso-core")}
+for a in acc:                                       # keep board notes (and board FAIL -> unvalidated) of recomputed entries
+    for e in prev:
+        if e["chain"] == a["chain"] and e.get("phase") == a["phase"] and "board" in e:
+            a["board"] = e["board"]
+            if "FAIL" in e["board"]:
+                a["validated"] = False
 merged = acc + [e for e in prev if json.dumps(e["chain"]) not in ka]   # earlier natiso-core entries are recomputed
 if "--with-unvalidated" in sys.argv:
     have = {json.dumps(e["chain"]) for e in merged}
