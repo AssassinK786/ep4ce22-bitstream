@@ -93,6 +93,24 @@ for a in acc:                                       # keep board notes (and boar
             a["board"] = e["board"]
             if "FAIL" in e["board"]:
                 a["validated"] = False
+# outside column 38: a line select is 2 bits in the dest row band (0 <= db < 70); 1 bit = its partner probably
+# alternates with row parity and fell out of the intersection (chain A) -> keep, but unvalidated
+if X != 38:
+    for a in acc:
+        if len([b for b in a["bits"] if 0 <= b[1] < 70]) != 2:
+            a["validated"] = False; a["suspect"] = "dest select is not 2 bits (row-parity bit dropped?)"
+# outside column 38: rows of one parity only (e.g. 25/29/33) do not justify phase-free -> one entry per observed phase
+if X != 38:
+    acc2 = []
+    for a in acc:
+        if a["phase"] is None and len({y % 2 for y in a["rows"]}) == 1:
+            for ph in sorted({y % 4 for y in a["rows"]}):
+                acc2.append(dict(a, phase=ph, rows=[y for y in a["rows"] if y % 4 == ph], method=a["method"] + "-phase"))
+        else:
+            acc2.append(a)
+    acc = acc2
+# entries with a board note are never dropped by a recompute
+ka -= {json.dumps(e["chain"]) for e in prev if "board" in e and json.dumps(e["chain"]) not in {json.dumps(a["chain"]) for a in acc}}
 merged = acc + [e for e in prev if json.dumps(e["chain"]) not in ka]   # earlier natiso-core entries are recomputed
 if "--with-unvalidated" in sys.argv:
     have = {json.dumps(e["chain"]) for e in merged}

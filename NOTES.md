@@ -777,3 +777,20 @@ our own routing clocks every FF from BLK_CLK_BUF).
   cells and routes the SAME vertical chain and horizontal hop, 13 differing bits all clock (1836/1837 + (1841,98)).
   Expected: LED0 starts off, steady ~6 Hz (period 2^23 clocks).
 - 2026-11-30 board: pnr_v37_open (10827a64) PASS. Board-proven: column-37 chain LE(0,-1,I22) -> C4(-1,0,8) -> line 32 (C4 of column 36) and tree clock_tree_L37x31_37x30_38x31.json. natiso_accept.py now keeps 'board' notes when it recomputes an entry (see below).
+- Column 37, dest rows 25..33 (natiso 528 results, 221 chains): natiso_accept 37 -> 29 cores. Fixes (X != 38 only):
+  * a core needs exactly 2 bits in the dest row band (0 <= db < 70) = the line select; 1 bit = partner probably
+    alternates with row parity (chain A) -> kept with validated=false + "suspect" (13 entries, e.g. (-19,14) alone);
+  * rows of one parity only (e.g. 25/29/33, all phase 1) -> one entry per observed phase, not phase-free;
+  * entries with a "board" note are never dropped by a recompute (the board-proven I22 -> C4(-1,0,8) -> line 32 has
+    the identical 4-bit code at rows 25,26,27,29,30,31,33 but was rejected for dt-line residue at 25-27 and was
+    deleted by the first rerun; restored by hand with its board note).
+  fuzz/col_vert_37.json: 32 entries, 19 validated (1 board PASS).
+- Board test work/pnr_v37b_open.rbf (sha256 83e2c64e1f7f2338...): work/pnr/v37b.v, 19-bit counter (37,31) N14 ->
+  (37,30) N18 + 4-bit LUT divider; d3 at (37,30) N20 -> ONE vertical hop LE I20 -> C4 X36 Y31 I7 -> (37,31) line 28,
+  code (-18,63)+(-17,62)+(-16,112)+(-13,112) (rows 26,27,30,31, phase-free) -> r (37,31) N12 -> proven I12 ->
+  (38,31) line 20. Same LAB set/tree as v37 (board-proven). PNR_COLV_ONLY=20,7,28, place work/pnr/place/pnr_v37b.txt,
+  other env as v37. Checks: hop bits written, spine frames = tree build, no datac on arithmetic LEs, simcheck2 0,
+  rbf.py OK, qcheck2: Quartus routes the same vertical chain and horizontal hop; 19 differing bits all clock
+  (spine 1836/1837, (37,31) clock-line selects, (1841,98)). Expected: LED0 starts off, steady ~6 Hz.
+
+- 2026-12-01 board: pnr_v37b_open.rbf (83e2c64e) PASS, LED0 off then steady ~6 Hz: column-37 chain LE(0,-1,I20) -> C4(-1,0,7) -> line 28 board-proven (marked in fuzz/col_vert_37.json).
