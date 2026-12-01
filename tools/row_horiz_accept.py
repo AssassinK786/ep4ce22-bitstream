@@ -109,6 +109,11 @@ for a in acc:
 p = f"{R}/fuzz/row_horiz_{XD}.json"
 prev = json.load(open(p)) if os.path.exists(p) else []
 keep = [e for e in prev if not e.get("method", "").startswith("natiso-core-h")]   # hand entries (board notes) kept
+# entries with a board note are never dropped by a recompute (2026-12-01: adding R4 specimens shifted the row-common
+# statistics and the first rerun lost all 39->38 direct links, incl. the board-proven I24 -> line 12)
+_acck = {(a["xs"], json.dumps(a["chain"])) for a in acc}
+keep += [e for e in prev if e.get("method", "").startswith("natiso-core-h") and "board" in e
+         and (e["xs"], json.dumps(e["chain"])) not in _acck]
 ka = {(e["xs"], json.dumps(e["chain"])) for e in acc}
 for e in prev:                                  # carry board notes over to recomputed entries
     for a in acc:

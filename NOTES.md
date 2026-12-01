@@ -987,3 +987,52 @@ our own routing clocks every FF from BLK_CLK_BUF).
   (1785,101)(1797,96), are around columns 35/36: probably Quartus's own clocking of (36,32/31), not checked bit by bit.
   Expected: LED0 starts off, steady ~6 Hz. FAIL -> suspect the new column-36 tree first (no column-36 LAB has run yet).
 - 2026-12-01 board: pnr_r4a_open (522ad5ff) PASS (LED0 ~6 Hz). First board-proven R4 hop: (36,31) I10 -> R4 X37 Y31 I3 -> (38,31) line 3, phase 3, marked in fuzz/row_horiz_38.json. Tree clock_tree_L36x32_36x31_38x31.json (column 36, (36,32) on I1) board-proven. row_horiz_accept.py now unvalidates R4 entries with exactly one line-select bit (suspect): 7 phase entries (36: I19->R4 6->line 20, I12->R4 5->line 19, I1->R4 X36 1->line 1).
+
+## Automatic multi-column placement (2026-12-01) — tools/pnr/auto.py, pnr.py PNR_PROVEN_ONLY / PNR_CHAIN_SHUFFLE
+- pnr.py (backups scratchpad pnr.py.bak_auto = before, pnr.py.bak_stage):
+  * PNR_PROVEN_ONLY=1: only table entries whose "board" starts with PASS, expanded only at their proven phase
+    (board_phase, else the entry phase) and dest rows 25..33; old fuzz/wire_chains.json not loaded; vertical direct
+    links (I1 up / I30 down) only in column 38 (cost and router).
+  * PNR_CHAIN_SHUFFLE=1 (unpinned designs; off = old behaviour, pinned builds unchanged): chain start order
+    shuffled per seed; whole-chain moves in the annealer; stage 1 = LAB assignment (a hop counts as available if the
+    LAB pair has ANY proven buffer; more crossing nets than buffers of a pair = +1000 each), stage 2 = positions inside
+    the LABs (single-LE swaps within a LAB + chain shifts) with the exact-buffer cost (+300 when the LAB pair has a hop
+    but the source LE is on the wrong N); then a repair step (move each hop source to a slot whose buffer has the hop,
+    shifting a carry chain out of the way) and a greedy polish (chain starts incl. sideways moves, then LE pair swaps).
+    Placements with cost >= 300 are retried.
+  * PNR_DEBUGCOST=1 lists nets without a hop after annealing.
+- tools/pnr/auto.py: LAB set = --labs, or candidates (board-proven tree sets of fuzz/proven_trees.json, then sets
+  grown from (38,31) over two-way hops). pnr runs FIRST (clock lines from fuzz/clock_tree_<L>.clk.json if cached);
+  only a successful placement gets a tree (clk_rows.py lset, Quartus) and measured clock lines (tree build rebuilt
+  with back-annotation; re-placed if lines differ). Then emit, tree_gap, re-emit, checks (spine frames = tree build,
+  no datac on arithmetic LEs, inter-LAB hops), simcheck2, rbf.py, optional qcheck2. Clock-line caches seeded for the
+  7 proven trees. Lesson: the first version built trees for every candidate before trying pnr (~6 needless Quartus
+  tree builds: clock_tree_L38x31_38x30_37x30 etc., unproven).
+- Limits found: (a) the hop source must sit on one exact N (e.g. (36,31) N10 for the R4 hop, (39,31) N24); a carry
+  chain entering a LAB always starts at N0, so a chain from the row above blocks low N (the 25-bit c36 chain made the
+  R4 source slot unreachable; "tri" 3-counter design over 36/37/39 did not place). (b) 97 %-full LAB sets (Knight in
+  its 5 proven LABs) do not converge; auto picked a less full set instead. (c) LFSR-32 (32 shift nets) needs more
+  proven links per LAB pair than exist; not placed.
+- Board-test files (all unpinned, PNR_PROVEN_ONLY):
+  * work/pnr_lfauto_open.rbf (sha256 c42998b8f2fc3337...): work/pnr/lfsr_vh.v auto-placed in the proven set
+    L37x31_37x30_38x31 (= lfsr2v's LABs and tree, which passed). Hops: (37,30) I20 -> C4 X36 Y31 I7 -> (37,31) line 28,
+    (37,31) I12 -> (38,31) line 20. simcheck2 0, spine = tree build, qcheck2: Quartus same hops, 4 bits = line 27 vs 28
+    (as lfsr2v). Expected: LED0 off, then irregular ~6 steps/s (period 127 steps).
+  * work/pnr_duo_open.rbf (sha256 54e27d0e3453db77...): work/pnr/duo.v, counters in columns 37 and 39, LED logic in 38
+    (3 columns). Auto LAB set L37x32_37x31_39x32_39x31_38x31 (NEW tree, all I5, not board-proven). Hops: (37,31) I29 ->
+    (38,31) line 28 (hzB), (39,31) I24 -> (38,31) line 12 (hzC); pins work/pnr/tri.pins (LED0-2), bundle out31.
+    simcheck2 0; qcheck2: Quartus same two hops; 101 CRAM + 70 periphery bits differ, the far ones from unused LED3-7 pin
+    routes that the bundle drives and Quartus does not (known out31 behaviour). Expected: LED0 ~6 Hz, LED1 ~3 Hz,
+    LED2 = LED0 XOR LED1; LED3-7 off.
+  * work/pnr_kauto_open.rbf (sha256 53abad1a4cc118b7...): Knight Rider (examples/de0nano_knight_rider_3col_openflow.v)
+    auto-placed; auto chose L38x33_38x32_38x31_37x33_37x32 (NEW tree; Quartus clocks (37,33)/(38,33) on I3, not
+    board-proven). Hops: (38,32) I14 -> C4 X38 Y28 I16 -> (38,31) line 10 (chain A phase 3, chA31) and (37,32) I29 ->
+    (38,32) line 28 (hzB code, row 32, not board-tested at that row) + carry/vertical in column 38. simcheck2 0
+    (8 outputs); qcheck2: Quartus uses I14 -> C4 I17 -> line 8 instead of chain A; differences = that, clock
+    (1836/1837, (1869,..)), far LED pin routes. Expected: the bouncing dot like the board-proven 3-column Knight.
+- R4 3-4 columns away: first run stopped after 72 results (35->38 only); rerun in progress. From 35: 3 phase entries
+  LE(-3,0,I12) -> R4(-2,0,5) -> line 19. The recompute of row_horiz_38 DROPPED all 8 39->38 direct links (incl. board
+  PASS I24 -> line 12) because the new specimens shift the row-common statistics; restored by hand (note_restored)
+  and row_horiz_accept.py now never drops board-noted entries.
+
+- 2026-12-01 board test (DE0-Nano, SRAM): pnr_lfauto_open.rbf PASS (irregular ~6/s), pnr_duo_open.rbf PASS (LED0 6 Hz, LED1 3 Hz, LED2 XOR; tree L37x32_37x31_39x32_39x31_38x31 proven), pnr_kauto_open.rbf PASS (Knight Rider bounce; tree L38x33_38x32_38x31_37x33_37x32 and hzB line 28 at row 32 proven).

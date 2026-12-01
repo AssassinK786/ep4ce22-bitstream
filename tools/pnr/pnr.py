@@ -29,7 +29,7 @@ PORTS = ["dataa", "datab", "datac", "datad"]
 # CHAINS[(sx, sy, buffer)] -> [route]; route = [[type, x, y, i], ...] from LE_BUFFER to LOCAL_INTERCONNECT
 CHAINS = collections.defaultdict(list)
 _wc = os.path.join(R, "fuzz", "wire_chains.json")
-for _r in (json.load(open(_wc)) if os.path.exists(_wc) else []):
+for _r in (json.load(open(_wc)) if os.path.exists(_wc) and not os.environ.get("PNR_PROVEN_ONLY") else []):
     if _r[0][0] == "LE_BUFFER" and _r[-1][0] == "LOCAL_INTERCONNECT":
         CHAINS[(_r[0][1], _r[0][2], _r[0][3])].append(_r)
 import glob as _glob                       # vertical column chains (tools/col_vert.py), expanded per row phase
@@ -41,10 +41,14 @@ HORIZ = bool(os.environ.get("PNR_HORIZ"))
 _files = [(_f, "v") for _f in _glob.glob(os.path.join(R, "fuzz", "col_vert_*.json"))]
 if HORIZ:
     _files += [(_f, "h") for _f in _glob.glob(os.path.join(R, "fuzz", "row_horiz_*.json"))]
+PROVEN = bool(os.environ.get("PNR_PROVEN_ONLY"))   # only board-PASS table entries (at their proven phase); vertical
+# direct links (I1 up / I30 down) only in column 38, where they are board-proven
 for _f, _kind in _files:
     for _e in json.load(open(_f)):
         if os.environ.get("PNR_VALIDATED_ONLY") and _e.get("validated") is False:
             continue                       # single-row (unvalidated) chain codes excluded on request
+        if PROVEN and not str(_e.get("board", "")).startswith("PASS"):
+            continue                       # PNR_PROVEN_ONLY: board-proven entries only
         if _kind == "h" and (_e.get("validated") is False or (os.environ.get("PNR_HORIZ_ONLY") and
                 [_e["xs"], _e["x"]] + [h[3] for h in _e["chain"]] not in
                 [[int(v) for v in c.split(",")] for c in os.environ["PNR_HORIZ_ONLY"].split(";")])):
@@ -53,7 +57,8 @@ for _f, _kind in _files:
                 [[int(v) for v in c.split(",")] for c in os.environ["PNR_COLV_ONLY"].split(";")]:
             continue                       # bisection: only this chain (buffer,C4..,line indices)
         for _yd in range(1, 34):
-            if (_e["phase"] is not None and _yd % 4 != _e["phase"]) or (_e["x"], _yd) not in _LEGAL:
+            _ph = _e.get("board_phase", _e["phase"]) if PROVEN else _e["phase"]
+            if (_ph is not None and _yd % 4 != _ph) or (_e["x"], _yd) not in _LEGAL or (PROVEN and not 25 <= _yd <= 33):
                 continue
             _r = [[h[0], _e["x"] + h[1], _yd + h[2], h[3]] for h in _e["chain"]]
             if (_r[0][1], _r[0][2]) in _LEGAL:
@@ -365,11 +370,15 @@ def place(les, labs, fixed_names, seed):
             if n > 30:
                 n, y = 0, y - 1
         return out
+    ufixed = set(fixed)                                  # user / pin placed LEs (never moved)
     for cname, ces in sorted(chains.items(), key=lambda kv: -len(kv[1])):
         ces.sort(key=lambda e: e["lut"]["arith"]["i"])
         taken = {v: k for k, v in fixed.items()}
         best = None
-        for start in sorted(slotset | set(fixed.values()), key=lambda t: (-t[1], t[2])):
+        starts = sorted(slotset | set(fixed.values()), key=lambda t: (-t[1], t[2]))
+        if os.environ.get("PNR_CHAIN_SHUFFLE"):            # unpinned designs: vary chain positions per seed
+            rnd.shuffle(starts)
+        for start in starts:
             sq = seq(start, len(ces))
             ok = sq[-1][2] != 30 and all((t[0], t[1]) in labset for t in sq)
             for e, t in zip(ces, sq):
@@ -401,9 +410,12 @@ def place(les, labs, fixed_names, seed):
             sinks[net].append(e["id"])
     lab_of = lambda i: pos[i][:2]
 
+    SHUFC = bool(os.environ.get("PNR_CHAIN_SHUFFLE"))
+    ST = [1 if SHUFC else 2]                   # stage 1 (unpinned designs): LAB assignment only, LE positions ignored
     def cost():
         c = 0
         cross = collections.Counter()
+        xcnt = collections.Counter()
         for net, rd in sinks.items():
             if net not in drv:
                 continue
@@ -413,28 +425,67 @@ def place(les, labs, fixed_names, seed):
                     continue
                 dy = t[1] - s[1]
                 n_ = pos[drv[net][0]][2]
+                if SHUFC and REACH.get((s, t)):
+                    xcnt[(s, t)] += 1
+                if ST[0] == 1 and REACH.get((s, t)):
+                    c += 20
+                    continue
                 if REACH.get((s, t), set()) & {n_, n_ + 1}:
                     c += 20                            # a decoded R4/C4 route exists from this LE's buffers
                     continue
-                if t[0] != s[0] or abs(dy) != 1:
+                if SHUFC and REACH.get((s, t)):
+                    c += 300                           # a decoded route exists, but from other LE positions
+                    continue
+                if t[0] != s[0] or abs(dy) != 1 or (PROVEN and s[0] != 38):
                     c += 1000                          # no decoded path at all
                 else:
                     cross[(s, t)] += 1
                     c += 10
                     # decoded vertical links: down via buffer I30 (LE N30), up via buffer I1 (LE N0)
                     need = 30 if dy == -1 else 0
-                    if pos[drv[net][0]][2] != need:
+                    if pos[drv[net][0]][2] != need and ST[0] == 2:
                         c += 500
         c += sum(1000 * (v - 1) for v in cross.values() if v > 1)   # one link per direction
+        c += sum(1000 * (v - len(REACH[k])) for k, v in xcnt.items() if v > len(REACH[k]))   # one net per buffer
         return c
 
     cur = cost()
     T = float(os.environ.get('PNR_T0', '2000'))     # high enough to cross the 500/1000 penalties early
     movable = others
     occupied = {v: k for k, v in pos.items()}
-    for it in range(int(os.environ.get('PNR_ITERS', '40000')) if movable else 0):
+    SHUF = bool(os.environ.get("PNR_CHAIN_SHUFFLE"))
+    mchains = [[e["id"] for e in ces] for ces in chains.values() if not any(e["id"] in ufixed for e in ces)] if SHUF else []
+    movset = set(movable)
+    for it in range(int(os.environ.get('PNR_ITERS', '40000')) if (movable or mchains) else 0):
+        if mchains and (not movable or rnd.random() < 0.08):     # move a whole carry chain (unpinned designs)
+            C = rnd.choice(mchains)
+            sq = seq(rnd.choice(slots), len(C))
+            if sq[-1][2] == 30 or not all(t in slotset for t in sq):
+                continue
+            occ = [occupied.get(t) for t in sq]
+            if any(o is not None and o not in C and o not in movset for o in occ):
+                continue
+            olds = [pos[i] for i in C]
+            spare = [t for t in olds if t not in sq]
+            disp = [o for o in occ if o is not None and o not in C]
+            saved = {i: pos[i] for i in C + disp}
+            for i, t in zip(C, sq):
+                pos[i] = t
+            for o, t in zip(disp, spare):
+                pos[o] = t
+            new = cost()
+            if new <= cur or rnd.random() < math.exp((cur - new) / T):
+                cur = new
+                for i in saved:
+                    occupied.pop(saved[i], None)
+                for i in saved:
+                    occupied[pos[i]] = i
+            else:
+                pos.update(saved)
+            T = max(0.5, T * (1 - 12.0 / int(os.environ.get('PNR_ITERS', '40000'))))
+            continue
         a = rnd.choice(movable)
-        sb = rnd.choice(free + [pos[a]])
+        sb = rnd.choice((slots if SHUF else free) + [pos[a]])
         b = occupied.get(sb)
         if b is not None and b in fixed:
             continue
@@ -454,6 +505,187 @@ def place(les, labs, fixed_names, seed):
             if b is not None:
                 pos[b] = sb
         T = max(0.5, T * (1 - 12.0 / int(os.environ.get('PNR_ITERS', '40000'))))
+    if SHUF:                                     # stage 2: LE positions inside the chosen LABs
+        ST[0] = 2
+        cur = cost(); T = 300.0
+        n2 = int(os.environ.get('PNR_ITERS', '40000')) // 2
+        for it in range(n2 if movable else 0):
+            if mchains and rnd.random() < 0.1:   # chains may still shift (their N decides buffer indices)
+                C = rnd.choice(mchains)
+                sq = seq(rnd.choice(slots), len(C))
+                if sq[-1][2] == 30 or not all(t in slotset for t in sq):
+                    continue
+                occ = [occupied.get(t) for t in sq]
+                if any(o is not None and o not in C and o not in movset for o in occ):
+                    continue
+                olds = [pos[i] for i in C]
+                spare = [t for t in olds if t not in sq]
+                disp = [o for o in occ if o is not None and o not in C]
+                saved = {i: pos[i] for i in C + disp}
+                for i, t in zip(C, sq):
+                    pos[i] = t
+                for o, t in zip(disp, spare):
+                    pos[o] = t
+                new = cost()
+                if new <= cur or rnd.random() < math.exp((cur - new) / T):
+                    cur = new
+                    for i in saved:
+                        occupied.pop(saved[i], None)
+                    for i in saved:
+                        occupied[pos[i]] = i
+                else:
+                    pos.update(saved)
+                continue
+            a = rnd.choice(movable)
+            sa = pos[a]
+            sb = (sa[0], sa[1], 2 * rnd.randrange(16))
+            if sb not in slotset:
+                continue
+            b = occupied.get(sb)
+            if b == a or (b is not None and b not in movset):
+                continue
+            pos[a] = sb
+            if b is not None:
+                pos[b] = sa
+            new = cost()
+            if new <= cur or rnd.random() < math.exp((cur - new) / T):
+                cur = new
+                occupied.pop(sa, None); occupied.pop(sb, None); occupied[sb] = a
+                if b is not None:
+                    occupied[sa] = b
+            else:
+                pos[a] = sa
+                if b is not None:
+                    pos[b] = sb
+            T = max(0.5, T * (1 - 12.0 / n2))
+    if os.environ.get("PNR_DEBUGCOST"):
+        for net, rd in sinks.items():
+            if net in drv:
+                s_ = lab_of(drv[net][0]); n_ = pos[drv[net][0]][2]
+                for t in {lab_of(i) for i in rd} - {s_}:
+                    if not REACH.get((s_, t), set()) & {n_, n_ + 1}:
+                        print("pnr: violating net", net, "from", pos[drv[net][0]], "to", t, "reach", sorted(REACH.get((s_, t), [])), file=sys.stderr)
+    def chain_shift(C, st):
+        """move chain C to start st (displacing movable LEs into its old slots); returns undo dict or None"""
+        sq = seq(st, len(C))
+        if sq[-1][2] == 30 or not all(t in slotset for t in sq):
+            return None
+        occ = [occupied.get(t) for t in sq]
+        if any(o is not None and o not in C and o not in movset for o in occ):
+            return None
+        olds = [pos[i] for i in C]
+        spare = [t for t in olds if t not in sq]
+        disp = [o for o in occ if o is not None and o not in C]
+        saved = {i: pos[i] for i in C + disp}
+        for i in saved:
+            occupied.pop(saved[i], None)
+        for i, t in zip(C, sq):
+            pos[i] = t
+        for o, t in zip(disp, spare):
+            pos[o] = t
+        for i in saved:
+            occupied[pos[i]] = i
+        return saved
+    def undo(saved):
+        for i in saved:
+            occupied.pop(pos[i], None)
+        pos.update(saved)
+        for i in saved:
+            occupied[pos[i]] = i
+    def put(a, sb):
+        """move LE a to slot sb (swap with a movable occupant); returns undo dict or None"""
+        b = occupied.get(sb)
+        if b == a:
+            return {}
+        if b is not None and b not in movset:
+            return None
+        saved = {a: pos[a]} | ({b: pos[b]} if b is not None else {})
+        sa = pos[a]
+        occupied.pop(sa, None); occupied.pop(sb, None)
+        pos[a] = sb; occupied[sb] = a
+        if b is not None:
+            pos[b] = sa; occupied[sa] = b
+        return saved
+    if SHUF and cur >= 300:                      # repair: put each hop source on a slot whose buffer has the hop,
+        for net, rd in list(sinks.items()):      # shifting a carry chain out of the way when needed
+            if net not in drv or drv[net][0] not in movset:
+                continue
+            d_ = drv[net][0]
+            for t in {lab_of(i) for i in rd} - {lab_of(d_)}:
+                if REACH.get((lab_of(d_), t), set()) & {pos[d_][2], pos[d_][2] + 1}:
+                    continue
+                done = False
+                for (s_, t_), bufs in list(REACH.items()):
+                    if t_ != t or s_ not in labset or done:
+                        continue
+                    for bf in sorted(bufs):
+                        sl = (s_[0], s_[1], bf - bf % 2)
+                        if sl not in slotset or done:
+                            continue
+                        owner = occupied.get(sl)
+                        Cs = [C for C in mchains if owner in C]
+                        tries = [None] if not Cs else [st for st in slots]
+                        for st in tries:
+                            u1 = chain_shift(Cs[0], st) if Cs else {}
+                            if u1 is None or occupied.get(sl) in (Cs[0] if Cs else []):
+                                if u1:
+                                    undo(u1)
+                                continue
+                            u2 = put(d_, sl)
+                            if u2 is None:
+                                undo(u1); continue
+                            new = cost()
+                            if new < cur:
+                                cur = new; done = True; break
+                            undo(u2); undo(u1)
+    if SHUF and cur >= 300:                      # polish: greedy pair swaps of movable LEs over all slots
+        improved = True
+        rounds = 0
+        while improved and cur >= 300 and rounds < 6:
+            improved = False; rounds += 1
+            for C in mchains:                    # every start for every movable chain
+                for st in slots:
+                    sq = seq(st, len(C))
+                    if sq[-1][2] == 30 or not all(t in slotset for t in sq):
+                        continue
+                    occ = [occupied.get(t) for t in sq]
+                    if any(o is not None and o not in C and o not in movset for o in occ):
+                        continue
+                    olds = [pos[i] for i in C]
+                    spare = [t for t in olds if t not in sq]
+                    disp = [o for o in occ if o is not None and o not in C]
+                    saved = {i: pos[i] for i in C + disp}
+                    for i, t in zip(C, sq):
+                        pos[i] = t
+                    for o, t in zip(disp, spare):
+                        pos[o] = t
+                    new = cost()
+                    if new < cur or (new == cur and rnd.random() < 0.3):   # sideways chain shifts free LE slots
+                        improved = improved or new < cur; cur = new
+                        for i in saved:
+                            occupied.pop(saved[i], None)
+                        for i in saved:
+                            occupied[pos[i]] = i
+                    else:
+                        pos.update(saved)
+            for a in movable:
+                for sb in slots:
+                    b = occupied.get(sb)
+                    if b == a or (b is not None and b not in movset):
+                        continue
+                    sa = pos[a]; pos[a] = sb
+                    if b is not None:
+                        pos[b] = sa
+                    new = cost()
+                    if new < cur:
+                        cur = new; improved = True
+                        occupied.pop(sa, None); occupied.pop(sb, None); occupied[sb] = a
+                        if b is not None:
+                            occupied[sa] = b
+                    else:
+                        pos[a] = sa
+                        if b is not None:
+                            pos[b] = sb
     return pos, cur
 
 
@@ -502,6 +734,8 @@ def route(les, pos):
             for j in range(38):
                 if HORIZ and rel and sy == y:
                     continue                 # horizontal source: measured table (CHAINS) only
+                if PROVEN and rel and x != 38:
+                    continue                 # vertical direct links are board-proven in column 38 only
                 if f"{j}|LE_BUFFER{rel}_I{b}" in LIS and f"LOCAL_INTERCONNECT_I{j}" in codes:
                     res = [((sx, sy, "buf", b), (net, kind)), ((lab, "line", j), net)]
                     out.append(("buf", res, [(src, f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}"),
@@ -668,7 +902,7 @@ def try_place_route(les, labs, fixed_names, seed, attempts=int(os.environ.get("P
         pos, c = place(les, labs, fixed_names, seed + attempt)
         if pos is None:
             return False
-        if c >= 500:                       # 500: a vertical link from the wrong LE; 1000: no decoded path
+        if c >= (300 if os.environ.get("PNR_CHAIN_SHUFFLE") else 500):   # 300: hop source at the wrong LE; 500: vertical link from the wrong LE; 1000: no decoded path
             if os.environ.get("PNR_VERBOSE"):
                 print(f"pnr: seed {seed + attempt}: placement cost {c}")
             continue
