@@ -82,6 +82,30 @@ for (xs, ch), o in groups.items():
 print(f"dest col {XD}: results {len(res)}, chains {len(groups)}: entries {len(acc)}; rejected/notes {dict(rej)}")
 for (xs, ch), w in sorted(why_.items()):
     print("  rejected", xs, ch, w)
+# R4 chains (2026-12-01): parity-dependent driver codes seen (e.g. (-58,20) at even, (-58,16) at odd rows) -> like
+# C4: phase-free only if all 4 dest-row phases were measured, else one entry per measured phase; phase entries keep
+# only rows of their own phase (dropped if none)
+acc2 = []
+for a in acc:
+    if any(h[0] == "R4" for h in a["chain"]):
+        ph4 = {y % 4 for y in a["rows"]}
+        if a["phase"] is None and len(ph4) < 4:
+            acc2 += [dict(a, phase=ph, rows=[y for y in a["rows"] if y % 4 == ph], method=a["method"] + "-phase") for ph in sorted(ph4)]
+            continue
+        if a["phase"] is not None:
+            r = [y for y in a["rows"] if y % 4 == a["phase"]]
+            if r:
+                acc2.append(dict(a, rows=r))
+            continue
+    acc2.append(a)
+acc = acc2
+# R4 entries with ONE line-select bit (dest band db 0..69 in the dest line-select frames -20..-12 / 13..16) are
+# suspect (partner bit probably row-dependent, as column-38 chain A) -> unvalidated
+for a in acc:
+    if any(h[0] == "R4" for h in a["chain"]):
+        if len([b for b in a["bits"] if 0 <= b[1] < 70 and (-20 <= b[0] <= -12 or 13 <= b[0] <= 16)]) == 1:
+            a["validated"] = False; a["suspect"] = "one line-select bit"
+
 p = f"{R}/fuzz/row_horiz_{XD}.json"
 prev = json.load(open(p)) if os.path.exists(p) else []
 keep = [e for e in prev if not e.get("method", "").startswith("natiso-core-h")]   # hand entries (board notes) kept

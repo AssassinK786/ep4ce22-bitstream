@@ -965,3 +965,25 @@ our own routing clocks every FF from BLK_CLK_BUF).
   bursts (~12 steps/s), pausing ~0.17 s between bursts; a full sweep there and back takes ~2-3 s.
   Interpretation: dot never moves (LED0 stays on) = 39 path or m path dead (both hops individually proven -> suspect tree).
 - 2026-12-01 board: pnr_knight_open (a155e73c) PASS: dot moves LED0 -> LED7 and back. Tree clock_tree_L37x31_37x30_38x31_39x32_39x31.json board-proven. Copied to examples/de0nano_knight_rider_3col_openflow.{rbf,v,pins}.
+
+## R4 (long horizontal wires), first pass (2026-12-01)
+- Specimens: row_horiz.py PAIRS=36:38,40:38 DROWS=25..32, 16 slots: 256 designs. The source is placed 2 columns away,
+  so Quartus must route it; every result is LE_BUFFER -> R4 -> LOCAL_INTERCONNECT (36: R4 at x-1 or x-2, 40: at x-1).
+  99 distinct chains, 26 seen at >= 3 rows.
+- R4 driver codes depend on dest-row parity (e.g. 36 I10 -> R4 X37 I3 -> line 3: driver (-58,20)(-56,20) at even
+  rows, (-58,16)(-56,17) at odd rows; line select (13,13)(15,13) both). row_horiz_accept.py: R4 chains are phase-free
+  only if all 4 dest-row phases were measured, else one entry per measured phase; phase entries keep only rows of
+  their own phase (backup scratchpad row_horiz_accept.py.bak_r4, row_horiz_38_before_r4.json). Result: 21 R4
+  phase entries in fuzz/row_horiz_38.json (40 entries total). Several have a single line-select bit
+  (e.g. (-18,23) for line 20, (14,4) for line 1), treat as suspect.
+- Board test work/pnr_r4a_open.rbf (sha256 522ad5ff5462cd64...): work/pnr/r4a.v = hz_in with the prescaler in
+  (36,32)/(36,31) (a[0] 36,32 N4, b[0] 36,31 N12), s <= b[5] at (36,31) N10 -> ONE R4 hop LE_BUFFER(36,31) I10 ->
+  R4 X37 Y31 I3 -> (38,31) line 3, code (-58,16)(-56,17)(13,13)(15,13) (phase 3, measured at dest 27 and 31) -> LED reg.
+  New tree fuzz/clock_tree_L36x32_36x31_38x31.json (Quartus clocks (36,32) on I1 -> PNR_CLKLINE="36,32:1") + tree_gap
+  (2 entries). Env: PNR_HORIZ=1 PNR_HORIZ_ONLY="36,38,10,3,3" PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=99 PNR_NO_IO_RESERVE=1,
+  place work/pnr/place/pnr_r4a.txt. Checks: hop bits written, spine frames (1210/1212/1216/1835-1837) = tree build,
+  no datac on arithmetic LEs, simcheck2 6000 cycles 0, rbf.py OK. qcheck2: Quartus accepts all cells and routes the
+  SAME R4 hop. 25 bits differ, 19 of them clock (1836/1837, (1841,98)). The other 6, (1772,99)(1773,99)(1776,101)(1782,100)
+  (1785,101)(1797,96), are around columns 35/36: probably Quartus's own clocking of (36,32/31), not checked bit by bit.
+  Expected: LED0 starts off, steady ~6 Hz. FAIL -> suspect the new column-36 tree first (no column-36 LAB has run yet).
+- 2026-12-01 board: pnr_r4a_open (522ad5ff) PASS (LED0 ~6 Hz). First board-proven R4 hop: (36,31) I10 -> R4 X37 Y31 I3 -> (38,31) line 3, phase 3, marked in fuzz/row_horiz_38.json. Tree clock_tree_L36x32_36x31_38x31.json (column 36, (36,32) on I1) board-proven. row_horiz_accept.py now unvalidates R4 entries with exactly one line-select bit (suspect): 7 phase entries (36: I19->R4 6->line 20, I12->R4 5->line 19, I1->R4 X36 1->line 1).

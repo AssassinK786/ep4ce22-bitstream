@@ -41,6 +41,104 @@
 "chain": [
 [
 "LE_BUFFER",
+2,
+0,
+23
+],
+[
+"R4",
+-1,
+0,
+30
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 38,
+"xs": 40,
+"validated": true,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+13,
+57
+],
+[
+14,
+56
+],
+[
+83,
+53
+],
+[
+84,
+53
+]
+],
+"method": "natiso-core-h-parity"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+2,
+0,
+23
+],
+[
+"R4",
+-1,
+0,
+30
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 38,
+"xs": 40,
+"validated": true,
+"phase": 3,
+"rows": [
+27,
+31
+],
+"bits": [
+[
+13,
+57
+],
+[
+14,
+56
+],
+[
+83,
+54
+],
+[
+84,
+54
+]
+],
+"method": "natiso-core-h-parity"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
 -1,
 0,
 25
@@ -79,6 +177,98 @@
 "chain": [
 [
 "LE_BUFFER",
+-2,
+0,
+19
+],
+[
+"R4",
+-1,
+0,
+6
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+20
+]
+],
+"x": 38,
+"xs": 36,
+"validated": false,
+"phase": 0,
+"rows": [
+28,
+32
+],
+"bits": [
+[
+-58,
+41
+],
+[
+-56,
+41
+],
+[
+-18,
+23
+]
+],
+"method": "natiso-core-h-phase",
+"suspect": "one line-select bit"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+19
+],
+[
+"R4",
+-1,
+0,
+6
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+20
+]
+],
+"x": 38,
+"xs": 36,
+"validated": false,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-58,
+41
+],
+[
+-56,
+41
+],
+[
+-18,
+23
+]
+],
+"method": "natiso-core-h-phase",
+"suspect": "one line-select bit"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
 1,
 0,
 26
@@ -112,6 +302,104 @@
 ]
 ],
 "method": "natiso-core-h"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+21
+],
+[
+"R4",
+-1,
+0,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+26
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 0,
+"rows": [
+28,
+32
+],
+"bits": [
+[
+-58,
+45
+],
+[
+-56,
+45
+],
+[
+-19,
+54
+],
+[
+-17,
+54
+]
+],
+"method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+21
+],
+[
+"R4",
+-1,
+0,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+26
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-58,
+45
+],
+[
+-56,
+45
+],
+[
+-19,
+54
+],
+[
+-17,
+54
+]
+],
+"method": "natiso-core-h-phase"
 },
 {
 "chain": [
@@ -308,6 +596,254 @@
 "chain": [
 [
 "LE_BUFFER",
+-2,
+0,
+12
+],
+[
+"R4",
+-1,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+19
+]
+],
+"x": 38,
+"xs": 36,
+"validated": false,
+"phase": 0,
+"rows": [
+28,
+32
+],
+"bits": [
+[
+-58,
+24
+],
+[
+-56,
+24
+],
+[
+-18,
+19
+]
+],
+"method": "natiso-core-h-phase",
+"suspect": "one line-select bit"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+12
+],
+[
+"R4",
+-1,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+19
+]
+],
+"x": 38,
+"xs": 36,
+"validated": false,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-58,
+24
+],
+[
+-56,
+24
+],
+[
+-18,
+19
+]
+],
+"method": "natiso-core-h-phase",
+"suspect": "one line-select bit"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+12
+],
+[
+"R4",
+-1,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+19
+]
+],
+"x": 38,
+"xs": 36,
+"validated": false,
+"phase": 3,
+"rows": [
+27,
+31
+],
+"bits": [
+[
+-58,
+24
+],
+[
+-56,
+24
+],
+[
+-18,
+19
+]
+],
+"method": "natiso-core-h-phase",
+"suspect": "one line-select bit"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+2,
+0,
+29
+],
+[
+"R4",
+-1,
+0,
+29
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+26
+]
+],
+"x": 38,
+"xs": 40,
+"validated": true,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-19,
+55
+],
+[
+-17,
+55
+],
+[
+83,
+63
+],
+[
+84,
+62
+]
+],
+"method": "natiso-core-h-parity"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+2,
+0,
+29
+],
+[
+"R4",
+-1,
+0,
+29
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+26
+]
+],
+"x": 38,
+"xs": 40,
+"validated": true,
+"phase": 1,
+"rows": [
+25,
+29
+],
+"bits": [
+[
+-19,
+55
+],
+[
+-17,
+55
+],
+[
+-7,
+-2
+],
+[
+13,
+56
+],
+[
+14,
+57
+],
+[
+83,
+66
+],
+[
+84,
+66
+]
+],
+"method": "natiso-core-h-parity"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
 1,
 0,
 7
@@ -457,6 +993,295 @@
 ],
 "method": "natiso-core-h",
 "board": "PASS 2026-11-30 pnr_hzB_open (37,31)->(38,31)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+0
+],
+[
+"R4",
+-1,
+0,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 1,
+"rows": [
+25,
+29
+],
+"bits": [
+[
+-58,
+0
+],
+[
+-56,
+0
+],
+[
+13,
+5
+],
+[
+15,
+4
+]
+],
+"method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+0
+],
+[
+"R4",
+-1,
+0,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 3,
+"rows": [
+27,
+31
+],
+"bits": [
+[
+-58,
+0
+],
+[
+-56,
+0
+],
+[
+13,
+5
+],
+[
+15,
+4
+]
+],
+"method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+1
+],
+[
+"R4",
+-2,
+0,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 38,
+"xs": 36,
+"validated": false,
+"phase": 0,
+"rows": [
+28,
+32
+],
+"bits": [
+[
+-92,
+1
+],
+[
+-91,
+0
+],
+[
+14,
+4
+]
+],
+"method": "natiso-core-h-phase",
+"suspect": "one line-select bit"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+1
+],
+[
+"R4",
+-2,
+0,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 38,
+"xs": 36,
+"validated": false,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-92,
+1
+],
+[
+-91,
+0
+],
+[
+14,
+4
+]
+],
+"method": "natiso-core-h-phase",
+"suspect": "one line-select bit"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+10
+],
+[
+"R4",
+-1,
+0,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-58,
+20
+],
+[
+-56,
+20
+],
+[
+13,
+13
+],
+[
+15,
+13
+]
+],
+"method": "natiso-core-h-parity"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+10
+],
+[
+"R4",
+-1,
+0,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 3,
+"rows": [
+27,
+31
+],
+"bits": [
+[
+-58,
+16
+],
+[
+-56,
+17
+],
+[
+13,
+13
+],
+[
+15,
+13
+]
+],
+"method": "natiso-core-h-parity",
+"board": "PASS 2026-12-01 pnr_r4a_open (522ad5ff), dest (38,31); tree clock_tree_L36x32_36x31_38x31.json"
 },
 {
 "chain": [
@@ -685,6 +1510,202 @@
 ]
 ],
 "method": "natiso-core-h"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+2,
+0,
+31
+],
+[
+"R4",
+-1,
+0,
+31
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+28
+]
+],
+"x": 38,
+"xs": 40,
+"validated": true,
+"phase": 0,
+"rows": [
+28,
+32
+],
+"bits": [
+[
+-18,
+63
+],
+[
+-17,
+63
+],
+[
+83,
+67
+],
+[
+84,
+66
+]
+],
+"method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+2,
+0,
+31
+],
+[
+"R4",
+-1,
+0,
+31
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+28
+]
+],
+"x": 38,
+"xs": 40,
+"validated": true,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-18,
+63
+],
+[
+-17,
+63
+],
+[
+83,
+67
+],
+[
+84,
+66
+]
+],
+"method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+25
+],
+[
+"R4",
+-1,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 2,
+"rows": [
+26,
+30
+],
+"bits": [
+[
+-58,
+57
+],
+[
+-56,
+56
+],
+[
+13,
+49
+],
+[
+15,
+48
+]
+],
+"method": "natiso-core-h-parity"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-2,
+0,
+25
+],
+[
+"R4",
+-1,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 38,
+"xs": 36,
+"validated": true,
+"phase": 1,
+"rows": [
+25,
+29
+],
+"bits": [
+[
+-58,
+53
+],
+[
+-56,
+52
+],
+[
+13,
+49
+],
+[
+15,
+48
+]
+],
+"method": "natiso-core-h-parity"
 },
 {
 "chain": [
