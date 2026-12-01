@@ -794,3 +794,13 @@ our own routing clocks every FF from BLK_CLK_BUF).
   (spine 1836/1837, (37,31) clock-line selects, (1841,98)). Expected: LED0 starts off, steady ~6 Hz.
 
 - 2026-12-01 board: pnr_v37b_open.rbf (83e2c64e) PASS, LED0 off then steady ~6 Hz: column-37 chain LE(0,-1,I20) -> C4(-1,0,7) -> line 28 board-proven (marked in fuzz/col_vert_37.json).
+
+## lfsr_slow over columns 37/38 with a vertical + horizontal hop (2026-12-01)
+- work/pnr_lfsr2v_open.rbf (sha256 2b02f1eebeb0a57c...): work/pnr/lfsr_vh.v (lfsr_slow with t1 registered), place
+  work/pnr/place/pnr_lfsr2v.txt: a (37,31 N16 -> 37,30), ea + t1 in (37,30), t1 at N20 -> LE I20 -> C4 X36 Y31 I7 ->
+  (37,31) line 28 (v37b chain); b + eb + t2 in (37,31), t2 at N12 -> I12 -> (38,31) line 20 (hzA hop); LFSR l[6:0] in
+  (38,31) N4..N16, LED reg N2. PNR_HORIZ=1 PNR_HORIZ_ONLY=37,38,12,20 PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=20,7,28
+  PNR_NO_IO_RESERVE=1, TREE=clock_tree_L37x31_37x30_38x31.json + tree_gap. Spine frames = tree build, simcheck2
+  6000 cycles 0, rbf.py OK. qcheck2 pending (Quartus slots held by natiso 39).
+- 2026-12-01 board: pnr_lfsr2v_open (2b02f1ee) PASS: LED0 off, then irregular ~6 steps/s. Both hops and the tree were
+  already board-proven; first open-flow design using a vertical AND a horizontal inter-LAB hop.
