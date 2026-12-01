@@ -427,7 +427,7 @@
 -70
 ]
 ],
-"validated": true,
+"validated": false,
 "method": "natiso-core-phase",
 "board": "dest 31 (phase 3, never measured) FAIL 2026-12-01 pnr_v39_open; this phase not board-tested"
 },
@@ -476,7 +476,7 @@
 -70
 ]
 ],
-"validated": true,
+"validated": false,
 "method": "natiso-core-phase",
 "board": "dest 31 (phase 3, never measured) FAIL 2026-12-01 pnr_v39_open; this phase not board-tested"
 },
@@ -1114,7 +1114,7 @@
 -63
 ]
 ],
-"validated": true,
+"validated": false,
 "method": "natiso-core-phase",
 "board": "dest 31 (phase 3, never measured) FAIL 2026-12-01 pnr_v39b_open + pnr_v39m_open; this phase not board-tested"
 },
@@ -1163,7 +1163,7 @@
 -63
 ]
 ],
-"validated": true,
+"validated": false,
 "method": "natiso-core-phase",
 "board": "dest 31 (phase 3, never measured) FAIL 2026-12-01 pnr_v39b_open + pnr_v39m_open; this phase not board-tested"
 },

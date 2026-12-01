@@ -90,31 +90,44 @@ print(f"results {len(res)}, chains {len(groups)}: accepted {len(acc)}; rejected 
 p = f"{R}/fuzz/col_vert_{X}.json"
 prev = json.load(open(p)) if os.path.exists(p) else []
 ka = {json.dumps(e["chain"]) for e in acc} | {json.dumps(e["chain"]) for e in prev if e.get("method", "").startswith("natiso-core")}
-for a in acc:                                       # keep board notes (and board FAIL -> unvalidated) of recomputed entries
-    for e in prev:
-        if e["chain"] == a["chain"] and e.get("phase") == a["phase"] and "board" in e:
-            a["board"] = e["board"]
-            if "FAIL" in e["board"]:
-                a["validated"] = False
 # outside column 38: a line select is 2 bits in the dest row band (0 <= db < 70); 1 bit = its partner probably
 # alternates with row parity and fell out of the intersection (chain A) -> keep, but unvalidated
-if X != 38:
-    for a in acc:
-        if len([b for b in a["bits"] if 0 <= b[1] < 70]) != 2:
+# column 38 (2026-12-01): only the clear case, exactly ONE select bit (more bits = known residue cases, kept)
+for a in acc:
+    nsel = len([b for b in a["bits"] if 0 <= b[1] < 70])
+    if (nsel != 2) if X != 38 else (nsel == 1):
+        if True:
             a["validated"] = False; a["suspect"] = "dest select is not 2 bits (row-parity bit dropped?)"
-# outside column 38: rows of one parity only (e.g. 25/29/33) do not justify phase-free -> one entry per observed phase
-if X != 38:
-    acc2 = []
+# rows of one parity only (outside column 38) and C4 chains not measured at all 4 dest-row phases (all columns; the
+# C4-wire -> line-mux code depends on dest row mod 4: board v39/v39b/v39m FAIL 2026-12-01) are not phase-free:
+# one entry per measured phase; phase entries keep only rows of their own phase (dropped if none)
+acc2 = []
+for a in acc:
+    c4 = any(h[0] == "C4" for h in a["chain"])
+    ph4 = {y % 4 for y in a["rows"]}
+    if a["phase"] is None and ((X != 38 and len({y % 2 for y in a["rows"]}) == 1) or (c4 and len(ph4) < 4)):
+        for ph in sorted(ph4):
+            acc2.append(dict(a, phase=ph, rows=[y for y in a["rows"] if y % 4 == ph], method=a["method"] + "-phase"))
+    elif a["phase"] is not None and c4:
+        r = [y for y in a["rows"] if y % 4 == a["phase"]]
+        if r:
+            acc2.append(dict(a, rows=r))
+    else:
+        acc2.append(a)
+acc = acc2
+# board notes: a previous entry's note goes to the recomputed entries of the same chain at the phase it was proven
+# at ("board_phase" if given, else the entry's own phase; None = all); FAIL -> unvalidated
+for e in prev:
+    if "board" not in e:
+        continue
+    bp = e.get("board_phase", e.get("phase"))
     for a in acc:
-        # C4 chains: the C4 wire -> line mux code depends on dest row mod 4 (board v39/v39b/v39m FAIL, 2026-12-01:
-        # rows 25,26,29,30 = phases 1,2 only, used at row 31 = phase 3) -> phase-free only if all 4 phases were seen
-        c4 = any(h[0] == "C4" for h in a["chain"])
-        if a["phase"] is None and (len({y % 2 for y in a["rows"]}) == 1 or (c4 and len({y % 4 for y in a["rows"]}) < 4)):
-            for ph in sorted({y % 4 for y in a["rows"]}):
-                acc2.append(dict(a, phase=ph, rows=[y for y in a["rows"] if y % 4 == ph], method=a["method"] + "-phase"))
-        else:
-            acc2.append(a)
-    acc = acc2
+        if a["chain"] == e["chain"] and (bp is None or a["phase"] is None or a["phase"] == bp):
+            a["board"] = e["board"]
+            if "board_phase" in e:
+                a["board_phase"] = e["board_phase"]
+            if "FAIL" in e["board"] and not e["board"].startswith("PASS"):
+                a["validated"] = False
 # entries with a board note are never dropped by a recompute
 ka -= {json.dumps(e["chain"]) for e in prev if "board" in e and json.dumps(e["chain"]) not in {json.dumps(a["chain"]) for a in acc}}
 merged = acc + [e for e in prev if json.dumps(e["chain"]) not in ka]   # earlier natiso-core entries are recomputed

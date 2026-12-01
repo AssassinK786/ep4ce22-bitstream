@@ -899,3 +899,43 @@ our own routing clocks every FF from BLK_CLK_BUF).
   recorded on the measured-phase entries as notes ("phase 3 never measured"). No column-39 entry remains for
   (I0,C4 12,line 12) or (I3,C4 13,line 28) at phase 3. Caveat: natiso_accept sets validated=false on any entry whose board
   note contains FAIL, so a rerun will unvalidate those measured-phase entries (conservative).
+
+## Column 38 under the 4-phase rule (2026-12-01)
+- natiso_accept.py generalised (backup scratchpad natiso_accept.py.bak_phase4 = before; tables *_before_phase4.json,
+  *_before_gen.json): the 4-phase split of C4 chains now applies to ALL columns (mod-2 split still X != 38 only);
+  phase entries keep only rows of their own phase (dropped if none). Board notes move to the recomputed entry of the
+  same chain at "board_phase" (else the old entry's phase). A note marks validated=false only if it contains FAIL and
+  does not start with PASS (chD3's PASS note mentions the earlier FAIL).
+- col_vert_38.json board_phase set by hand from the board designs: chC LE(0,-1,I12)->C4(0,0,4)->line 1 dest 31 -> 3;
+  chB LE(0,1,I17)->C4(0,-3,18)->line 2 dest 30 -> 2; chD/chD3 I19 and chD2 I21 ->C4(0,0,8)->line 4 dest 31 -> 3; chA
+  LE(0,1,I14)->C4(0,-3,16)->line 10 dest 30 -> 2; line-11 (old entry, phase 0) -> 0. The dy=-2 chain
+  LE(0,-2,I12)->C4(0,-1,4)->line 1 carried a "PASS pnr_chC" note by mistake (chC used dy=-1) -> note removed.
+- Recompute 38 (496 results): 249 entries (was 228), 83 validated (was 62; the increase is from splits, one entry per phase);
+  34 (chain,phase) keys removed and 55 added; no entry that kept its key changed bits or validated state. 25
+  validated chains are now per-phase only. Board marks after the recompute: chC phase 3 rows 27,31; chB phase 2 rows
+  26,30; chD phase 3 row 27; chD2 phase 3 rows 27,31; chA phase 2 rows 26,30; line-11 phase 0. 37/39 rerun with the
+  same code: board marks unchanged (37: 46 entries/26 validated; 39: 26/11, the measured-phase entries carrying the v39 FAIL notes are now unvalidated).
+- Correction to the numbers above: after adding dest row 33 (natiso 38 DROWS=33, 528 results total) the recompute gave 250
+  entries / 84 validated. Against the pre-row-33 table: 0 keys removed, 1 added ([23,8,4] dy -2 phase 1, row 33 only),
+  no same-key changes, and the 6 board marks were unchanged. Row 33 adds only phase 1. No board-proven chain gained a NEW phase
+  (chD2 already had phase 1 from rows 25/29). Still unmeasured: phase 0 for chC/chD/chD2 and phase 3 for chB. Natural
+  natiso cannot force a chain to appear there.
+- Single-select-bit guard for column 38 too (natiso_accept.py; X != 38 keeps "!= 2"; X == 38 flags exactly 1 select
+  bit in db 0..69, because 3-4-bit cores there are known residue cases): 28 entries suspect/unvalidated, e.g. [23,8,4]
+  dy -2 (15,17) alone where line 4 is otherwise (13,17)+(14,16). col_vert_38.json now 250 entries / 58 validated;
+  board marks intact (backup scratchpad col_vert_38_before_sel1.json).
+- Local-line conflict found while building the test: line 10 of a LAB is also the own-feedback line of a carry-chain LE at
+  N18 (LE_BUFFER I19 -> LOCAL_INTERCONNECT I10 -> N18.dataa in every carry-chain build). A vertical chain landing on
+  line 10 can't share its LAB with a carry chain spanning N18. Lines 15/29/1 are likewise N0/N30/N4 feedback lines.
+- Board test work/pnr_chA31_open.rbf (sha256 f4005da4aaad4998...): work/pnr/chA31.v. Chain A LE(0,1,I14)->C4(0,-3,16)->
+  line 10 at dest (38,31) = phase 3, MEASURED at rows 27/31 (odd-row code (13,44)+(14,44)+(19,-47)+(21,-47)) but
+  board-proven so far only at phase 2 (even-row code with (13,45)). (38,32): c 6 bit + ec, c2 5 bit + e, toggle d3 at N14
+  (every 2^11 clocks) -> chain A -> (38,31) line 10 -> f (N30, only LE there besides LED reg) -> proven down link I30 ->
+  (38,30) line 15 -> e2 + 12-bit b; r <= b[11] at (38,30) N0 -> proven up link I1 -> (38,31) line 29 -> LED reg. Fully
+  pinned place work/pnr/place/pnr_chA31.txt; PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=14,16,10 PNR_NO_IO_RESERVE=1,
+  default tree clock_tree_pnr.json (board-proven; clock frames identical to pnr_chD3_open). Checks: pips contain
+  LE_BUFFER X38Y32 I14 -> C4 X38 Y28 I16 -> line 10; rbf has (13,44)(14,44)(19,-47)(21,-47)=1 and (13,45)=0 at (38,31);
+  no datac on arithmetic LEs; simcheck2 20000 cycles 0; rbf.py OK. qcheck2: Quartus uses the same source I14 but
+  C4 X38 Y28 I17 -> line 8 (no table entry), so 7 bits differ = that chain + clock (1840/1841). Expected: LED0 starts off,
+  then steady ~6 Hz (period 2^23). FAIL -> chain A's odd-row/phase-3 code is wrong (the down and up links are proven).
+- 2026-12-01 board: pnr_chA31_open (f4005da4) PASS (LED0 off, then steady ~6 Hz). Chain A LE(0,1,I14)->C4(0,-3,16)->line 10 phase 3 (odd-row code (13,44)(14,44)(19,-47)(21,-47)) is board-proven at dest (38,31); col_vert_38.json phase-3 entry marked PASS, board_phase 3 (phase 2 keeps its own PASS).
