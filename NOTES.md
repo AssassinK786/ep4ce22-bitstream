@@ -939,3 +939,29 @@ our own routing clocks every FF from BLK_CLK_BUF).
   C4 X38 Y28 I17 -> line 8 (no table entry), so 7 bits differ = that chain + clock (1840/1841). Expected: LED0 starts off,
   then steady ~6 Hz (period 2^23). FAIL -> chain A's odd-row/phase-3 code is wrong (the down and up links are proven).
 - 2026-12-01 board: pnr_chA31_open (f4005da4) PASS (LED0 off, then steady ~6 Hz). Chain A LE(0,1,I14)->C4(0,-3,16)->line 10 phase 3 (odd-row code (13,44)(14,44)(19,-47)(21,-47)) is board-proven at dest (38,31); col_vert_38.json phase-3 entry marked PASS, board_phase 3 (phase 2 keeps its own PASS).
+
+## Three-column demo: Knight Rider on LED0..7 (2026-12-01) — work/pnr/knight.v
+- LED1..7 ARE reachable: the out31 bundle (LED1..7 at LAB (38,31) N4..N16, next to LED0 N2) is board-proven by
+  examples/de0nano_cnt25_openflow (after the 2026-11-26 clock-row fix). Pins = examples/de0nano_cnt25_openflow.pins.
+- Design (only board-proven hops/phases): column 39 = v39c prescaler ((39,32) c[10:0]+e+d3 -> I3 -> C4 X38 Y28 I13 ->
+  (39,31) line 29, phase 3; e2 + b39[11:0]; r39 at N24 -> I24 -> (38,31) line 12): r39 toggles every 2^22 clocks.
+  Column 37 = lfsr2v prescaler (a 37,31 N16 -> 37,30; t1 37,30 N20 -> I20 -> C4(-1,0,7) -> (37,31) line 28; b, eb, t2
+  at 37,31 N12 -> I12 -> (38,31) line 20): t2 pulses every 2^23. Column 38 (38,31): m toggles on t2 (run/pause every
+  2^23 clocks ~0.17 s), s = edge(r39) & m, 4-bit carry chain k += s, LED[i] <= (pos == i), pos = k[3] ? ~k[2:0] : k[2:0].
+  So a dot bounces LED0 -> LED7 -> LED0 (2 steps dwell at each end), stepping every 2^22 clocks (~12 steps/s) while m=1
+  and pausing while m=0 (bursts of ~2 steps alternating with ~0.17 s pauses).
+- New 5-LAB tree fuzz/clock_tree_L37x31_37x30_38x31_39x32_39x31.json (clk_rows lset; Quartus clocks all five LABs on I5,
+  so no PNR_CLKLINE) + tree_gap (5 entries). Not board-proven as a set (each LAB/line already was).
+- Build: place work/pnr/place/pnr_knight.txt (39/37 prescaler cells pinned as in v39b/v39c and lfsr2v),
+  PNR_HORIZ=1 PNR_HORIZ_ONLY="37,38,12,20;39,38,24,12" PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY="20,7,28;3,13,29",
+  --pins work/pnr/knight.pins --bundle out31 --labs 37,31:37,30:38,31:39,32:39,31. 70 LEs, 235 hops. The only inter-LAB
+  routes are the 4 board-proven hops (checked in pips). Checks: hop bits written ((-17,67)=0 at 39,31 as v39c), spine
+  frames = tree build, no datac on arithmetic LEs, simcheck2 20000 cycles 0 mismatches (8 outputs), rbf.py OK.
+  qcheck2: Quartus accepts every cell and takes the same 4 hops (37 lands on line 27 like lfsr2v). 35 bits differ: the
+  line-27/28 bits, the four (39,31) datad-related bits seen in v39c, clock, and far-column LED pin routes (known out31
+  behaviour).
+- work/pnr_knight_open.rbf sha256 a155e73ccdc3f3da1bad515d4353c2ad04ad1ff29cff925729a6e106cc109149.
+  Expected: LED0 lights at once (k = 0), stays ~0.17 s (m = 0), then a single dot moves LED0->LED7->LED0 in short
+  bursts (~12 steps/s), pausing ~0.17 s between bursts; a full sweep there and back takes ~2-3 s.
+  Interpretation: dot never moves (LED0 stays on) = 39 path or m path dead (both hops individually proven -> suspect tree).
+- 2026-12-01 board: pnr_knight_open (a155e73c) PASS: dot moves LED0 -> LED7 and back. Tree clock_tree_L37x31_37x30_38x31_39x32_39x31.json board-proven. Copied to examples/de0nano_knight_rider_3col_openflow.{rbf,v,pins}.
