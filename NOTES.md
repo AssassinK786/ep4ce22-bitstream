@@ -878,3 +878,24 @@ our own routing clocks every FF from BLK_CLK_BUF).
       chain (I3 -> C4 X38 Y28 I13 -> line 29) and hop; model-vs-Quartus only the 4 unexplained bits above.
   Expected each: LED0 off, then steady ~6 Hz. Reading: (a) PASS = the hop is fine and v39b failed in its (39,31) logic;
   (a) FAIL + (b) PASS = line-28 selection; both FAIL = suspect C4-fed line -> datab LIM in column 39, or the 4 bits.
+- 2026-12-01 board: pnr_v39m_open (743170b2) FAIL, pnr_v39c_open (3b7f2d9c) PASS. The hop LE(39,32) I3 -> C4 X38 Y28 I13 works.
+  Quartus's line-29 select (-19,67) works, but the natiso line-28 code (-19,63)(-17,63) is wrong at dest row 31.
+- Why natiso gave line 28 (diagnosis): for C4(-1,-3,13) -> line 28 natiso measured (-19,63)(-17,63) only at dest rows
+  25,26,29,30 (row mod 4 = 1,2; nat vs base: no 1->0 bits). At dest 31 (mod 4 = 3), Quartus's own v39 build used the
+  same two bits for a DIFFERENT wire, C4 X38 Y28 I12 -> line 28. So the C4-wire -> line-mux input mapping
+  shifts with the dest row mod 4 (the C4 tap position). At row 31 our bits picked the I12 input, which nothing
+  drives, so line 28 stayed constant. Our acceptance rule had taken "both parities seen" (mod 2) as enough for
+  phase-free. v39 (C4 X39 I12 -> line 12, rows 25,28,29,32 = mod 4 1,0) is the same case at the unmeasured phase 3.
+- Audit: every board PASS chain in columns 37/38 was used at a dest row whose mod-4 phase WAS measured (38: chC 31,
+  chB 30, chD/D2/D3 31 with row 27, L11 phase 0; 37: v37 31, v37b 31, v37d all rows). The two v39 FAILs are the only
+  uses at an unmeasured phase -> consistent. Column 38 still has 27 validated phase-free C4 entries with < 4 phases
+  measured (not recomputed here; per NOTES do not rerun natiso_accept 38 blindly). Treat them as proven only at
+  their measured phases until split.
+- natiso_accept.py (X != 38): C4 chains are phase-free only if all 4 dest-row phases were measured; otherwise one
+  entry per measured phase (backup scratchpad natiso_accept.py.bak_phase4; table backups col_vert_39/37_before_phase4).
+  Reruns: col_vert_39.json 26 entries / 12 validated, col_vert_37.json 44 / 24 validated (+ the v37 hand entry
+  I22 -> C4(-1,0,8) -> line 32 split by hand into phases 1/2/3, PASS kept on phase 3 only; v37b PASS kept on phase 3 only).
+  Column 39: the line-29 entry (quartus-own-build) is now phase 3, validated, board PASS. The board FAILs of v39/v39b/v39m are
+  recorded on the measured-phase entries as notes ("phase 3 never measured"). No column-39 entry remains for
+  (I0,C4 12,line 12) or (I3,C4 13,line 28) at phase 3. Caveat: natiso_accept sets validated=false on any entry whose board
+  note contains FAIL, so a rerun will unvalidate those measured-phase entries (conservative).

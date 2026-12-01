@@ -106,7 +106,10 @@ if X != 38:
 if X != 38:
     acc2 = []
     for a in acc:
-        if a["phase"] is None and len({y % 2 for y in a["rows"]}) == 1:
+        # C4 chains: the C4 wire -> line mux code depends on dest row mod 4 (board v39/v39b/v39m FAIL, 2026-12-01:
+        # rows 25,26,29,30 = phases 1,2 only, used at row 31 = phase 3) -> phase-free only if all 4 phases were seen
+        c4 = any(h[0] == "C4" for h in a["chain"])
+        if a["phase"] is None and (len({y % 2 for y in a["rows"]}) == 1 or (c4 and len({y % 4 for y in a["rows"]}) < 4)):
             for ph in sorted({y % 4 for y in a["rows"]}):
                 acc2.append(dict(a, phase=ph, rows=[y for y in a["rows"] if y % 4 == ph], method=a["method"] + "-phase"))
         else:
