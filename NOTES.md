@@ -804,3 +804,77 @@ our own routing clocks every FF from BLK_CLK_BUF).
   6000 cycles 0, rbf.py OK. qcheck2 pending (Quartus slots held by natiso 39).
 - 2026-12-01 board: pnr_lfsr2v_open (2b02f1ee) PASS: LED0 off, then irregular ~6 steps/s. Both hops and the tree were
   already board-proven; first open-flow design using a vertical AND a horizontal inter-LAB hop.
+- lfsr2v qcheck2: Quartus accepts every cell; it takes the same vertical C4 (X36 Y31 I7) but lands on (37,31) line 27
+  instead of 28, plus the same horizontal hop. Models-on-Quartus-routing vs Quartus: 4 bits, (1803,19)(1806,19)
+  (1810,107)(1816,106) = the line-27 vs line-28 choice; nothing else.
+
+## Column-39 vertical chains (2026-12-01) — col_vert.py natiso 39, natiso_accept.py 39
+- natiso X=39, dest rows 25..33, dy +-1/+-2, 16 slots: 528 results (rows 32/33 fewer), 226 chains.
+- Column 39 has NO (19,-2)/(21,-1). Its constant base artefact lies in column 38's frames 19/20 (= 39's -16/-15):
+  (-16,-1)+(-15,-1) at dest rows 25,26,27,30,31 and (-16,2)+(-15,3) at rows 28,29,32,33 (64/64 at every row).
+  natiso_accept.py: ART for X == 39 = these 4 bits (backup scratchpad natiso_accept.py.bak_x39).
+- natiso_accept 39: 11 cores (172 < 3 rows, 26 leave-one-out, 17 residue). fuzz/col_vert_39.json 12 entries,
+  8 validated, 4 suspect (one line-select bit). Codes match column 38's where both exist, e.g.
+  LE(0,-1,I12)->C4(0,0,4)->line 1 = (13,5)(14,4)(19,89)(21,89) = column-38 chain C (board-proven there).
+- Board test work/pnr_v39_open.rbf (sha256 42456b45b4fc6c04...): work/pnr/v39.v. 14-bit counter + e + toggle d3 in
+  (39,32) (d3 at N0); ONE vertical hop LE(39,32) I0 -> C4 X39 Y28 I12 -> (39,31) line 12, code (13,57)(14,57)(19,-70)
+  (21,-70) (phase-free, rows 25,28,29,32); in (39,31) each d3 toggle increments b[8:0]; r <= b[8] at N24 -> board-
+  proven I24 -> (38,31) line 12 -> LED. LAB set + tree = board-proven hzC (clock_tree_L39x32_39x31_38x31.json,
+  PNR_CLKLINE="39,32:3"). Place work/pnr/place/pnr_v39.txt; PNR_HORIZ=1 PNR_HORIZ_ONLY=39,38,24,12
+  PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=0,12,12 PNR_NO_IO_RESERVE=1. Checks: hop bits written, spine frames = tree
+  build, no datac on arithmetic LEs, simcheck2 40000 cycles 0 (b steps covered), rbf.py OK. qcheck2: Quartus accepts
+  all cells, same horizontal hop, but its own vertical choice is LE I1 -> C4 X38 Y28 I12 -> line 28; 11 differing
+  bits = that chain's 4 ((1874,68)(1876,68)(1877,201)(1878,201)) + clock (1837 row 32, (1841,96)), as hzC.
+  Expected: LED0 starts off, steady ~6 Hz (period 2^23 clocks).
+  (A tree for 39:31,39:30,38:31 was also built, fuzz/clock_tree_L39x31_39x30_38x31.json, unused/unproven.)
+
+## Column-37 2-rows-below chain test (2026-12-01)
+- work/pnr_v37d_open.rbf (sha256 1f60988e53431e6a...): work/pnr/v37d.v (= v37b with the counter in (37,30) N0.. ->
+  (37,29), divider in (37,29)); d3 at (37,29) N22 -> ONE vertical hop LE I22 -> C4 X36 Y30 I8 -> (37,31) line 19,
+  code (-19,18)(-17,18)(-16,189)(-15,189) (accepted at all 9 rows 25..33) -> r (37,31) N12 -> proven I12 -> (38,31)
+  line 20. NEW tree fuzz/clock_tree_L37x31_37x30_37x29_38x31.json (clk_rows lset; Quartus uses I5 everywhere) +
+  tree_gap (6 entries); not board-proven. Place work/pnr/place/pnr_v37d.txt; PNR_HORIZ_ONLY=37,38,12,20
+  PNR_COLV_ONLY=22,8,19, other env as v37. Checks: hop bits written, spine frames = tree build, simcheck2 0, rbf OK;
+  qcheck2: Quartus routes the SAME vertical chain and horizontal hop; 13 differing bits all clock (1836/1837, (1841,98)).
+  Expected: LED0 starts off, steady ~6 Hz. FAIL -> suspect the new tree first (LAB 37,29).
+- 2026-12-01 board: pnr_v37d_open (1f60988e) PASS (LED0 off, then steady ~6 Hz). Board-proven: column-37 chain LE(0,-2,I22) -> C4(-1,-1,8) -> line 19 (marked in col_vert_37.json) and tree clock_tree_L37x31_37x30_37x29_38x31.json.
+- 2026-12-01 board: pnr_v39_open (42456b45) FAIL (LED0 no blink; board re-checked with hzA PASS). Chain LE(0,1,I0)->C4(0,-3,12)->line 12 set validated=false + board FAIL in col_vert_39.json. Its per-row natiso codes are identical at rows 25/28/29/32 (no parity bit visible), but dest row 31 (phase 3) and row 30 were never measured for it; cause open.
+- Alternative work/pnr_v39b_open.rbf (sha256 61b9aea0e049ef60...): work/pnr/v39b.v = v39 rebalanced (11-bit counter c +
+  e + toggle d3 in (39,32); 12-bit b counting d3 toggles + e2 + r in (39,31); period 2^23). Vertical hop: d3 (39,32) N2
+  -> LE I3 -> C4 X38 Y28 I13 (column-38 C4) -> (39,31) line 28, entry LE(0,1,I3)->C4(-1,-3,13)->line 28, code
+  (-19,63)(-17,63)(-16,-63)(-13,-63), phase-free, rows 25,26,29,30 (both parities; this is also the C4 wire
+  Quartus chose for v39). Then the proven I24 -> (38,31) line 12. Same board-proven tree/LAB set as hzC.
+  Fully pinned placement work/pnr/place/pnr_v39b.txt (annealer kept splitting the counters across LABs otherwise).
+  PNR_COLV_ONLY=3,13,28, other env as v39. Checks: hop bits written, spine frames = tree build, no datac on arith,
+  simcheck2 20000 cycles 0, rbf.py OK. qcheck2: Quartus accepts all cells and uses the SAME source buffer I3 and
+  C4 X38 Y28 I13 (it lands on line 29, we on 28) and the same horizontal hop; 14 differing bits = clock (1837,
+  (1841,96)) + the line 28/29 choice and LUT-input selects. Expected: LED0 off, then steady ~6 Hz.
+- 2026-12-01 board: pnr_v39b_open (61b9aea0) FAIL (LED0 no blink). Two column-39 vertical chains fail (v39 line 12, v39b
+  line 28 via column-38 C4), while hzC (same LAB set + tree) passes.
+- Diagnosis without board time:
+  * qcheck2 "models on Quartus's routing vs Quartus" in the column 38/39 window: v39 = exactly Quartus's own chain
+    (I1 -> C4 X38 Y28 I12 -> line 28: (-19,63)(-17,63)(-16,-70)(-15,-70)), which our table lacks; v39b = Quartus's own
+    line-29 landing ((-19,67), driver (-16,-63)(-13,-63)) plus (-12,54)(-3,55)(8,31)(11,55). So no evidence that the
+    line-28 select or the C4 driver bits we wrote are wrong: Quartus's line 28 from a column-38 C4 is (-19,63)+(-17,63),
+    the same bits v39b wrote; Quartus's driver for C4 X38 Y28 I13 from I3 is (-16,-63)+(-13,-63), the same as ours.
+  * Quartus's select of line 29 from C4 X38 Y28 I13 is ONE bit, (-19,67) (scan of frames -20..-13, db 0..69 vs v39_q).
+    In v39b our own buffer I30 -> line 29 used (-19,67)+(-17,67) (li table) for another net.
+  * LIM (LUT-input) codes: fuzz/lim_codes_ll.json is one LAB-relative table (bits at frames -10..-2 of the LAB's
+    CB, samples from work/rt_*/lb_*), not measured per column. hzC proved it in column 39 only for lines fed by
+    the LAB's own LE buffers (lines 1,3,5,15,30-34). Lines fed by C4 (12, 28) into column-39 LEs on datab
+    (v39: N22/N28.datab, v39b: N26/N30.datab) have never been seen working in column 39. Quartus reads the C4 line
+    on datad (N26/N30.datad in v39b_q). That is still a suspect.
+  * The 4 extra v39b/v39c Quartus bits (-12,54)(-3,55)(8,31)(11,55) appear only when Quartus's sinks are N26/N30.datad
+    from line 29 (not in v39m_q). Unexplained so far; they may belong to that datad use.
+- Bisection builds (same board-proven tree/LAB set as hzC, PNR_CLKLINE="39,32:3", PNR_HORIZ_ONLY=39,38,24,12):
+  (a) work/pnr_v39m_open.rbf (sha256 743170b25511e87a...): work/pnr/v39m.v, 13-bit counter + e + toggle d3 in (39,32)
+      (d3 N2); hop I3 -> C4 X38 Y28 I13 -> (39,31) line 28 -> plain forward register f (39,31) N24 (datab; the only LE
+      in that LAB) -> proven I24 -> (38,31) line 12; e2 + 10-bit b + LED reg in (38,31) (board-proven LAB). Period 2^23.
+      PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=3,13,28, place work/pnr/place/pnr_v39m.txt. simcheck2 20000 cycles 0, rbf OK.
+      qcheck2: Quartus takes the same source/C4 but lands on line 29; model-vs-Quartus = that chain + 3 clock bits.
+  (b) work/pnr_v39c_open.rbf (sha256 3b7f2d9ca631b94a...): v39b with Quartus's own line choice, line 29, code
+      (-19,67)(-16,-63)(-13,-63) (new col_vert_39.json entry, validated=false, method quartus-own-build). PNR_COLV_ONLY=
+      3,13,29 (no PNR_VALIDATED_ONLY). Sinks N26/N28.datab. simcheck2 20000 cycles 0, rbf OK. qcheck2: Quartus routes the SAME
+      chain (I3 -> C4 X38 Y28 I13 -> line 29) and hop; model-vs-Quartus only the 4 unexplained bits above.
+  Expected each: LED0 off, then steady ~6 Hz. Reading: (a) PASS = the hop is fine and v39b failed in its (39,31) logic;
+  (a) FAIL + (b) PASS = line-28 selection; both FAIL = suspect C4-fed line -> datab LIM in column 39, or the 4 bits.

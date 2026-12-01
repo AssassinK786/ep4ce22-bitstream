@@ -22,7 +22,10 @@ from wire_harvest import LIN
 X = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 38
 G = json.load(open(R + "/fuzz/lab_grid.json")); RW = {int(k): tuple(v) for k, v in G["row"].items()}
 # constant base artefact: (19,-2)/(21,-1) in column 38; (23,-2)/(25,-1) in column 37 (4 spine frames between 37/38)
-ART = {(23, -2), (25, -1)} if X == 37 else {(19, -2), (21, -1)}
+ART = {(23, -2), (25, -1)} if X == 37 else \
+    {(-16, -1), (-15, -1), (-16, 2), (-15, 3)} if X == 39 else {(19, -2), (21, -1)}
+# column 39: the base artefact sits in column 38's frames 19/20 (= 39's -16/-15), db -1/-1 at rows 25-27,30,31 and
+# 2/3 at rows 28,29,32,33 (lane dependent); measured 2026-12-01 from 528 natiso results
 TOP = LIN(*RW[max(RW)])
 res = []
 for p in glob.glob(f"{R}/work/cvn_{X}_*/result.json"):

@@ -1000,7 +1000,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core"
+  "method": "natiso-core",
+  "board": "PASS 2026-12-01 pnr_v37d_open (1f60988e), dest (37,31); tree clock_tree_L37x31_37x30_37x29_38x31.json"
  },
  {
   "chain": [
