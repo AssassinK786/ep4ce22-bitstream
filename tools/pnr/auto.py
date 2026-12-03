@@ -23,7 +23,7 @@ opt = lambda f, d=None: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else d
 vfile, name = args[0], args[1]
 extra = [a for a in sys.argv[1:] if a in ("--pins", "--bundle")]
 pnr_args = []
-for f in ("--pins", "--bundle"):
+for f in ("--pins", "--bundle", "--place"):   # --place: optional pinning of single registers (e.g. hop sources)
     if flag(f):
         pnr_args += [f, opt(f)]
 MODE = {"PNR_VALIDATED_ONLY": "1"} if flag("--validated") else {"PNR_PROVEN_ONLY": "1", "PNR_VALIDATED_ONLY": "1"}

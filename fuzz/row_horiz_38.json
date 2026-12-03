@@ -563,7 +563,8 @@
 15
 ]
 ],
-"method": "natiso-core-h-phase"
+"method": "natiso-core-h-phase",
+"board": "PASS 2026-12-03 pnr_r4c_open (b9482b06), dest (38,31); tree clock_tree_L41x32_41x31_38x31.json"
 },
 {
 "chain": [
@@ -1444,7 +1445,8 @@
 19
 ]
 ],
-"method": "natiso-core-h-phase"
+"method": "natiso-core-h-phase",
+"board": "PASS 2026-12-03 pnr_r4b_open (3cfeb730), dest (38,31); tree clock_tree_L34x32_34x31_38x31.json"
 },
 {
 "chain": [

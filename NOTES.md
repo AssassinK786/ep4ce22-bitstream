@@ -1056,3 +1056,28 @@ our own routing clocks every FF from BLK_CLK_BUF).
   tree (column 34 / 41 never run on the board) before the R4 code.
 
 - 2026-12-03 board test (DE0-Nano, SRAM): pnr_r4b_open.rbf PASS (34->38 R4 I5 line 19, tree L34x32_34x31_38x31 proven), pnr_r4c_open.rbf PASS (41->38 R4 I20 line 3, tree L41x32_41x31_38x31 proven); LED0 off then steady ~6 Hz.
+
+## Columns 34..41 auto-placed: r4duo (2026-12-03) — work/pnr/r4duo.v
+- fuzz/row_horiz_38.json: the r4b/r4c R4 entries are now marked board PASS at phase 3 (index 30: 34 I13 -> R4 I5 ->
+  line 19; index 11: 41 I8 -> R4 X38 I20 -> line 3), so PNR_PROVEN_ONLY sees them (backup scratchpad
+  row_horiz_38_before_r4bc_mark.json; file rewritten with indent=0 as before).
+- Design: counter in column 34 (LED0, bit 22 equiv.), counter in column 41 (LED1, bit 23 equiv.), (38,31) registers
+  both and XORs them (LED2). The plain 23/24-bit counters did NOT place (cost 600 = both hop sources on the wrong
+  N): a chain spilling from (X,32) into (X,31) fills slots 0..12/0..14, which contain the R4 source slots 12 (34) and
+  8 (41). Splitting with "if (&lo) hi++" gave 83 LEs (> 75 slots), the enable version 77 LEs (enable on arithmetic
+  LEs costs an extra LUT per bit). Final: lo 15 bits, hi 8 (34) / 9 (41) bits with hi <= hi + (p & ~lo[14]),
+  p <= lo[14] (no enable; same period as one wide counter). Placed with NO pinning.
+  Also added: auto.py passes --place through to pnr.py (not used for the final file).
+- auto.py --labs 34,32:34,31:41,32:41,31:38,31 (PNR_PROVEN_ONLY, --pins work/pnr/tri.pins --bundle out31).
+  NEW tree fuzz/clock_tree_L34x32_34x31_41x32_41x31_38x31.json (Quartus, all LABs on I5; NOT board-proven; note
+  r4b's tree had (34,32) on I1 and r4c's (41,32) on I3, this one differs).
+  Placement: q34 (34,31) slot 12, q41 (41,31) slot 8. Hops: LE_BUFFER(34,31) I13 -> R4 X34 Y31 I5 -> (38,31) line 19,
+  LE_BUFFER(41,31) I8 -> R4 X38 Y31 I20 -> (38,31) line 3 (both board-proven). Checks: spine diffs 0, datac on arith 0,
+  simcheck2 20000 cycles 0 mismatches, rbf.py OK; qcheck2: Quartus routes the SAME two R4 hops; 110 CRAM bits
+  (73 elsewhere, 37 col-38 frames) + 70 periphery differ (same class as pnr_duo: clock + unused LED3-7 bundle routes).
+- work/pnr_r4duo_open.rbf sha256 7a948b2bb1b120b24a6ba624cb6728d503661375c764c9890690f2b29fc06197.
+  Expected: all LEDs off at start; LED0 (A15) ~6 Hz (period 2^23 clk = 168 ms), LED1 (A13) ~3 Hz (336 ms),
+  LED2 (B13) = LED0 XOR LED1 (per 84 ms step L0 0101, L1 0011, L2 0110: ~3 Hz like LED1 but 84 ms later); LED3-7 off.
+  FAIL -> suspect the new 5-LAB tree first (LED0/LED1 both dead = tree; only one dead = that column).
+
+- 2026-12-03 board test: pnr_r4duo_open.rbf PASS (LED0 6 Hz, LED1 3 Hz, LED2 XOR); auto-placed 34..41 via R4 hops; tree L34x32_34x31_41x32_41x31_38x31 proven.
