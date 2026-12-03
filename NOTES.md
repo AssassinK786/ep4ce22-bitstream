@@ -1036,3 +1036,23 @@ our own routing clocks every FF from BLK_CLK_BUF).
   and row_horiz_accept.py now never drops board-noted entries.
 
 - 2026-12-01 board test (DE0-Nano, SRAM): pnr_lfauto_open.rbf PASS (irregular ~6/s), pnr_duo_open.rbf PASS (LED0 6 Hz, LED1 3 Hz, LED2 XOR; tree L37x32_37x31_39x32_39x31_38x31 proven), pnr_kauto_open.rbf PASS (Knight Rider bounce; tree L38x33_38x32_38x31_37x33_37x32 and hzB line 28 at row 32 proven).
+- R4 3-4 columns away completed (34, 35, 41 -> 38; 128 specimens each, all LE_BUFFER -> R4 -> line). row_horiz_accept 38: 83 entries; validated R4 phase entries now 34: 15, 35: 4, 41: 18 (+6 suspect single-select), 36: 8, 40: 6. All four board PASS entries kept (39 I24, 37 I12/I29, 36 R4 I10). Backup scratchpad row_horiz_38_before_r4c.json. None of the new 34/35/41 entries is board-tested.
+
+## R4 board tests from columns 34 and 41 (2026-12-03) — work/pnr/r4b.v, r4c.v
+- Same design as r4a (prescaler a in (X,32), b + s in (X,31), s <= b[5] -> ONE R4 hop -> LED reg in (38,31)); only
+  the source column changes. New trees (Quartus, clk_rows.py lset, not board-proven): clock_tree_L34x32_34x31_38x31.json
+  ((34,32) on I1 -> PNR_CLKLINE="34,32:1"), clock_tree_L41x32_41x31_38x31.json ((41,32) on I3 -> "41,32:3").
+  Note: LE_BUFFER I<b> belongs to LE N(b & ~1) (buffers m, m+1 of LE m): I13 -> s at N12 (N13 failed to route).
+- work/pnr_r4b_open.rbf (sha256 3cfeb7307d53442e...): place s 34,31,12 / b[0] 34,31,16 / a[0] 34,32,4.
+  Hop LE_BUFFER(34,31) I13 -> R4 X34 Y31 I5 -> (38,31) line 19, code (-162,24)(-161,24)(-19,18)(-17,19) (phases 1/2/3).
+  PNR_HORIZ_ONLY="34,38,13,5,19". Checks: hop bits set, spine frames = tree build, no datac on arith, simcheck2 6000 0,
+  rbf.py OK, tree_gap 2. qcheck2: Quartus routes the SAME hop; 25 bits differ (19 clock 1836/1837/1841, 6 at
+  1702..1727 = the same 6 source-column clock bits as r4a, shifted 2 columns).
+- work/pnr_r4c_open.rbf (sha256 b9482b06c6830178...): place s 41,31,8 / b[0] 41,31,12 / a[0] 41,32,4.
+  Hop LE_BUFFER(41,31) I8 -> R4 X38 Y31 I20 -> (38,31) line 3, code (13,12)(14,12)(118,14)(119,15) (phase 3, rows 27/31;
+  4 select bits, not suspect). PNR_HORIZ_ONLY="41,38,8,20,3". Same checks pass; tree_gap 1; qcheck2: same hop, 7 bits
+  differ, all column-38 clock frames (1837, 1841).
+- Expected (both): LED0 starts off, then steady ~6 Hz blink (toggle every 2^22 clocks = 84 ms). FAIL -> suspect the new
+  tree (column 34 / 41 never run on the board) before the R4 code.
+
+- 2026-12-03 board test (DE0-Nano, SRAM): pnr_r4b_open.rbf PASS (34->38 R4 I5 line 19, tree L34x32_34x31_38x31 proven), pnr_r4c_open.rbf PASS (41->38 R4 I20 line 3, tree L41x32_41x31_38x31 proven); LED0 off then steady ~6 Hz.

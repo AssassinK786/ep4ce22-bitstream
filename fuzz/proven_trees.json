@@ -206,5 +206,41 @@
   ],
   "tree": "clock_tree_L38x33_38x32_38x31_37x33_37x32.json",
   "board": "pnr_kauto"
+ },
+ {
+  "labs": [
+   [
+    34,
+    32
+   ],
+   [
+    34,
+    31
+   ],
+   [
+    38,
+    31
+   ]
+  ],
+  "tree": "clock_tree_L34x32_34x31_38x31.json",
+  "board": "pnr_r4b"
+ },
+ {
+  "labs": [
+   [
+    41,
+    32
+   ],
+   [
+    41,
+    31
+   ],
+   [
+    38,
+    31
+   ]
+  ],
+  "tree": "clock_tree_L41x32_41x31_38x31.json",
+  "board": "pnr_r4c"
  }
 ]
