@@ -269,6 +269,43 @@
 "chain": [
 [
 "LE_BUFFER",
+-1,
+0,
+0
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+15
+]
+],
+"x": 37,
+"xs": 36,
+"validated": true,
+"phase": null,
+"rows": [
+29,
+30,
+31,
+32
+],
+"bits": [
+[
+-19,
+-1
+],
+[
+-17,
+-2
+]
+],
+"method": "natiso-core-h"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
 1,
 0,
 13
@@ -493,5 +530,43 @@
 ]
 ],
 "method": "natiso-core-h"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-1,
+0,
+17
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+34
+]
+],
+"x": 37,
+"xs": 36,
+"validated": true,
+"phase": null,
+"rows": [
+29,
+30,
+31,
+32
+],
+"bits": [
+[
+-16,
+36
+],
+[
+-14,
+37
+]
+],
+"method": "natiso-core-h",
+"board": "PASS 2026-12-03 pnr_hz37_open, dest (37,31); tree clock_tree_L36x32_36x31_37x31_38x31.json"
 }
 ]

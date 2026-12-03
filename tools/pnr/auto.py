@@ -2,7 +2,7 @@
 """Automatic multi-column open flow: pick a LAB set, get its clock tree, place + route + emit, check.
 No pinned placement: the LAB set is chosen here, everything inside it by pnr.py's annealer.
 
-  python3 tools/pnr/auto.py design.v NAME [--pins F --bundle out31] [--proven | --validated] [--max-labs 6]
+  python3 tools/pnr/auto.py design.v NAME [--pins F --bundle out31] [--proven | --validated] [--max-labs 6] [--cols 36,40]
 
 Hop tables: --proven (default) = PNR_PROVEN_ONLY (board-PASS entries at their proven dest-row phase, rows 25..33;
 vertical direct links I1/I30 in column 38 only); --validated = PNR_VALIDATED_ONLY.
@@ -84,7 +84,10 @@ def candidates(maxl):
         seen.append([tuple(l) for l in e["labs"]])
     E = reach_graph()
     adj = lambda a, b: (a, b) in E and (b, a) in E or (a[0] == b[0] == 38 and abs(a[1] - b[1]) == 1)
-    pool = sorted({l for e in E for l in e if 36 <= l[0] <= 40 and 28 <= l[1] <= 33})
+    # --cols X0,X1: column range of grown sets (default 36,40 = the column-38-centred behaviour); hops into any
+    # destination column come from its own fuzz/row_horiz_<x>.json table (pnr.py loads them all)
+    x0, x1 = map(int, opt("--cols", "36,40").split(","))
+    pool = sorted({l for e in E for l in e if x0 <= l[0] <= x1 and 28 <= l[1] <= 33})
     grown = []
     for k in range(3, maxl + 1):
         for comb in itertools.combinations([p for p in pool if p != LED], k - 1):

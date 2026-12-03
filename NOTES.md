@@ -1081,3 +1081,61 @@ our own routing clocks every FF from BLK_CLK_BUF).
   FAIL -> suspect the new 5-LAB tree first (LED0/LED1 both dead = tree; only one dead = that column).
 
 - 2026-12-03 board test: pnr_r4duo_open.rbf PASS (LED0 6 Hz, LED1 3 Hz, LED2 XOR); auto-placed 34..41 via R4 hops; tree L34x32_34x31_41x32_41x31_38x31 proven.
+
+## Horizontal hops into columns 37 and 39 (2026-12-03) — more columns, step 1
+- Sweep (default fitter, no QFAST, J=1, 8 source slots SNS=0,4,..,28; narrower than column 38's 16 slots):
+  direct 40->39 and 36->37 at dest rows 29..32 (64 specimens, work/logs/rh_3739_sweep.log); R4 39->37 and
+  37->39 (2 columns away) at dest rows 26..31 (96, work/logs/rh_3739_r4.log). LAB columns near 38 (LEG): 30-32,
+  34-41, 43-45. NOT swept: R4 from 3-4 columns away (33/34/35 -> 37, 41/43 -> 39), R4 35->37 and 41->39, direct
+  into 36 or 40 (so 36/40 are leaf columns for auto's two-way rule).
+- row_horiz_accept 37 / 39 after the direct specimens: no entry lost or changed; new 36->37: I0 -> line 15
+  (-19,-1)(-17,-2) and I17 -> line 34 (-16,36)(-14,37); new 40->39: I24->12, I5->2, I16->8, I28->13. Codes are the
+  same as for the same buffer/line in 37->38/38->39 (left) and 39->38/38->37 (right): column-independent again
+  (I0 -> line 15 has no counterpart yet).
+- After adding the R4 specimens the recompute DROPPED 5 38->37 and 3 38->39 direct entries (row-common statistics
+  shift, same as 2026-12-01). Fixed by merging: fuzz/row_horiz_<37|39>.json = the post-direct tables (backups
+  scratchpad bak/row_horiz_*_after_direct.json, pre-session bak/row_horiz_3[789].json) + only the new R4 entries.
+  Do not rerun row_horiz_accept 37/39 blindly; merge.
+- R4 39->37: chains vary per row/slot (max 4 repeats of 96 sample chains) -> nothing accepted. R4 37->39 accepted
+  (phase entries): I1 -> R4 X37 I2 -> line 2, I13 -> R4 X37 I5 -> line 19 (phase 3 rows 27/31: (-92,24)(-91,24)
+  (-18,18)(-17,19)), I20 -> R4 X37 I12 -> line 11. Totals: row_horiz_37 15 entries, row_horiz_39 24.
+- pnr.py / blinky_gen already load every fuzz/row_horiz_*.json keyed by the entry's dest column "x" (codes relative
+  to CB[x]), so the new tables are used as they are. auto.py: new --cols X0,X1 (column range of grown LAB sets,
+  default 36,40 = old behaviour). Default auto mode (--proven) does not see the new entries until they carry board
+  PASS notes; the builds below used --validated + PNR_HORIZ_ONLY. 38 unchanged: rebuilt r4b as pnr_r4bre with its
+  original env -> sha256 3cfeb730... identical to the board-passed file.
+- Board-test files (auto.py --labs .. --validated --place work/pnr/place/<N>.txt --qcheck, PNR_COLV_ONLY=99, SIMN=6000;
+  same counter design as r4b plus a register t in the new destination LAB, then a board-proven hop into (38,31)):
+  * work/pnr_r4_39_open.rbf sha256 282d3bf9f0b3c7114179629c52f023d18ddc945535603e5e29d9c46b2fd73c86, work/pnr/r4_39.v:
+    NEW R4 LE_BUFFER(37,31) I13 -> R4 X37 Y31 I5 -> (39,31) line 19 -> t (39,31) N24 -> proven I24 -> (38,31) line 12.
+    Proven tree L37x32_37x31_39x32_39x31_38x31 (duo, all I5). Quartus routes the same hops; 23 bits differ (clock).
+  * work/pnr_hz39_open.rbf sha256 fe9ba25549f6232ad5d2a3ca641cec10ff4ab0ae8723eee01736448e57dc400d, work/pnr/hz39.v:
+    NEW direct (40,31) I24 -> (39,31) line 12 (13,56)(15,57) -> t N24 -> proven I24 -> (38,31) line 12. NEW tree
+    L40x32_40x31_39x31_38x31 (all I5; column 40 never run on the board). Quartus same hops; 1 bit differs (1841,96).
+  * work/pnr_hz37_open.rbf sha256 bc8ff153048b64efbec76cd93c89728a34b4d71d8f030472f899ef86b12ac171, work/pnr/hz37.v:
+    NEW direct (36,31) I17 -> (37,31) line 34 (-16,36)(-14,37) -> t (37,31) N12 -> proven I12 -> (38,31) line 20. NEW
+    tree L36x32_36x31_37x31_38x31 (all I5). Quartus same hops; 19 bits differ (clock, same class as r4a).
+  All: spine diffs 0, datac on arith 0, simcheck2 6000 cycles 0 mismatches, rbf.py OK.
+  Expected each: LED0 off at start, then steady ~6 Hz. FAIL in hz39 -> suspect the new column-40 tree first.
+  Lesson: a 17-bit chain from (X,32) N4 spills into (X,31) N0..N4, so b[0] must start at N6 or above.
+
+- 2026-12-03 board test: pnr_hz37_open.rbf PASS (36->37 I17 line 34; tree L36x32_36x31_37x31_38x31 proven), pnr_hz39_open.rbf PASS (40->39 I24 line 12; tree L40x32_40x31_39x31_38x31 proven), pnr_r4_39_open.rbf FAIL (LED0 stays off; R4 37->39 I13->I5->line 19, tree already proven).
+
+## Follow-up after the 2026-12-03 board results: hz37/hz39 marked, r4_39 FAIL diagnosed
+- fuzz/row_horiz_37.json 36 I17 -> line 34 and row_horiz_39.json 40 I24 -> line 12 now carry board PASS (hz37/hz39);
+  trees L36x32_36x31_37x31_38x31 and L40x32_40x31_39x31_38x31 added to fuzz/proven_trees.json.
+- r4_39 FAIL cause: the R4 hop bits themselves equal Quartus's (our 4 code bits = Quartus build of the same netlist),
+  but emit ALSO set (-19,19)=1 at (39,31) (frame 1874 = CB[39]-19, row 31 line-select band): li_joint.json's single-line
+  rule for line 19 has table {"R4@-2,0_I5": 1, "LE_BUFFER@-1,0_I10": 1}, learned in another column; at (39,31)
+  Quartus selects line 19 from that R4 with (-18,18)(-17,19) and leaves (-19,19)=0, so line 19 got a mixed select.
+  qcheck2 had reported it as (1874,112,0) under "col 38 frames" -> I took it for clock; lesson: classify each
+  qcheck2 bit by its dest-LAB position, not by frame range.
+- Fix (tools/blinky_gen.py, backup scratchpad bak/blinky_gen.py.bak_lijclear): when a measured COLV/row_horiz chain
+  code is applied, li_joint 1-bits of single-line entries for that chain's line that are not part of the code are
+  cleared. Re-emit of 10 earlier files (r4duo, duo, kauto, lfauto, hz37, hz39, r4a/b/c, hzC) is byte-identical.
+- Retry work/pnr_r4_39b_open.rbf sha256 605d40fe18b9e46850f4fbe20cf978fed1888f33fdb2988295ba65cfbbf75d66: same
+  placement/routing as r4_39, only frame 1874 changes ((-19,19) -> 0 + that frame's check bits), all now = Quartus.
+  spine 0, datac on arith 0, simcheck2 6000 cycles 0, rbf.py OK; qcheck2: same hops, 22 bits differ (r4_39 had 23; the
+  removed one is (1874,112,0)). Entry 37 I13 -> R4 I5 -> line 19 (row_horiz_39) kept validated with board FAIL note +
+  "suspect" until the retry; a recompute would unvalidate it (FAIL in board). Expected: LED0 off, then ~6 Hz.
+- 2026-12-03 pnr_r4_39b_open.rbf PASS (R4 37->39 I13->I5->line 19 board-proven after blinky_gen stray-bit fix).

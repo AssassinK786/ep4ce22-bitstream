@@ -320,6 +320,15 @@ for b in list(_into):
             break
     for e in COLV:
         if e["x"] == x and e["phase"] in (None, y % 4) and e["chain"] == chain:
+            # a measured chain code owns its line's select bits: clear 1s that the LAB-relative li_joint rule
+            # put for this line alone (2026-12-03, pnr_r4_39 board FAIL: li_joint "19|R4@-2,0_I5" -> (-19,19)=1,
+            # learned elsewhere; Quartus at (39,31) uses (-18,18)(-17,19) and leaves (-19,19)=0)
+            _own = {(df, db) for df, db in e["bits"]}
+            for _k, _e in (LIJ or {}).items():
+                _df, _db = map(int, _k.split(","))
+                _p = absbit(x, y, _df, _db)
+                if _e["lines"] == [chain[-1][3]] and (_df, _db) not in _own and model.get(_p) == (1, "LI"):
+                    model.pop(_p); put(_p, 0, "COLV-LICLR")
             for df, db in e["bits"]:
                 model.pop(absbit(x, y, df, db), None)
                 put(absbit(x, y, df, db), 1, "COLV")
