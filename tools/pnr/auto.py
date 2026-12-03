@@ -3,6 +3,7 @@
 No pinned placement: the LAB set is chosen here, everything inside it by pnr.py's annealer.
 
   python3 tools/pnr/auto.py design.v NAME [--pins F --bundle out31] [--proven | --validated] [--max-labs 6] [--cols 36,40]
+      [--oneway [--rows 28,33] [--min-labs 3] [--max-cands 60] [--no-proven-sets]]
 
 Hop tables: --proven (default) = PNR_PROVEN_ONLY (board-PASS entries at their proven dest-row phase, rows 25..33;
 vertical direct links I1/I30 in column 38 only); --validated = PNR_VALIDATED_ONLY.
@@ -12,7 +13,7 @@ without a tree file gets one by tools/clk_rows.py lset (Quartus, one job) and it
 tree build's back-annotated .rcf (one more Quartus run), cached in fuzz/clock_tree_<L>.clk.json.
 After emit: tools/tree_gap.py + re-emit; checks: spine frames = tree build, no datac on arithmetic LEs,
 inter-LAB hops listed; simcheck2 (SIMN cycles, default 20000); qcheck2 with --qcheck."""
-import os, sys, re, json, glob, subprocess, itertools
+import os, sys, re, json, glob, subprocess, itertools, collections
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, R + "/tools")
 from rbf import F0, FLEN
@@ -88,6 +89,8 @@ def candidates(maxl):
     # destination column come from its own fuzz/row_horiz_<x>.json table (pnr.py loads them all)
     x0, x1 = map(int, opt("--cols", "36,40").split(","))
     pool = sorted({l for e in E for l in e if x0 <= l[0] <= x1 and 28 <= l[1] <= 33})
+    if flag("--oneway"):
+        return seen * (not flag("--no-proven-sets")) + grown_oneway(E, maxl)
     grown = []
     for k in range(3, maxl + 1):
         for comb in itertools.combinations([p for p in pool if p != LED], k - 1):
@@ -102,6 +105,61 @@ def candidates(maxl):
             if len(comp) == k:
                 grown.append(sorted(s, key=lambda t: (t[0] != 38, -t[1])))
     return seen + sorted(grown, key=len)
+
+
+def grown_oneway(E, maxl):
+    """--oneway: LAB sets grown over columns --cols, rows --rows (default 28,33), sizes --min-labs..maxl. A LAB may
+    join if the set has a DIRECTED hop path from it to the LED LAB or from the LED LAB to it (so pure source columns
+    such as 36, which has no proven hop back, can join; the placer decides whether the design's nets fit).
+    Sets are enumerated as connected (undirected hop graph) subsets containing the LED LAB, then ranked: fewest LABs
+    outside board-proven trees, then fewest columns, then smallest row span; at most --max-cands are tried."""
+    x0, x1 = map(int, opt("--cols", "36,40").split(","))
+    y0, y1 = map(int, opt("--rows", "28,33").split(","))
+    kmin = int(opt("--min-labs", "3"))
+    ok = lambda l: x0 <= l[0] <= x1 and y0 <= l[1] <= y1
+    D = {(a, b) for a, b in E if ok(a) and ok(b)}
+    for x in range(x0, x1 + 1):             # column 38 vertical direct links (I1 up / I30 down), as in pnr's cost
+        if x == 38:
+            D |= {((38, y), (38, y + 1)) for y in range(y0, y1)} | {((38, y + 1), (38, y)) for y in range(y0, y1)}
+    nb = collections.defaultdict(set)
+    for a, b in D:
+        nb[a].add(b); nb[b].add(a)
+    inproven = {tuple(l) for e in json.load(open(f"{R}/fuzz/proven_trees.json")) for l in e["labs"]}
+    out, seen_s = [], set()
+    def ext(s, front):
+        if len(out) > 200000:
+            return
+        if len(s) >= kmin:
+            out.append(frozenset(s))
+        if len(s) == maxl:
+            return
+        for c in sorted(front):
+            if c in s:
+                continue
+            s2 = s | {c}
+            if frozenset(s2) in seen_s:
+                continue
+            seen_s.add(frozenset(s2))
+            ext(s2, (front | nb[c]) - s2)
+    ext({LED}, set(nb[LED]))
+    def directed_ok(s):
+        fw, todo = {LED}, [LED]
+        while todo:
+            a = todo.pop()
+            for b in s:
+                if b not in fw and (a, b) in D:
+                    fw.add(b); todo.append(b)
+        bw, todo = {LED}, [LED]
+        while todo:
+            a = todo.pop()
+            for b in s:
+                if b not in bw and (b, a) in D:
+                    bw.add(b); todo.append(b)
+        return fw | bw == set(s)
+    sets = [s for s in set(out) if directed_ok(s)]
+    sets.sort(key=lambda s: (len(s), len(s - inproven), len({l[0] for l in s}),
+                             max(l[1] for l in s) - min(l[1] for l in s), sorted(s)))
+    return [sorted(s, key=lambda t: (t[0] != 38, -t[1])) for s in sets[:int(opt("--max-cands", "60"))]]
 
 
 def run(cmd, env):
@@ -129,6 +187,10 @@ def checks(name, tree, d):
 def main():
     cands = ([[tuple(map(int, t.split(","))) for t in opt("--labs").split(":")]] if flag("--labs")
              else candidates(int(opt("--max-labs", "6"))))
+    if os.environ.get("AUTO_DRY"):              # list the candidate LAB sets only
+        for labs in cands:
+            print(lname(labs))
+        return
     for labs in cands:
         if os.environ.get("AUTO_LABS") and lname(labs) != os.environ["AUTO_LABS"]:
             continue

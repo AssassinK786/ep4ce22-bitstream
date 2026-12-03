@@ -1139,3 +1139,38 @@ our own routing clocks every FF from BLK_CLK_BUF).
   removed one is (1874,112,0)). Entry 37 I13 -> R4 I5 -> line 19 (row_horiz_39) kept validated with board FAIL note +
   "suspect" until the retry; a recompute would unvalidate it (FAIL in board). Expected: LED0 off, then ~6 Hz.
 - 2026-12-03 pnr_r4_39b_open.rbf PASS (R4 37->39 I13->I5->line 19 board-proven after blinky_gen stray-bit fix).
+
+## LAB-set growth with one-way hops; tri placed, LFSR-32 still not (2026-12-03)
+- tools/pnr/auto.py --oneway (backup scratchpad bak/auto.py.bak_oneway; old modes unchanged): LAB sets grown over
+  --cols X0,X1 / --rows Y0,Y1 (default 28,33), sizes --min-labs..--max-labs, from the proven hop graph (REACH of
+  PNR_PROVEN_ONLY = every board-PASS per-destination table row_horiz_37/38/39 + col_vert_*, plus the column-38 I1/I30
+  links). A LAB may join if a DIRECTED path joins it to/from (38,31) (pure source columns like 36 have no proven hop
+  back, which the old two-way rule excluded). Ranked: fewest LABs outside proven trees, fewest columns, smallest row
+  span; at most --max-cands (60). --no-proven-sets skips the proven-tree sets; AUTO_DRY=1 lists candidates only.
+- Carry chain vs hop-source slot (item 2): no placer change needed. With 7 LABs the annealer simply puts the counters
+  where no chain covers a hop source (q36's chain conflict disappears because the 3 counters need not sit in 36/37/39:
+  the design does not pin columns). Each candidate failure costs ~2-3 min (3 attempts x 80000 iterations).
+- work/pnr_triauto_open.rbf sha256 db5352d5a202f600e5a890929d01e892c19ef03f6aa79ea869ae74d2084fd084, work/pnr/tri.v
+  unchanged, pins work/pnr/tri.pins, bundle out31. auto.py --oneway --cols 36,39 --rows 30,32 --min-labs 7
+  --max-labs 7 --no-proven-sets --qcheck (PNR_ATTEMPTS=3 PNR_ITERS=80000); 8th candidate placed:
+  L38x31_38x30_39x32_37x32_37x31_39x31_37x30, 80 LEs (37,30 15; 37,31 16; 37,32 14; 38,30 5; 38,31 7; 39,31 13; 39,32 10).
+  NEW tree fuzz/clock_tree_L38x31_38x30_39x32_37x32_37x31_39x31_37x30.json (Quartus, all I5) NOT board-proven.
+  Hops (all board-proven): (37,31) I12 -> (38,31) line 20 (hzA); (37,30) I29 -> (38,30) line 28 (hzB code, row 30 not
+  board-run before, direct links are phase-free); (39,31) I24 -> (38,31) line 12 (hzC); (38,30) I12 -> C4 X38 Y31 I4 ->
+  line 1 (chC) and (38,30) I19 -> C4 I8 -> line 4 (chD3). Column 36 unused.
+  Checks: spine diffs 0, datac on arith 0, simcheck2 20000 cycles 0 mismatches (3 outputs), rbf.py OK. qcheck2: 119 CRAM
+  + 70 periphery bits; classified by LAB position (scratchpad qclass.py): 0 bits in any destination LAB (rows 30-32 of
+  37/38/39); 2 clock-spine, the rest in far rows (1-21) of columns 38/39 and other columns = unused LED3-7 bundle routes
+  (known out31 class). Quartus takes the same hops except (38,30) I19 -> C4 I7 -> line 13 instead of our C4 I8 -> line 4.
+  Expected: LEDs off at start; LED0 (c37[22]) ~6 Hz (period 2^23 clk = 168 ms), LED1 (c39[23]) ~3 Hz (336 ms),
+  LED2 (c36b[3]) ~1.5 Hz (2^25 = 671 ms); LED3-7 off. FAIL -> suspect the new 7-LAB tree first.
+- Re-emit after the auto.py change (emit untouched): pnr_r4duo, pnr_duo, pnr_kauto, pnr_lfauto, pnr_r4_39b byte-identical.
+- LFSR-32: lfsr32.v's step enable t2 fans out to all 32 l LEs; with 1-3 proven buffers per LAB pair one register can
+  not reach 3+ LABs (debug: always the t2 net violating). Restructure (logic/timing identical): work/pnr/lfsr32d.v =
+  four t2 copies t2a..t2d (each its own always block with (* keep *); (* keep *) reg alone is merged by opt_merge,
+  58 -> 61 DFFs with the always-block keep), one per 8-bit group. Still no placement: 14 candidates of --cols 37,39
+  --rows 29,32 6-7 LABs failed (stopped; ~3 min each). Hand analysis: a ring (38,31) l0-7 -> I17 -> (38,30) l8-15 ->
+  I15 -> (37,30) l16-23 -> I22 -> (37,31) l24-31 + x = l31^l21 -> I12/I29 -> (38,31) uses every proven buffer and still
+  leaves no path to deliver s (or b5/eb) to both (37,30) and (37,31) for the enable copies. Next step would be
+  combinational feed-through LEs (2-hop paths) in pnr; not done. Knight Rider: not rebuilt (kauto already PASS).
+- 2026-12-03 board test: pnr_triauto_open.rbf PASS (LED0 6 Hz, LED1 3 Hz, LED2 1.5 Hz); auto-placed 80 LEs in 7 LABs over columns 37-39; 7-LAB tree L38x31_38x30_39x32_37x32_37x31_39x31_37x30 proven; hzB code at row 30 proven.
