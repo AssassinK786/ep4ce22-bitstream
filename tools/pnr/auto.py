@@ -3,7 +3,7 @@
 No pinned placement: the LAB set is chosen here, everything inside it by pnr.py's annealer.
 
   python3 tools/pnr/auto.py design.v NAME [--pins F --bundle out31] [--proven | --validated] [--max-labs 6] [--cols 36,40]
-      [--oneway [--rows 28,33] [--min-labs 3] [--max-cands 60] [--no-proven-sets]]
+      [--oneway [--rows 28,33] [--min-labs 3] [--max-cands 60] [--no-proven-sets]] [--feedthru K]
 
 Hop tables: --proven (default) = PNR_PROVEN_ONLY (board-PASS entries at their proven dest-row phase, rows 25..33;
 vertical direct links I1/I30 in column 38 only); --validated = PNR_VALIDATED_ONLY.
@@ -29,6 +29,8 @@ for f in ("--pins", "--bundle", "--place"):   # --place: optional pinning of sin
         pnr_args += [f, opt(f)]
 MODE = {"PNR_VALIDATED_ONLY": "1"} if flag("--validated") else {"PNR_PROVEN_ONLY": "1", "PNR_VALIDATED_ONLY": "1"}
 BASE = dict(os.environ, PNR_HORIZ="1", PNR_CHAIN_SHUFFLE="1", **MODE)
+if flag("--feedthru"):                        # --feedthru K: up to K combinational feed-through LEs (pnr PNR_FEEDTHRU)
+    BASE["PNR_FEEDTHRU"] = opt("--feedthru")
 if not flag("--pins"):
     BASE["PNR_NO_IO_RESERVE"] = "1"
 LED = (38, 31)
@@ -222,6 +224,8 @@ def main():
         print("auto: tree", tree, "clklines", cl, "spine diffs", len(c.get("spine_diffs", [])),
               "datac on arith", len(c["datac_arith"]))
         print("auto: inter-LAB hops", c["hops"])
+        for f_ in json.load(open(f"{R}/work/{name}/pnr.json")).get("feedthroughs", []):
+            print("auto: feed-through", f_)
         _, s2 = run(["python3", R + "/tools/pnr/simcheck2.py", name, vfile, os.environ.get("SIMN", "20000")], env)
         print("auto:", s2.strip().splitlines()[-1] if s2.strip() else "simcheck2: no output")
         _, rb = run(["python3", R + "/tools/rbf.py", f"{R}/work/{name}_open.rbf"], env)
@@ -229,7 +233,7 @@ def main():
         if flag("--qcheck"):
             _, qc = run(["python3", R + "/tools/pnr/qcheck2.py", name], env)
             print("auto: qcheck2", qc.strip().splitlines()[-1] if qc.strip() else "no output")
-        json.dump({"labs": labs, "tree": tree, "env": {k: env[k] for k in ("TREE", "PNR_CLKLINE", *MODE, "PNR_HORIZ")}},
+        json.dump({"labs": labs, "tree": tree, "env": {k: env[k] for k in ("TREE", "PNR_CLKLINE", *MODE, "PNR_HORIZ", *(["PNR_FEEDTHRU"] if "PNR_FEEDTHRU" in env else []))}},
                   open(f"{R}/work/{name}/auto.json", "w"))
         return
     sys.exit("auto: no LAB set worked")

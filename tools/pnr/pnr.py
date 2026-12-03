@@ -67,8 +67,24 @@ REACH = collections.defaultdict(set)       # (src LAB, dst LAB) -> buffers with 
 for (_x, _y, _b), _rs in CHAINS.items():
     for _r in _rs:
         REACH[((_x, _y), (_r[-1][1], _r[-1][2]))].add(_b)
+# FT mode: hops = REACH + the column-38 direct vertical links (buffer I1 of LE N0 up, I30 of LE N30 down; li_struct,
+# routed by the router's "buf" option), so a feed-through leg may also use them
+EREACH = collections.defaultdict(set)
+for _k, _v in REACH.items():
+    EREACH[_k] |= _v
+for _y in range(1, 34):
+    if (38, _y) in _LEGAL and (38, _y + 1) in _LEGAL:
+        EREACH[((38, _y), (38, _y + 1))].add(1)
+        EREACH[((38, _y + 1), (38, _y))].add(30)
 # PNR_CLKLINE="37,32:3;..": LAB clock line per LAB (default I5) = the line Quartus used in the TREE measurement
 CLKLINE = {tuple(map(int, a.split(","))): int(b) for a, b in (t.split(":") for t in os.environ.get("PNR_CLKLINE", "").split(";") if t)}
+# PNR_FEEDTHRU=K (default 0 = off, old behaviour byte for byte): up to K combinational feed-through LEs. A net
+# crossing S -> T with no direct hop from its driver's buffers is routed S -> (LUT buffer in LAB M) -> T, where
+# M = S ("fan-out copy": the copy sits on a slot whose buffer has the S -> T hop) or another LAB of the set with
+# hops S -> M (from the driver's buffer) and M -> T. The feed-through is an ordinary comb LE (1-input LUT,
+# out = in, on datad or datac only), so it is explicit in the netlist, pnr.json and simcheck2.
+FT = int(os.environ.get("PNR_FEEDTHRU", "0") or 0)
+FTC = int(os.environ.get("PNR_FT_COST", "60"))     # placer penalty per feed-through (keeps their number low)
 LED_LAB, LED_LE = (38, 31), 2           # FF N3 of LAB (38,31) drives LED0 (decoded output path)
 # measured pin paths (tools/pnr/io_probe.py): pin -> slot LE, its bits, and (inputs) the local line / LUT port
 # All pins are measured together (io_probe.py --all), so their routes don't collide: one bundle table,
@@ -346,7 +362,9 @@ def drivers(les):
 
 
 # ---------------------------------------------------------------- place
-def place(les, labs, fixed_names, seed):
+def place(les, labs, fixed_names, seed, init=None, noft=False):
+    """init (FT pass 2): start from this placement, skip stage 1 (LABs stay), stage 2 + repair + polish only;
+    noft: no further feed-throughs (every crossing needs a direct hop)."""
     rnd = random.Random(seed)
     drv = drivers(les)
     slots = [(x, y, n) for (x, y) in labs for n in range(0, 32, 2)]
@@ -371,7 +389,7 @@ def place(les, labs, fixed_names, seed):
                 n, y = 0, y - 1
         return out
     ufixed = set(fixed)                                  # user / pin placed LEs (never moved)
-    for cname, ces in sorted(chains.items(), key=lambda kv: -len(kv[1])):
+    for cname, ces in (sorted(chains.items(), key=lambda kv: -len(kv[1])) if init is None else []):
         ces.sort(key=lambda e: e["lut"]["arith"]["i"])
         taken = {v: k for k, v in fixed.items()}
         best = None
@@ -396,6 +414,11 @@ def place(les, labs, fixed_names, seed):
             return None, 10 ** 6
         for e, t in zip(ces, best):
             fixed[e["id"]] = t
+    if init is not None:
+        for ces in chains.values():
+            ces.sort(key=lambda e: e["lut"]["arith"]["i"])
+            for e in ces:
+                fixed[e["id"]] = tuple(init[e["id"]])
     free = [s for s in slots if s not in fixed.values()]
     others = [e["id"] for e in les if e["id"] not in fixed]
     if len(others) > len(free):
@@ -404,6 +427,8 @@ def place(les, labs, fixed_names, seed):
     pos = dict(fixed)
     for i, e in zip(others, free):
         pos[i] = e
+    if init is not None:
+        pos = {i: tuple(v) for i, v in init.items()}
     sinks = collections.defaultdict(list)              # net -> LE ids reading it
     for e in les:
         for net in e["lut"]["ins"]:
@@ -412,8 +437,50 @@ def place(les, labs, fixed_names, seed):
 
     SHUFC = bool(os.environ.get("PNR_CHAIN_SHUFFLE"))
     ST = [1 if SHUFC else 2]                   # stage 1 (unpinned designs): LAB assignment only, LE positions ignored
+    VIA = {}                                   # FT: (s, t) -> intermediate LABs M of the set with hops s -> M -> t
+    FTB = {}                                   # FT: (M, t) -> hop buffers whose LE slot can host a feed-through
+    if FT:
+        fxs = {pos[i] for i in ufixed}         # user / pin placed LEs (e.g. LED slots) never make room
+        FTB.update({k: {b for b in v if (k[0][0], k[0][1], b - b % 2) in slotset and (k[0][0], k[0][1], b - b % 2) not in fxs}
+                    for k, v in list(EREACH.items()) if k[0] in labset and k[1] in labset})
+        for a_ in labs:
+            for b_ in labs:
+                if a_ != b_:
+                    VIA[(a_, b_)] = [m_ for m_ in labs if m_ not in (a_, b_) and EREACH.get((a_, m_)) and FTB.get((m_, b_))]
+    BAD = [0]                                  # FT: unresolved crossings + buffer overflow of the last cost() call
+    CAP = collections.Counter(s_[:2] for s_ in slotset)   # FT: slots per LAB; feed-throughs need a free one
+    FREE = collections.Counter()
+    def ftc(s, t, n_, xcnt):
+        """FT mode: cost of reaching t from s through one feed-through LE, None if impossible"""
+        if ST[0] == 1:
+            vs = [m_ for m_ in VIA.get((s, t), []) if FREE[m_] > 0]
+            if vs:
+                FREE[vs[0]] -= 1
+                xcnt[(s, vs[0])] += 1; xcnt[(vs[0], t)] += 1
+                return 20 + FTC
+            if False and VIA.get((s, t)):
+                xcnt[(s, VIA[(s, t)][0])] += 1; xcnt[(VIA[(s, t)][0], t)] += 1
+                return 20 + FTC
+            return None
+        if FTB.get((s, t)) and FREE[s] > 0:   # fan-out copy in s on a slot whose buffer has the hop
+            FREE[s] -= 1
+            xcnt[(s, t)] += 1
+            return 20 + FTC
+        for m_ in VIA.get((s, t), []):
+            if EREACH[(s, m_)] & {n_, n_ + 1} and FREE[m_] > 0:
+                FREE[m_] -= 1
+                xcnt[(s, m_)] += 1; xcnt[(m_, t)] += 1
+                return 20 + FTC
+        if VIA.get((s, t)):
+            BAD[0] += 1
+            return 300                         # 2-hop exists, but not from this LE's buffers
+        return None
     def cost():
         c = 0
+        BAD[0] = 0
+        if FT:
+            FREE.clear(); FREE.update(CAP)
+            FREE.subtract(collections.Counter(p_[:2] for p_ in pos.values()))
         cross = collections.Counter()
         xcnt = collections.Counter()
         for net, rd in sinks.items():
@@ -425,6 +492,15 @@ def place(les, labs, fixed_names, seed):
                     continue
                 dy = t[1] - s[1]
                 n_ = pos[drv[net][0]][2]
+                if FT:
+                    if EREACH.get((s, t), set()) & {n_, n_ + 1} or (ST[0] == 1 and EREACH.get((s, t))):
+                        xcnt[(s, t)] += 1
+                        c += 20
+                        continue
+                    f_ = ftc(s, t, n_, xcnt) if not noft else None
+                    c += 1000 if f_ is None else f_
+                    BAD[0] += f_ is None
+                    continue
                 if SHUFC and REACH.get((s, t)):
                     xcnt[(s, t)] += 1
                 if ST[0] == 1 and REACH.get((s, t)):
@@ -445,6 +521,10 @@ def place(les, labs, fixed_names, seed):
                     need = 30 if dy == -1 else 0
                     if pos[drv[net][0]][2] != need and ST[0] == 2:
                         c += 500
+        if FT:                                 # one net per buffer (column-38 vertical links included)
+            ov = sum(v - len(EREACH[k]) for k, v in xcnt.items() if v > len(EREACH[k]))
+            BAD[0] += ov
+            return c + 1000 * ov
         c += sum(1000 * (v - 1) for v in cross.values() if v > 1)   # one link per direction
         c += sum(1000 * (v - len(REACH[k])) for k, v in xcnt.items() if v > len(REACH[k]))   # one net per buffer
         return c
@@ -456,7 +536,9 @@ def place(les, labs, fixed_names, seed):
     SHUF = bool(os.environ.get("PNR_CHAIN_SHUFFLE"))
     mchains = [[e["id"] for e in ces] for ces in chains.values() if not any(e["id"] in ufixed for e in ces)] if SHUF else []
     movset = set(movable)
-    for it in range(int(os.environ.get('PNR_ITERS', '40000')) if (movable or mchains) else 0):
+    if init is not None:
+        ST[0] = 2
+    for it in range(int(os.environ.get('PNR_ITERS', '40000')) if (movable or mchains) and init is None else 0):
         if mchains and (not movable or rnd.random() < 0.08):     # move a whole carry chain (unpinned designs)
             C = rnd.choice(mchains)
             sq = seq(rnd.choice(slots), len(C))
@@ -606,16 +688,22 @@ def place(les, labs, fixed_names, seed):
         if b is not None:
             pos[b] = sa; occupied[sa] = b
         return saved
-    if SHUF and cur >= 300:                      # repair: put each hop source on a slot whose buffer has the hop,
+    if FT:
+        cost()
+    if SHUF and (BAD[0] > 0 if FT else cur >= 300):   # repair: put each hop source on a slot whose buffer has the hop,
         for net, rd in list(sinks.items()):      # shifting a carry chain out of the way when needed
             if net not in drv or drv[net][0] not in movset:
                 continue
             d_ = drv[net][0]
             for t in {lab_of(i) for i in rd} - {lab_of(d_)}:
-                if REACH.get((lab_of(d_), t), set()) & {pos[d_][2], pos[d_][2] + 1}:
+                if (EREACH if FT else REACH).get((lab_of(d_), t), set()) & {pos[d_][2], pos[d_][2] + 1}:
                     continue
                 done = False
-                for (s_, t_), bufs in list(REACH.items()):
+                # FT: also slots whose buffer reaches an intermediate LAB of a 2-hop path to t
+                rlist = list(REACH.items()) if not FT else \
+                    [((s_, t), EREACH.get((s_, t), set()) | set().union(*[EREACH[(s_, m_)] for m_ in VIA.get((s_, t), [])]))
+                     for s_ in labs if s_ != t]
+                for (s_, t_), bufs in rlist:
                     if t_ != t or s_ not in labset or done:
                         continue
                     for bf in sorted(bufs):
@@ -638,10 +726,12 @@ def place(les, labs, fixed_names, seed):
                             if new < cur:
                                 cur = new; done = True; break
                             undo(u2); undo(u1)
-    if SHUF and cur >= 300:                      # polish: greedy pair swaps of movable LEs over all slots
+    if FT:
+        cost()
+    if SHUF and (BAD[0] > 0 if FT else cur >= 300):   # polish: greedy pair swaps of movable LEs over all slots
         improved = True
         rounds = 0
-        while improved and cur >= 300 and rounds < 6:
+        while improved and (cur >= 1 if FT else cur >= 300) and rounds < 6:
             improved = False; rounds += 1
             for C in mchains:                    # every start for every movable chain
                 for st in slots:
@@ -686,7 +776,147 @@ def place(les, labs, fixed_names, seed):
                         pos[a] = sa
                         if b is not None:
                             pos[b] = sb
+    if FT:
+        ST[0] = 2
+        cur = cost()
+        LASTBAD[0] = BAD[0]
+        if os.environ.get("PNR_DEBUGCOST") and BAD[0]:
+            for net, rd in sinks.items():
+                if net in drv:
+                    s_ = lab_of(drv[net][0]); n_ = pos[drv[net][0]][2]
+                    for t in {lab_of(i) for i in rd} - {s_}:
+                        if REACH.get((s_, t), set()) & {n_, n_ + 1}:
+                            continue
+                        f_ = ftc(s_, t, n_, collections.Counter())
+                        if f_ is None or f_ >= 300:
+                            print("pnr: FT unresolved net", net, "from", pos[drv[net][0]], "to", t, "direct", sorted(REACH.get((s_, t), [])),
+                                  "via", [(m_, sorted(REACH[(s_, m_)])) for m_ in VIA.get((s_, t), [])], file=sys.stderr)
+            cost()
     return pos, cur
+
+
+LASTBAD = [0]
+
+
+def crossings(les, pos):
+    """[(net, driver id, source LAB, dest LAB)] for every net crossing LABs"""
+    drv = drivers(les)
+    out = []
+    sinks = collections.defaultdict(set)
+    for e in les:
+        for net in e["lut"]["ins"]:
+            sinks[net].add(tuple(pos[e["id"]][:2]))
+    for net, ts in sinks.items():
+        if net not in drv or net in EXT:
+            continue
+        s = tuple(pos[drv[net][0]][:2])
+        for t in sorted(ts - {s}):
+            out.append((net, drv[net][0], s, t))
+    return out
+
+
+def rename_input(lut, old, new):
+    lut["ins"] = [new if n_ == old else n_ for n_ in lut["ins"]]
+    ar = lut.get("arith")
+    if ar:
+        for k in ("a", "b"):
+            if ar[k] == old:
+                ar[k] = new
+        if ar.get("cnet") and ar["cnet"][0] == old:
+            ar["cnet"][0] = new
+
+
+def insert_feedthroughs(les, pos, labs, fixed_ids):
+    """FT mode: materialise one comb feed-through LE per crossing (net, S -> T) that has no direct hop from the
+    driver's buffers. Returns (les, pos, fts) on new copies, or None if some crossing can't be served."""
+    import copy
+    les = copy.deepcopy(les); pos = dict(pos)
+    slots = {(x, y, n) for (x, y) in labs for n in range(0, 32, 2)}
+    reserved = set() if os.environ.get("PNR_NO_IO_RESERVE") else \
+        {tuple(v) for p, v in IO_SLOT.items() if p != "A15"} - set(pos.values())   # pin slots stay free (as in place())
+    chain_ids = {e["id"] for e in les if e["lut"].get("arith")}
+    def occupant():
+        return {v: k for k, v in pos.items()}
+    def direct_ok(i):
+        """every crossing driven by LE i still has its exact direct hop (or is a column-38 vertical link)"""
+        for net, d_, s, t in crossings(les, pos):
+            if d_ != i:
+                continue
+            n_ = pos[i][2]
+            if EREACH.get((s, t), set()) & {n_, n_ + 1}:
+                continue
+            return False
+        return True
+    def grab(lab, bufs):
+        """a slot of lab whose LE buffers include one of bufs: free, or freed by moving a movable plain LE
+        to a free slot of the same LAB (only if that LE's own hops stay exact)"""
+        occ = occupant()
+        cands = sorted({(lab[0], lab[1], b - b % 2) for b in bufs} & slots - reserved)
+        for sl in cands:
+            if sl not in occ:
+                return sl
+        for sl in cands:
+            o = occ[sl]
+            if o in fixed_ids or o in chain_ids:
+                continue
+            for fr in sorted(s_ for s_ in slots - reserved if s_[:2] == lab and s_ not in occ):
+                old = pos[o]; pos[o] = fr
+                if direct_ok(o):
+                    return sl
+                pos[o] = old
+        return None
+    fts = []
+    todo = []
+    for net, d_, s, t in crossings(les, pos):
+        n_ = pos[d_][2]
+        if EREACH.get((s, t), set()) & {n_, n_ + 1}:
+            continue
+        todo.append((net, d_, s, t))
+    if len(todo) > FT:
+        if os.environ.get("PNR_VERBOSE"):
+            print(f"pnr: {len(todo)} crossings need a feed-through (limit PNR_FEEDTHRU={FT})")
+        return None
+    for net, d_, s, t in todo:
+        n_ = pos[d_][2]
+        sl, via = None, None
+        if EREACH.get((s, t)):                          # fan-out copy inside the source LAB
+            sl, via = grab(s, EREACH[(s, t)]), s
+        if sl is None:
+            for m_ in labs:
+                if m_ in (s, t) or not (EREACH.get((s, m_), set()) & {n_, n_ + 1}) or not EREACH.get((m_, t)):
+                    continue
+                sl = grab(m_, EREACH[(m_, t)])
+                if sl is not None:
+                    via = m_
+                    break
+        if sl is None and RELAX[0]:                    # pass 1 only: any free slot of a feasible host LAB;
+            occ = occupant()                           # pass 2 (in-LAB moves) puts it on a hop buffer
+            for m_ in ([s] if EREACH.get((s, t)) else []) + [m_ for m_ in labs if m_ not in (s, t) and
+                                                           EREACH.get((s, m_), set()) & {n_, n_ + 1} and EREACH.get((m_, t))]:
+                fr = sorted(x_ for x_ in slots - reserved if x_[:2] == m_ and x_ not in occ)
+                if fr:
+                    sl, via = fr[0], m_
+                    break
+        if sl is None:
+            if os.environ.get("PNR_VERBOSE"):
+                print(f"pnr: no feed-through slot for net {net} {pos[d_]} -> {t}; copy bufs {sorted(EREACH.get((s, t), []))}, "
+                      f"via {[(m_, sorted(EREACH.get((s, m_), [])), sorted(EREACH.get((m_, t), []))) for m_ in labs if m_ not in (s, t)]}")
+            return None
+        k = len(fts)
+        fid = len(les)
+        onet = f"{net}_ft{k}"
+        les.append({"lut": {"name": f"ft{k}", "ins": [net], "out": onet, "init": [0, 1], "ft": True}, "ff": None, "id": fid})
+        pos[fid] = sl
+        for e in les[:-1]:
+            if tuple(pos[e["id"]][:2]) == t and net in e["lut"]["ins"]:
+                rename_input(e["lut"], net, onet)
+        fts.append({"id": fid, "net": str(net), "out": onet, "slot": list(sl), "src": list(pos[d_]), "dst_lab": list(t),
+                    "kind": "copy" if via == s else "via"})
+    return les, pos, fts
+
+
+FTS = []
+RELAX = [False]
 
 
 # ---------------------------------------------------------------- route
@@ -783,7 +1013,7 @@ def route(les, pos):
             # arithmetic LEs: operands on dataa/datab only. datac on a chain's first LE (e.g. its own FF fed back on
             # datac) gives a mask Quartus rejects (Error 14038) and failed on the board (lfsr2c, chD, 2026-11-30);
             # PNR_ARITH_DATAC=1 restores the old behaviour.
-            pset = PORTS if not ar_ else (["dataa", "datab", "datac"] if ar_["i"] == 0 and os.environ.get("PNR_ARITH_DATAC") else ["dataa", "datab"])
+            pset = (["datad", "datac"] if e["lut"].get("ft") else PORTS) if not ar_ else (["dataa", "datab", "datac"] if ar_["i"] == 0 and os.environ.get("PNR_ARITH_DATAC") else ["dataa", "datab"])
             for perm in itertools.permutations(pset, len(uniq)):
                 plan, added = [], []
                 ok = True
@@ -902,13 +1132,45 @@ def try_place_route(les, labs, fixed_names, seed, attempts=int(os.environ.get("P
         pos, c = place(les, labs, fixed_names, seed + attempt)
         if pos is None:
             return False
+        if FT:
+            if LASTBAD[0]:
+                if os.environ.get("PNR_VERBOSE"):
+                    print(f"pnr: seed {seed + attempt}: placement cost {c}, {LASTBAD[0]} unresolved")
+                continue
+            fixed_ids = {e["id"] for e in les if e["lut"]["name"] in fixed_names or (e["ff"] and e["ff"]["name"] in fixed_names)}
+            r_ = insert_feedthroughs(les, pos, labs, fixed_ids)
+            if r_ is None:                         # exact slots taken: relaxed insertion + in-LAB re-placement
+                RELAX[0] = True
+                r_ = insert_feedthroughs(les, pos, labs, fixed_ids)
+                RELAX[0] = False
+                if r_ is not None:
+                    pos3, c3 = place(r_[0], labs, fixed_names, seed + attempt, init=r_[1], noft=True)
+                    print(f"pnr: seed {seed + attempt}: relaxed feed-through insertion, pass 2 cost {c3}, {LASTBAD[0]} unresolved")
+                    if pos3 is None or LASTBAD[0]:
+                        r_ = None
+                    else:
+                        for f_ in r_[2]:
+                            f_["slot"] = list(pos3[f_["id"]])
+                            f_["src"] = list(pos3[[e["id"] for e in r_[0] if str(e["lut"]["out"]) == f_["net"] or (e["ff"] and str(e["ff"]["q"]) == f_["net"])][0]])
+                        r_ = (r_[0], pos3, r_[2])
+            if r_ is None:
+                print(f"pnr: seed {seed + attempt}: placement cost {c}, feed-through insertion failed")
+                continue
+            les2, pos2, fts = r_
+            pm, hops, probs = route(les2, pos2)
+            if not probs:
+                RESULT = (pos2, c, pm, hops, les2)
+                FTS[:] = fts
+                return True
+            print(f"pnr: seed {seed + attempt}: placement cost {c}, {len(fts)} feed-throughs, routing failed: {probs[0][:200]}")
+            continue
         if c >= (300 if os.environ.get("PNR_CHAIN_SHUFFLE") else 500):   # 300: hop source at the wrong LE; 500: vertical link from the wrong LE; 1000: no decoded path
             if os.environ.get("PNR_VERBOSE"):
                 print(f"pnr: seed {seed + attempt}: placement cost {c}")
             continue
         pm, hops, probs = route(les, pos)
         if not probs:
-            RESULT = (pos, c, pm, hops)
+            RESULT = (pos, c, pm, hops, les)
             return True
         print(f"pnr: seed {seed + attempt}: placement cost {c}, routing failed: {probs[0][:200]}")
     return False
@@ -943,9 +1205,11 @@ def main():
         print(f"pnr: no routable placement with absorb={absorb}")
     else:
         sys.exit("pnr: no routable placement found")
-    pos, c, pm, hops = RESULT
+    pos, c, pm, hops, les = RESULT
     clk_net = ports["clk"][1][0]
-    print(f"pnr: {len(luts)} LUTs, {len(dffs)} DFFs -> {len(les)} LEs")
+    print(f"pnr: {len(luts)} LUTs, {len(dffs)} DFFs -> {len(les)} LEs" + (f" ({len(FTS)} feed-through)" if FT else ""))
+    for f_ in FTS:
+        print(f"pnr: feed-through le{f_['id']} at {tuple(f_['slot'])} ({f_['kind']}): net {f_['net']} from {tuple(f_['src'])} -> LAB {tuple(f_['dst_lab'])}")
     print(f"pnr: placed (cost {c}), routed {len(hops)} hops, LABs {sorted({p[:2] for p in pos.values()})}")
     d = write(name, les, pos, pm, hops, clk_net)
     json.dump({"pins": {f"{k[0]}[{k[1]}]": v for k, v in pins.items()}, "outputs": outs, "absorbed": ADD_IO_ABSORBED,
@@ -953,7 +1217,8 @@ def main():
                "chains": [[e["id"] for e in sorted((e for e in les if e["lut"].get("arith") and e["lut"]["arith"]["chain"] == cn), key=lambda e: e["lut"]["arith"]["i"])]
                           for cn in sorted({e["lut"]["arith"]["chain"] for e in les if e["lut"].get("arith")})],
                "inputs": sorted({v[0] for v in ext.values()}),
-               "placement": {str(k): v for k, v in pos.items()}, "les": [{"id": e["id"], "lut": e["lut"]["name"], "ff": e["ff"]["name"] if e["ff"] else None} for e in les]},
+               "placement": {str(k): v for k, v in pos.items()}, "les": [{"id": e["id"], "lut": e["lut"]["name"], "ff": e["ff"]["name"] if e["ff"] else None, **({"ft": True} if e["lut"].get("ft") else {})} for e in les],
+               **({"feedthroughs": FTS} if FT else {})},
               open(d + "/pnr.json", "w"), indent=0)
     print(f"pnr: design directory {d}")
 

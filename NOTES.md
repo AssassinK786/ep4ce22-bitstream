@@ -1174,3 +1174,60 @@ our own routing clocks every FF from BLK_CLK_BUF).
   leaves no path to deliver s (or b5/eb) to both (37,30) and (37,31) for the enable copies. Next step would be
   combinational feed-through LEs (2-hop paths) in pnr; not done. Knight Rider: not rebuilt (kauto already PASS).
 - 2026-12-03 board test: pnr_triauto_open.rbf PASS (LED0 6 Hz, LED1 3 Hz, LED2 1.5 Hz); auto-placed 80 LEs in 7 LABs over columns 37-39; 7-LAB tree L38x31_38x30_39x32_37x32_37x31_39x31_37x30 proven; hzB code at row 30 proven.
+
+## Combinational feed-through LEs (2026-12-03) — pnr.py PNR_FEEDTHRU=K, auto.py --feedthru K
+- pnr.py (backup scratchpad bak/pnr.py.bak_ft; also auto.py/simcheck2.py .bak_ft). PNR_FEEDTHRU=K (default 0 = old code
+  path; FT branches only run when K > 0): a crossing net S -> T with no direct hop from its driver's buffers gets ONE comb
+  feed-through LE (1-input LUT, out = in, mask FF00 on datad or F0F0 on datac; never on a carry chain) either as a
+  "copy" in S on a slot whose buffer has the S -> T hop, or "via" an intermediate LAB M (driver buffer -> M, M slot buffer
+  -> T). Hops = REACH + the column-38 direct vertical links I1/I30 (EREACH, FT mode only). Placer: +PNR_FT_COST (60) per
+  feed-through; M -> T legs only count buffers whose LE slot is not user/pin fixed (LED slots). After annealing the
+  feed-throughs are inserted (sinks in T renamed to <net>_ft<k>), then routed. Explicit in pnr.json ("feedthroughs",
+  les[].ft) and pnr output lines.
+- simcheck2: feed-through LEs are ordinary LEs of our netlist (their own mask + routed input); listed in its output.
+  New SIMCHECK_RANDSTATE=K: K one-clock checks from random register states (same values in reference and our netlist,
+  matched by Yosys cell name) comparing every register's next value -> exercises slow enables and feed-throughs that a
+  plain run never reaches. Negative tests: ft mask corrupted -> 1984/4000 and 255/500 mismatches. Board designs
+  triauto/lfauto/kauto: 1000 random states 0 mismatches.
+- Regression: re-emit of r4duo duo kauto lfauto triauto hz37 hz39 r4_39b r4b r4c r4a hzC = byte-identical (scratchpad
+  regress_ft.sh).
+- Board isolation test work/pnr_ftv37d_open.rbf (work/pnr/ftv37d.v = board-PASS v37d minus its register r at (37,31)):
+  d3 (37,29) N22 -> I22 -> C4 X36 Y30 I8 -> (37,31) line 19 -> FEED-THROUGH le26 (37,31) N12, datad, mask FF00 ->
+  LE_BUFFER I12 -> (38,31) line 20 -> LED reg. Same hops, tree (L37x31_37x30_37x29_38x31, proven) and place pins as v37d.
+  PNR_FEEDTHRU=1 PNR_HORIZ=1 PNR_HORIZ_ONLY=37,38,12,20 PNR_VALIDATED_ONLY=1 PNR_COLV_ONLY=22,8,19 PNR_NO_IO_RESERVE=1,
+  place work/pnr/place/pnr_ftv37d.txt. spine 0, datac on arith 0, simcheck2 6000 cycles 0 + 2000 random states 0 (fast
+  variant ftv37d_s 4000 cycles 0), rbf.py OK. qcheck2: Quartus KEEPS the feed-through LUT (FF00, datad, same slot) and
+  routes the identical 3 hops; 10 diff bits = 9 clock-spine (1836/1837 row 31) + (1841,98) = (38,31) clock-line select
+  (-17,33): a strict subset of board-PASS v37d's 13. New vs board-proven: comb -> LE_BUFFER I12 select for an inter-LAB
+  hop (no earlier board design drove a hop from a comb output), line 19 -> N12.datad LIM code (v37d used dataa), LAB
+  (37,31) clocked by the tree but without FFs. Expected: LED0 off, then steady ~6 Hz (as v37d).
+- Placer refinements (FT mode only): host-LAB free-slot capacity in the cost; if the exact hop slot is taken at insertion,
+  "relaxed" insertion (any free slot of the host LAB) + pass 2 = place(init=..., noft=True): stage 2 in-LAB moves,
+  repair, polish only, every crossing must then have a direct hop. Re-running pnr with FT off reproduces pnr_r4a and
+  pnr_hzC design dirs byte for byte; the 12 board files re-emit identical. (A rerun of ftv37d with the final placer
+  code anneals differently; the shipped work/pnr_ftv37d is the checked first build.)
+- LFSR-32 in the 7-LAB proven tri set does not place even with feed-throughs: column 39 reaches (38,31) by ONE buffer
+  (I24), 37,32/39,32 are source-only, and (38,31)'s 38->37 buffer I15 is the fixed LED6 slot N14.
+- LFSR-32 PLACED: work/pnr_lfsr32dft6_open.rbf sha256 f25799f244f28237a9756408db18759ab46e730b9598517e5c0b50bc0dfea947,
+  work/pnr/lfsr32d.v, pins knight.pins, bundle out31, LABs 38,32 38,31 38,30 37,32 37,31 37,30 (NEW tree
+  fuzz/clock_tree_L38x32_38x31_38x30_37x32_37x31_37x30.json, Quartus clk_rows lset, all I5, + tree_gap 6; NOT board-proven).
+  PNR_FEEDTHRU=8 PNR_ATTEMPTS=8 PNR_ITERS=80000 PNR_HORIZ=1 PNR_PROVEN_ONLY=1 PNR_VALIDATED_ONLY=1 PNR_CHAIN_SHUFFLE=1,
+  absorb=False seed 1 (relaxed insertion + pass 2): 66 LUTs/69 DFFs -> 73 LEs incl. 8 inserted LED output registers
+  (+1 cycle) and 2 feed-throughs. (lfsr32.v with one t2: no placement in 8+8 seeds.)
+  Feed-throughs: le71 (38,31) N30 "via": l[15] from (38,32) N14 -> chain A C4 X38 Y28 I16 -> (38,31) line 10 -> datac,
+  F0F0 -> I30 down link -> (38,30) line 15; le72 (37,30) N28 "copy": s = b[5]&~eb (comb, (37,30) N22) -> own line 25 ->
+  datad, FF00 -> I29 -> (38,30) line 28 (feeds the t2 copies placed in 38,30).
+  All 15 inter-LAB hops are board-PASS table entries (chain A, chC, chD, v37d C4 I8 line 19 [now at dest row 32],
+  hzA I12->20 [rows 30, 32], hzB I29->28 / I15->7 [row 30], col-38 I1/I30 links).
+  Checks: spine 0, datac on arith 0, simcheck2 20000 cycles 0 + 3000 random states x 61 registers 0, rbf.py OK.
+  qcheck2: Quartus keeps both feed-through LUTs (le71 on datad on its own routing) and routes the same hops except chain A
+  (C4 I17 -> line 8, as in kauto/chA31). 72 CRAM diff bits, by position (scratchpad qclass2.py, work/logs/qclass_lfsr32dft6.txt):
+  0 in (38,30)/(37,30)/(37,32) (all feed-through output hop and LIM positions); (38,31) 27 = LAB clock control/(11,b)
+  clock-pair bits (frames -12/-11/-9/1/11..14, db 5..37) + out31 bundle -18/-17 rows 8/12/13 + frames 16/18 LED pin-route
+  bits; (38,32) 2 = chain A C4 driver (I16 vs I17); (37,31) 4 LAB clock control; 12 spine; 14 + 12 far columns 40-50 /
+  outside LAB windows = LED3-7 bundle routes (known out31 class).
+  Extra delay per feed-through (Quartus STA, ftv37d): LUT 0.12 + LE_BUFFER 0.09 + one LAB line 0.29 ns ~ 0.5 ns.
+  Expected: LEDs all off at start; LED0..7 = l[7:0] (one clock later), stepping every 2^23 clocks (~6 steps/s): LED0 shows
+  the new XNOR bit, the pattern shifts LED0 -> LED7 each step, irregular (period 2^32-1). FAIL -> suspect the new tree
+  first, then the comb -> hop buffer (I29 at 37,30 / I30 at 38,31); test pnr_ftv37d first.
+- 2026-12-03 board test: pnr_ftv37d_open.rbf PASS (feed-through LE output drives inter-LAB hop); pnr_lfsr32dft6_open.rbf PASS (LFSR-32 auto-placed, 73 LEs incl. 2 feed-throughs, 6 LABs; pattern shifts LED0->LED7 ~6 steps/s); 6-LAB tree proven.

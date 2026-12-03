@@ -145,4 +145,38 @@ for t in range(N):
     m2 = {}
     nxt_our = {i: our_comb(i, cur, m2) for i in our_st}
     ref_st, our_st, prev_in = nxt_ref, nxt_our, cur
-print(f"simcheck2 {name}: {N} cycles, inputs {in_pins}, outputs {out_pins}, {bad} mismatches")
+# SIMCHECK_RANDSTATE=K: K extra one-cycle checks from random states. Every register gets the same random value in both
+# netlists (matched by Yosys cell name; registers our flow inserted are skipped), then ONE clock edge; every register's
+# next value must agree. This exercises all LUTs (incl. feed-throughs and slow enables) without waiting for a prescaler.
+K_ = int(os.environ.get("SIMCHECK_RANDSTATE", "0"))
+if K_:
+    if any(f.get("init1") for f in dffs):
+        sys.exit("simcheck2: SIMCHECK_RANDSTATE does not support power-up-high registers")
+    ref_by_name = {f["name"]: f for f in dffs}
+    pairs = [(i, ref_by_name[e["ff"]]) for i, e in les.items() if e["ff"] and e["ff"] in ref_by_name]
+    rbad = 0
+    for t in range(K_):
+        rs = {f["q"]: rnd.randrange(2) for f in dffs}
+        cur = {p: rnd.randrange(2) for p in in_pins}
+        rin = {net_of[p]: cur[p] for p in in_pins}
+        memo = {}
+        nref = {f["q"]: ref_eval(f["d"], rs, rin, memo) for f in dffs}
+        our_st = {i: 0 for i in our_st}
+        for i, f in pairs:
+            our_st[i] = rs[f["q"]]
+        # an inserted input register holds the pin value the reference sees in this cycle
+        for pin, (le, p) in pin_le.items():
+            our_st[le] = cur[pin]
+        m2 = {}
+        nour = {i: our_comb(i, cur, m2) for i, f in pairs}
+        miss = [f["name"] for i, f in pairs if nour[i] != nref[f["q"]]]
+        if miss:
+            rbad += 1
+            if rbad <= 3:
+                print("random-state mismatch at", t, miss[:5])
+    print(f"simcheck2 {name}: random-state check {K_} states x {len(pairs)} registers, {rbad} mismatching states")
+ftl = [i for i, e in les.items() if e.get("ft")]   # feed-through LEs (pnr PNR_FEEDTHRU): simulated as ordinary LUTs
+if ftl:
+    print(f"simcheck2 {name}: feed-through LEs simulated: " + ", ".join(
+        f"le{i}@{pos[i]} mask {masks[i]:04X} in {[(p, f'le{s_}.{k}') for (j, p), (s_, k) in inport.items() if j == i]}" for i in ftl))
+print(f"simcheck2 {name}: {N} cycles, inputs {in_pins}, outputs {out_pins}, {bad} mismatches" + (f", {len(ftl)} feed-through LEs" if ftl else ""))
