@@ -95,6 +95,7 @@ BUNDLES = {"all": "io_paths_all.json",          # 6 inputs + LED1..7 in LAB (38,
            "mul42": "mul42.json",               # out31 + 9x9 multiplier X42_Y31: MA0..7 as m9k33, MP0..7 on the MQ slots
            "m9kgpio": "m9kgpio.json",           # m9k33 + the four GPIO pins of gpio32, measured in one specimen
            "gpio32n": "gpio32n.json",           # GPIO pins only (no LED1..7 bundle): (38,31) N4..N16 stay free
+           "gpioin": "gpioin.json",             # gpio32 + input pin D11 (JP1 38) at (38,32) N10, one specimen (2026-12-04)
            "gpio32": "gpio32.json"}             # out31 + GPIO_0 C11 B11 A12 B12 (JP1 35/36/37/40) at (38,32) N2/N4/N6/N8
 IOALL, IO_SLOT, IO = {}, {}, {}
 BUNDLE = "all"

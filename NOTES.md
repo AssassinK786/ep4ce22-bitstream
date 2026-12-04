@@ -1545,3 +1545,31 @@ our own routing clocks every FF from BLK_CLK_BUF).
 - 2026-12-04 board: pnr_gp4_open.rbf pin 36 (B11) PASS: low every 0.369 s mean (expected 0.336 s).
 - 2026-12-04 board: pnr_gp4_open.rbf pin 35 (C11) PASS: low every 0.185 s mean (expected 0.168 s).
 - 2026-12-04 board: pnr_gp4_open.rbf pin 37 (A12) PASS: low every 0.731 s mean (expected 0.671 s). gp4 ALL FOUR GPIO pins PASS (35/36/37/40 = C11/B11/A12/B12); fixed bundle (5e) board-proven. All periods read ~9-10 % long; the 50 MHz clock is right (the 115200/9600 UART decodes cleanly, which a 9 % clock error would not), so the offset is on the host side (a constant ratio, not a fixed latency: probably WSL timekeeping), not the board.
+
+## Item 6 (2026-12-04): GPIO input pin D11 (JP1 pin 38), UART receive attempt — tools/pnr/gpioin_probe.py, uart_sim.py, bundle "gpioin"
+- Pin choice: D11 (GPIO_031, JP1 pin 38, I/O cell X51 Y34, next to the proven outputs 35/36/37/40). From Quartus routes of one joint specimen (gpioin_probe.py PIN): D11 / D12 go
+  IO_DATAIN -> C16 (X51Y29 / X50Y33) -> R24 (X28Y31 / X27Y33) -> C4 (X38Y32 / X37Y29) -> LAB (38,32) line 5 / 23; E10 / E11 (pins 34 / 33, X45) use C4 + two R4 -> line 26. D11 was taken (user's choice);
+  E10 (pin 34) is the fallback with a shorter route (fuzz/gpioin_E10.json exists, not used by any build).
+- Bundle: slot LE (38,32) N10 (pin -> LUT -> FF N11), route = line 5, LUT port datab. Specimen = ring-free GPIO specimen (C11/B11/A12/B12 self-toggling, LED1..7 used) + input slot, in ONE Quartus run;
+  the slot FF feeds a pass LE at (38,32) N30 which feeds LED0 over the known I30 down link, so nothing hides (a first specimen where LED0 was reached over a C4 X38Y28 route put LED0-path bits into the bundle: dropped).
+  Residual against the pin-blind model as gpio_probe._resid. fuzz/gpioin.json = 279 bits (151 CRAM + 128 periphery); the four output routes of the specimen are identical to the board-proven gpio32 ones
+  (rs_C11 I2 -> C4 X38Y33; B11 I4 -> R4 X39Y32 I4 -> C4 X41Y33; A12, B12 as 5e). D11-specific bits = difference to a control specimen with a self-toggling input slot (no pin): 21 bits (10 CRAM + 11 periphery),
+  fuzz/gpioin_D11_pinbits.json. pnr.py/emit.py: BUNDLES "gpioin" added (nothing else changed).
+- Step 1 (input proven by Quartus compare + simulation): work/pnr/inp1.v: rx (D11) -> pin register (38,32) N10 -> feed-through N14 (down link I14 -> C4 X38Y28 -> (38,31) line 10) -> LED0 register; C11 = the LED0 register through the
+  (38,31) I2 up link (yosys merges the two identical registers). inp1b.v: C11 = pin register directly in LAB (38,32) (no hop), LED0 = NOT pin. Both: LABs 37,33:37,32:38,32:38,31 (tree clock_tree_inp1_gap.json = rom8b tree + gap bits; the shared tree file restored).
+  * work/pnr_inp1_open.rbf  sha256 b8f4443ff122dfd55e10bbdb919c589d811cb518fbb54bbc7998cbc8ba7b4ba8
+  * work/pnr_inp1b_open.rbf sha256 6f1f66f55b186a36cdf81f0fb4807b665b1ac432c91074f215c1bc537f8381c4
+  Checks: simcheck2 4000-6000 cycles + 1500 random states 0, spine diffs 0, rbf.py OK, regression 22 files byte-identical (work/logs/regress_inp1b.log).
+  qcheck2 (Quartus build of the same netlist + pins D11/C11/A15): Quartus uses exactly the bundle route for D11 (IO_DATAIN X51Y34 S2I0, C16 X51Y29, R24 X28Y31, C4 X38Y32 I11, line 5) and for C11
+  (LE_BUFFER I2, C4 X38Y33 I1). Of the 21 D11-specific bundle bits 19 equal Quartus's; 2 differ, (1848,183,0) and (1856,183,0): Quartus feeds the register's ASDATA directly (route_port = ASDATA, no pass LUT in its netlist),
+  our slot keeps the LUT (as the six DE0 input pins did on the board). The remaining qcheck2 diffs are the known classes (unused pins B11/A12/B12/LED1..7 at Quartus defaults, own hop routes, tree gap bits).
+  uart_sim.py (stimulus simulation of the placed netlist + Yosys reference, real 8N1 frames on D11, ideal receiver on C11): inp1 and inp1b decode 0x55 A3 00 FF at 115200 and 0x55 at 9600, 0 reference mismatches.
+  Expected on the board: LED0 lit while pin 38 is high (inp1b: lit while low); pin 35 follows pin 38 (2 clocks later, 4 for inp1). With the FT232: TX -> pin 38, RX <- pin 35, GND pin 30: every byte sent comes back unchanged at ANY baud (level mirror).
+  Unused pins B11/A12/B12/LED1..7 are driven low. Not board-tested.
+- Step 2 (UART echo with byte decode): NOT built. RTL work/pnr/echo.v (15x tick from a 14-bit accumulator, LFSR phase/bit counters, 9-bit shift register on LED0..7, echo = rotate-out; K = 47 for 9600, 566 for 115200)
+  is verified behaviourally with iverilog (tb in the session scratchpad, 9600 and 115200: 0x55 A3 00 FF 31 echoed, LEDs restored) and costs ~55 LEs (37 FF + 18 LUT-only, 15 of them the tick chain);
+  rxled.v (receiver only, no echo) ~40 LEs. pnr.py does not find a routable placement in any proven LAB set (5-LAB kauto set, 6-LAB lfsr32dft6 set, 4-LAB ring; PNR_ITERS 60000, 8-10 seeds, feed-through 8, with/without LEDs):
+  echo 7-10 unresolved crossings, rxled 1-2. Cause = reach, as in 5c: pairs of LABs have 1-3 source slots per direction ((38,32)->(38,31) only I14, (38,31)->(38,32) only I2 = the LED0 LE, (38,31)->(38,30) I14/I17 = the LED6/LED7
+  LEs, (37,3x)<->(38,3x) 1-2), the pin slots pin the RX FF and the TX FF into (38,32) while the shift register (LED slots) sits in (38,31), and the control (tick gate tk, enables, phase/bit counters, ~20 LEs) does not fit one LAB.
+  What would unblock it: more proven hops into/out of (38,31)/(38,32) (a measured second up/down link, or the input slot at (38,31)), or a smaller controller (<= 16 LEs).
+- 2026-12-04 board: GPIO INPUT D11 (JP1 pin 38) PASS. FT232 TX -> pin 38, RX <- pin 35 (C11), GND pin 30; host sends bytes 0x00..0xFF + a text line (280 bytes): pnr_inp1_open.rbf and pnr_inp1b_open.rbf return all 280 bytes unchanged at 9600 and 115200. Reference: a plain Quartus D11->C11 build also loops back (2 extra bytes at 9600 from the configuration edge). (Earlier "0 bytes" runs were a loose adapter RX wire: the proven pnr_uart9600 also read 0 until it was reseated.)
