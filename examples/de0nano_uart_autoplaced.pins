@@ -1,0 +1,11 @@
+clk R8
+ma[0] MA0
+ma[1] MA1
+ma[2] MA2
+ma[3] MA3
+ma[4] MA4
+ma[5] MA5
+ma[6] MA6
+ma[7] MA7
+q[7] MQ7
+tx C11

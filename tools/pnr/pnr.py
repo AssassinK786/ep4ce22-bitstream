@@ -92,7 +92,10 @@ LED_LAB, LED_LE = (38, 31), 2           # FF N3 of LAB (38,31) drives LED0 (deco
 BUNDLES = {"all": "io_paths_all.json",          # 6 inputs + LED1..7 in LAB (38,30)
            "out31": "io_paths_out31.json",      # LED1..7 in LAB (38,31) N4..N16, no inputs
            "m9k33": "m9k_rom33.json",           # out31 + M9K_X33_Y31 ROM: MA0..7 (38,32) N16..30, MQ0..6 (38,31) N18..30, MQ7 N0
-           "mul42": "mul42.json"}               # out31 + 9x9 multiplier X42_Y31: MA0..7 as m9k33, MP0..7 on the MQ slots
+           "mul42": "mul42.json",               # out31 + 9x9 multiplier X42_Y31: MA0..7 as m9k33, MP0..7 on the MQ slots
+           "m9kgpio": "m9kgpio.json",           # m9k33 + the four GPIO pins of gpio32, measured in one specimen
+           "gpio32n": "gpio32n.json",           # GPIO pins only (no LED1..7 bundle): (38,31) N4..N16 stay free
+           "gpio32": "gpio32.json"}             # out31 + GPIO_0 C11 B11 A12 B12 (JP1 35/36/37/40) at (38,32) N2/N4/N6/N8
 IOALL, IO_SLOT, IO = {}, {}, {}
 BUNDLE = "all"
 

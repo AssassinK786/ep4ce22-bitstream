@@ -74,7 +74,7 @@ def build(d):
 
 def residual(name):
     """bits where the models differ from Quartus: [('cram', f, byte, bit, qval)], [('pbit', k, bit, qval)]"""
-    env = dict(os.environ, DESIGN=name, TREE="clock_tree_pnr.json")
+    env = dict(os.environ, DESIGN=name, TREE=os.environ.get("RESID_TREE", "clock_tree_pnr.json"))
     subprocess.run([sys.executable, R + "/tools/blinky_gen.py"], env=env, capture_output=True, check=True)
     mo = Rbf.load(f"{R}/work/{name}_model_only.rbf").d
     qd = Rbf.load(f"{R}/work/{name}/top.rbf").d

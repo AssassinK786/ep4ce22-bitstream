@@ -220,7 +220,7 @@ def main():
         if d:
             _bn = opt("--bundle", "")
             run(["python3", R + "/tools/tree_gap.py", f"{R}/fuzz/{tree}", d, f"{R}/work/{name}_open.rbf"]
-                + ([f"{R}/fuzz/" + {"m9k33": "m9k_rom33.json", "mul42": "mul42.json"}[_bn]] if _bn in ("m9k33", "mul42") else []), env)
+                + ([f"{R}/fuzz/" + {"m9k33": "m9k_rom33.json", "mul42": "mul42.json", "m9kgpio": "m9kgpio.json"}[_bn]] if _bn in ("m9k33", "mul42", "m9kgpio") else []), env)
             run(["python3", R + "/tools/pnr/emit.py", name], env)
         c = checks(name, tree, d)
         print("auto: tree", tree, "clklines", cl, "spine diffs", len(c.get("spine_diffs", [])),

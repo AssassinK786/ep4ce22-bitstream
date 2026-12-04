@@ -1420,3 +1420,90 @@ our own routing clocks every FF from BLK_CLK_BUF).
   Board-proven: column-38 up link (38,31) N0 I1 -> (38,32) line 29 at row 31->32 (before only 30->31), an MQ slot register
   feeding logic outside (38,31), ROM-driven control flow. Copied to examples/de0nano_seq_autoplaced.{rbf,v,pins,rom.hex}
   (sha256 in examples/openflow.sha256). Items 1-4 of the 2026-12-03 request complete.
+
+## Item 5 (2026-12-04): GPIO_0 header outputs, UART TX from the M9K ROM, column-38 up/down links at rows 32/33
+- DE0-Nano pin map from Terasic's public user manual v1.9 (Table 3-6, Fig 3-8). JP1 (GPIO_0) pin numbers: 2 = GPIO_00 D3, 4 = _01 C3,
+  5 = _02 A2, 6 = _03 A3 ... 35 = GPIO_028 C11, 36 = _029 B11, 37 = _030 A12, 38 = _031 D11, 39 = _032 D12, 40 = _033 B12; 11 = VCC_SYS (5 V),
+  29 = 3.3 V, 12 and 30 = GND. Pin -> I/O cell coordinates from a Quartus fit of all 34 GPIO_0 pins as outputs (work/gp_scan, fit.rpt
+  "Output Pins"): top row Y34, C11 X38, B11 X40, A12 X43, B12 X43 (LED pins A15 X38, A11 X40, A13/B13 X49); the 4 chosen pins are the GPIO_0 ones nearest LAB column 38.
+- Bundle (tools/pnr/gpio_probe.py): GPIO output slots in LAB (38,32): C11 N2, B11 N4, A12 N6, B12 N8 (FF = N+1). Specimen work/gpio_spec = toggle ring of the
+  4 slot FFs, each driving its pin, LED0 (38,31) N2 self-toggling (so its decoded path is no residual). Residual taken against the models of work/gpio_specf =
+  the spec with R4/C4/IO pips (and LE_BUFFERs feeding them) removed (M9K-v1 lesson), clock-model = clock_tree2 (RESID_TREE env in io_probe.residual).
+  Spine frames 1836/1837 bits (6) dropped from the GPIO part: they are tree-gap bits of the 2-LAB model tree, not pin routes. Result fuzz/gpio32.json = 33 CRAM +
+  42 periphery bits of the 4 pins (+ the out31 LED1..7 bits, no clash) = bundle "gpio32"; fuzz/gpio32n.json = the 75 GPIO bits only ("gpio32n", leaves (38,31)
+  N4..N16 free). Quartus routes (top.rcf): C11 LE_BUFFER I2 -> C4 X38Y33 -> LOCAL_INTERCONNECT X39Y34 -> pin; B11 R4 X38Y32 -> C4 X40Y33; A12 R4 X39Y32,
+  R4 X43Y32 -> C4 X42Y33; B12 R4 X38Y32 I16, R4 X42Y32 -> C4 X42Y33 (X43Y34 interconnect).
+- Joint specimen (gpio_probe.py m9k -> work/m9kgpio_spec): the M9K ROM interface (MA0..7, MQ0..7) AND the 4 GPIO pins in ONE Quartus design ->
+  fuzz/m9kgpio.json (bundle "m9kgpio"): identical to m9k33 + the 75 GPIO bits (0 value differences, 0 bits only in the old bundle, so Quartus chose the
+  same routes for both; wires disjoint).
+- tools/pnr: pnr.py BUNDLES gpio32/gpio32n/m9kgpio, emit.py same, auto.py passes m9kgpio.json to tree_gap.py, io_probe.py residual RESID_TREE env,
+  uart_check.py (ROM readback through the init map + behavioural run + ideal UART receiver), uart_qcheck.py (Quartus build of our netlist + altsyncram + real pin).
+  Backup scratchpad-style: work/aux/bak/pnr.py.bak_gpio.
+- tree_gap.py pollutes shared tree files (it adds design-specific bits): after each auto run the shared tree was restored with git checkout; gp1 uses the copy
+  fuzz/clock_tree_gp1_gap.json (= 6-LAB tree + gap bit (1837,292,1)=0; auto.json TREE points at it, re-emit reproduces the sha).
+- Regression: 22 board files byte-identical (work/logs/regress_gpio.log) after the tool changes.
+
+### 5a GPIO blink test (work/pnr/gp1.v, gp1.pins): bundle gpio32
+- 25-bit prescaler p (carry chain, (37,32) N0 .. (37,31) N16) -> tick t (37,31) N28 -> hop I29 -> r toggles at the LED0 slot (38,31) N2 every 2^25 clocks (0.671 s)
+  -> LED0 and (hop (38,31) I2 -> C4 -> (38,32) line 11) copies at the GPIO slots C11, B11, A12; B12 = s <= p[14] (1.526 kHz square wave) through hop I29 (37,32) -> (38,32) line 28.
+  LAB set 38,32:38,31:38,30:37,32:37,31:37,30 = board-proven 6-LAB tree; hops all board-proven kinds.
+  * work/pnr_gp1_open.rbf sha256 96357b9c5d63f5ed8dfa14ba1d0de62f9a82b466399d608d9aa2ab38a9997e58
+  * work/pnr_gp1a_open.rbf sha256 610078aec38ce70645ae3f0c0b23d8506735b981c140bb8a80a2cc3748eae303 (fallback: no square wave, B12 = copy of r; 4-LAB seq tree L37x33_37x32_38x32_38x31)
+  Checks: spine diffs 0, datac on arith 0, simcheck2 6000 cycles + 1500 random states 0, rbf.py OK. qcheck2 (Quartus compile of our placement + pins): periphery bits of the
+  4 GPIO pins all equal Quartus's; CRAM: Quartus chose other R4 wires for B11/A12/B12 in that build (like the LED pins, known class), C11's route is identical to the bundle.
+  Expected: LED0 off at start; LED0 and JP1 pins 35, 36, 37 (C11, B11, A12; GND = pin 30) toggle together every 0.67 s (0.75 Hz, 50 % duty) starting low;
+  JP1 pin 40 (B12) = 1.526 kHz square wave (multimeter ~1.65 V, scope 3.3 V pk). gp1a: pin 40 slow as well.
+  Note: the bundle drives all 4 GPIO pins and LED1..7 (low when unused): do not wire anything driving them.
+  FAIL split: LED0 blinks but no pin -> pin bundle; pins 35-37 ok / 40 not -> hop (37,32) I29 -> (38,32) line 28 + chain tap.
+- Fast-check of the GPIO bits' independence: in the m9kgpio build against Quartus's own build of the UART netlist (below) the 7 CRAM bits of C11 equal Quartus's; the other
+  26 GPIO CRAM bits differ only because Quartus leaves the unused pins B11/A12/B12 at their default (Quartus value = model-only value for all 26).
+
+### 5b UART TX 115200 / 9600 8N1, "DE0 open flow\r\n" (work/pnr/uart.v, uart9600.v, uart.pins), bundle m9kgpio
+- The line level is stored in bit 7 of 256 M9K words, one word per bit time (idle 16 words, 15 chars x 10 bits, idle to 256; rom made by tools/pnr/uart_rom.py
+  = work/pnr_uart*/rom.hex, 0x80 = line high). Baud tick: phase accumulator (14-bit acc += 38, msb rising edge: 115967 baud, +0.67 %; 9600 variant 20-bit acc += 201:
+  9584 baud, -0.16 %) -> 8-bit address counter on MA0..7 -> M9K -> q[7] -> MQ7 reg (38,31) N0 -> up link I1 -> (38,32) line 29 -> TX register at the C11 slot (38,32) N2.
+  (A first version used a 9-bit counter with synchronous reload + compare: it needs two LEs per bit and never placed; the accumulator is a pure carry chain.)
+  auto.py --bundle m9kgpio --labs 37,33:37,32:38,32:38,31 --proven --feedthru 4 (feedthru only enables the column-38 vertical links); same tree/hops as board-PASS seq (hzB + column-38 up link).
+  * work/pnr_uart_open.rbf sha256 c5885a8f59547e2960455cbed8d75b8670da5fd43670b4518aad67e6fc42939e (115200)
+  * work/pnr_uart9600_open.rbf sha256 10e1478c5f4096331e2128e18bd691a9b0101d68ea7b87b9e39907732701c09c (9600)
+  Checks: simcheck2 4000 cycles + 1000 random states 0 (both), rbf.py OK, spine diffs 3 = the M9K clock bits, uart_check.py: ROM read back from the .rbf, run 300000 clocks,
+  ideal receiver at 115200 decodes "DE0 open flow\r\n" x3 (9600: 2+ copies in 60 ms). uart_qcheck.py pnr_uart (Quartus build of the same netlist + altsyncram + C11): M9K
+  init frames 1556..1683 identical (all 8 data bits kept alive), column-33 non-init diffs 11 (= MQ0..6 routes that Quartus makes to a dummy LUT), C11's 7 CRAM bits and
+  its periphery bits equal, remaining diffs = unused pins/LEDs and Quartus's own hop routes (same classes as before).
+  Expected: JP1 pin 35 (GPIO_028 / C11, 3.3 V LVTTL, GND = pin 30) idles high (after ~60 ns low at configuration); the 150-bit frame train repeats every 256 bit times:
+  115200: every 2.2 ms (continuous scroll ~450 lines/s), 9600: every 26.7 ms (~37 lines/s). 8N1, LSB first. 3.3 V USB-serial adapter RX <- pin 35, GND <- pin 30; do not connect its TX or 5 V.
+  The 115200 variant is +0.67 % off nominal (fine for any UART). Pins 36/37/40 and LED1..7 are driven low.
+  FAIL split: nothing -> check M9K (rom8b/seq proved it); garbage -> baud (try 9600 first); line stuck low/high -> TX slot route (gp1 tests the pin).
+
+### 5c Column-38 vertical links at rows 32/33 (work/pnr/g2.v, g3.v), bundle gpio32n
+- g2 (LAB set 38,33:38,32:38,31, tree L38x33_38x32_38x31 (existed, not board-proven), clock line I3 for (38,33)): 13-bit prescaler chain in (38,33) tick at N30 -> DOWN link 33 -> 32 (NEW:
+  LE_BUFFER (38,33) I30 -> (38,32) line 15) -> 9-bit stage -> feed-through copy at (38,32) N30 -> DOWN link 32 -> 31 (I30, known) -> LED0 (38,31) N2; up link 31 -> 32 (I1, known).
+  GPIO C11 = copy. * work/pnr_g2_open.rbf sha256 7831e850b9d6c44b8d2bdf2e6f9edbf7d8ca8f6799b99c9af432787f861a34c7. Expected: LED0 and JP1 pin 35 blink ~6 Hz (toggle every 2^22 clocks).
+- g3 (LAB set 38,33:38,32 only, tree L38x33_38x32, built by auto in this item): stage A 10-bit chain in (38,32), tick at N0 -> UP link 32 -> 33 (NEW: LE_BUFFER (38,32) I1 -> (38,33) line 29) ->
+  13-bit stage in (38,33), r toggles at N30 -> DOWN link 33 -> 32 (NEW, I30) -> C11 register. * work/pnr_g3_open.rbf sha256 f60862238d016bbcb53c50500e6e2879e35546145ed7423365f3835d3cea3972.
+  Expected: JP1 pin 35 = 3 Hz square wave (toggle every 2^23 clocks, 168 ms); no LED activity (LED0 unused).
+- Checks (both): simcheck2 4000 cycles 0, spine 0, datac 0, qcheck2: Quartus picks the same hops (LE_BUFFER I1 up / I30 down -> the same line codes); diffs vs Quartus = the 26 GPIO bits
+  of the pins this design does not use, the known LAB clock-pair bit (1869,196,0) and, for g3, the LED0 path bits (LED0 absent in Quartus's build); 0 bits at any hop/LIM position.
+- Unproven (board): everything in 5a-5c; the new trees L38x33_38x32_38x31 and L38x33_38x32; GPIO bundle (pins never driven on a board before).
+- What still blocks a CPU: reach. A pair of LABs has 1-3 board-proven hop buffers (column 38: one up and one down link per LAB, i.e. ONE net each way), so a datapath
+  wider than a few signals cannot cross LABs; no general router over R4/C4 for arbitrary nets; M9K data leaves (38,31) as one bit; no LUT-RAM; carry chains must not end at N30;
+  logic sits in columns 34..41, rows 29..33 only; no PLL/second clock. A CPU needs a dozen-plus wide buses between LABs.
+
+### 5d Review corrections (same day, before hand-off)
+- Four bits of the GPIO part of the bundle, (1840,185,0) (1841,185,0) (1840,197,0) (1841,196,0), are the specimen's TOGGLE-RING legs (LE_BUFFER I4 -> line 1, I8 -> line 3
+  of (38,32)), not pin routes: Quartus leaves them unset in its gp1a build although all four pins are used. None of the six designs uses lines 1 or 3 of (38,32)
+  (grep of pips.json), but they were removed anyway: fuzz/gpio32.json 272 -> 268 bits, gpio32n 75 -> 71, m9kgpio 1415 -> 1411 (v1 backups work/aux/bak/*.v1.json,
+  field ring_bits_removed). All six .rbf re-emitted: the sha256 values above are the post-fix ones; regression 22 byte-identical again.
+- uart_check.py re-run after the fix: 115200 (400000 clocks) and 9600 (6000000 clocks, 4+ copies) decode "DE0 open flow\r\n" repeatedly: OK.
+- uart_qcheck.py on pnr_uart AND pnr_uart9600 (Quartus build of our netlist + altsyncram + C11, our models + bundle on Quartus's routing): periphery 112 diffs =
+  80 LED1..7 bundle bits + 30 bits of the unused GPIO pins B11/A12/B12 + 2 at (1190,5),(1191,7) (LED0/dummy pin A15 of the check design); the 12 periphery bits of C11 equal.
+  CRAM: 22 of the 29 GPIO-only bits differ = the unused pins; the 7 C11 bits equal. M9K column 33: 11 diffs, none in the init frames 1556..1683, 7 at M9K bundle
+  positions (q0..6 routes: Quartus routes them to its dummy LUT), 4 at (1685,110)(1689,108)(1694,66)(1694,102) = M9K port bits the models decode from Quartus's
+  dummy-logic routes (not investigated further).
+- gp1 itself was only classified through gp1a's qcheck (same bundle, same slots); gp1's own 172-bit diff is the same classes (unused LED1..7, Quartus's alternative R4 wires for B11/A12/B12).
+- g2 qcheck diff additionally has six spine bits (1837,207/208/215/228/229/236) (LAB (38,33) clock-line class: our clock tree vs Quartus's LABCLK routing); periphery diffs of g2/g3 =
+  LED1..7-free (gpio32n) so only the 3 unused GPIO pins (+ LED0 in g3).
+- g2.v: the placement went DOWN only (33 -> 32 -> 31, plus the known up link 31 -> 32); the up link 32 -> 33 is tested by g3 (forced with a 2-LAB set). Test g2 first.
+- 2026-12-04 board: pnr_g2_open.rbf PASS (LED0 blinks steadily ~6 Hz; pin 35 not probed): column-38 down link (38,33)->(38,32) board-proven.
+- 2026-12-04 board: pnr_gp1_open.rbf LED part PASS (LED0 toggles ~0.67 s); GPIO pins not probed.
+- 2026-12-04 board: UART PASS via FT232 adapter on JP1 pin 35 (GPIO_028, C11) / GND pin 30. pnr_uart9600_open.rbf: 2568 bytes in 5 s = 171 complete "DE0 open flow\r\n" lines, no errors (capture rate 514 B/s at 9600 and 6117 B/s at 115200: the ROM pass is 256 bit times with 150 data bits, so the expected rate is 15 B per 256 bit times = 562 / 6795 B/s; the capture got ~91 % of that over a short pyserial window, lines intact). pnr_uart_open.rbf: 18352 bytes in 3 s, 1223 complete lines, no errors at 115200. GPIO output bundle gpio32 (C11) and the M9K-ROM-driven UART TX are board-proven.
