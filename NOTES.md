@@ -1288,3 +1288,84 @@ our own routing clocks every FF from BLK_CLK_BUF).
   Expected each: LED0 off at start, then steady ~6 Hz (toggle every 2^22 clk = 84 ms); LED1-7 off. FAIL -> new tree
   first (column 35 never run on the board; 34/36/40/41 were), then the new hop.
 - 2026-12-04 board test: pnr_hz36, pnr_hz40, pnr_r4f37, pnr_r4f39 all PASS (LED0 ~6 Hz). Marked board PASS in row_horiz_36/40/37/39 (35 I12->36 line 20; 41 I20->40 line 10; 34 I20->R4 I9->37 line 9 ph3; 35 I12->R4 X36 I5->39 line 19 ph3); 4 trees added to proven_trees.json (backups scratchpad bak/pre_item2mark/). Column-40 artefact rule holds; columns 35/36 run.
+
+## Item 3a (2026-12-04): M9K block RAM as ROM — tools/pnr/m9k_probe.py, bundle "m9k33"
+- Scratchpad helpers moved to work/aux/ (regress_ft.sh now 19 board files incl. inp6/hz36/hz40/r4f37/r4f39, qclass2.py,
+  auto4.sh, bak/ = backups of edited tools/tables).
+- M9K columns are X22 and X33 (the +293-frame columns; column 33 = frames 1421..1713). Location assignment works per
+  ram_block atom: set_location_assignment M9K_X33_Y31_N0 -to "altsyncram:rom|altsyncram_<hash>:auto_generated|ram_block1a<i>"
+  (hash from db/altsyncram_*.tdf after a first compile; m9k_probe.build does both compiles).
+- Interface measured like the pin bundle: specimen work/m9k_spec = altsyncram ROM 256x8 (address registered in the M9K,
+  q unregistered) at M9K_X33_Y31, address bits from FFs at fixed slots MA0..7 = (38,32) N16..N30, data q[k] into LUTs
+  at MQ0..6 = (38,31) N18..N30, MQ7 = (38,31) N0 (rings keep everything alive). Bundle fuzz/m9k_rom33.json = residual
+  (models vs Quartus) 1131 CRAM bits (1061 in column 33, 68 = R4/C4 routes + 3 spine (1836,67/68/75) = the M9K's row
+  clock) + the out31 LED bundle (no clashes) + MQ routes (lines 1,13,3,28,18,26,19,25 of (38,31), all into datad).
+  pnr.py/simcheck2.py: new bundle name m9k33 (pseudo pins MA*/MQ* in the pins file); simcheck2 takes input ports of
+  bundle-only pins from the bundle's routes (backups work/aux/bak/*.bak_m9k).
+- Init map fuzz/m9k_init33.json: 11 designs (content bit j of index addr*8+bit) + all-0 + all-1 on the same fixed fit:
+  all-0 vs all-1 differ in exactly 2048 CRAM bits (frames 1556..1683), each decodes to a unique (addr, bit): 2048/2048,
+  no duplicates. emit.py (bundle m9k33) writes work/<name>/rom.hex (one hex word per line) through this map.
+- tree_gap.py caveat: run on an rbf carrying the M9K bundle, it records the M9K's spine bits (1836,67/68/75) as tree
+  gaps; removed by hand from clock_tree_L37x33_37x32_38x32_38x31.json (only (1836,137/207),(1837,171/241) kept).
+- Carry-chain limit hit: a chain may not end at N30 (undecoded carry-out bits), so the address counter on MA0..7 (ending
+  at N30) is LUT ripple logic (a[k] ^= t & a[0..k-1]).
+- Board file work/pnr_rom8_open.rbf sha256 aa563daa8956d902cba4891d875f9d922705854e275564968d79701ac5f7cd93
+  (work/pnr/rom8.v, rom8.pins, place t 37,32,28; work/pnr_rom8/rom.hex = gray code a ^ (a >> 1)).
+  auto.py --pins work/pnr/rom8.pins --bundle m9k33 --labs 37,33:37,32:38,32:38,31 --proven: 42 LUTs/49 DFFs -> 51 LEs;
+  prescaler p (23-bit chain) in (37,33)/(37,32), tick t (37,32) N28 -> proven hzB I29 -> (38,32) line 28 (only inter-LAB
+  hop); NEW tree L37x33_37x32_38x32_38x31 (Quartus, all I5).
+  Checks: datac on arith 0; spine vs tree build: exactly the 3 M9K clock bits (Quartus sets the same 3 in its own build of
+  the M9K design); simcheck2 6000 cycles 0 + 500 random states x 41 registers 0 (MQ treated as random inputs); rbf.py OK.
+  qcheck2 not applicable (MA/MQ are not real pins). Instead: Quartus build of the same ROM design with the gray contents
+  (work/m9k_gray, its own fit with the fixed slots): column-33 frames 1421..1713 IDENTICAL to ours (0 bits; spec vs gray
+  differ in 1022 there = init), and all 68 non-column-33 M9K bundle bits equal.
+  Unproven: the new tree, the whole M9K bundle (mode, clock, address/data routes), the init map.
+  Expected: LEDs show gray(a), a steps every 2^23 clocks (168 ms, ~6 steps/s), all off at start. EXACTLY ONE LED
+  changes per step. LED0: off, on, on, off, off, on, on, off... (period 4 steps, 0.67 s); LED1 period 8 steps, LEDk
+  period 2^(k+2) steps; LED7 first lights after 128 steps (~21 s) and stays on 128 steps; full cycle 256 steps (~43 s).
+  FAIL split: all dark -> M9K clock / tree; LEDs on but more than one changing per step -> init map or data routes;
+  pattern of a plain binary counter -> init map wrong but ROM works.
+- 2026-12-04 board: pnr_rom8_open.rbf (aa563daa) FAIL: all 8 LEDs steady on.
+  Diagnosis: the bundle was a residual against the models of the spec, and the models DID decode some M9K-route bits
+  from the spec's pips (MQ line -> LUT datad LIM selects in (38,31), one R4 -> line select pair (1840,117)(1841,116)).
+  The open design has no pips for M9K nets (pnr routes pins only to the slot port, like the io bundle where the models
+  decode nothing of the pin routes), so those bits were never written: all 8 MQ LUTs had datad unconnected -> read 1
+  -> l = 0xFF -> all LEDs on. (Same mechanism worked for io_all because there the models decode none of the route.)
+  Fix (m9k_probe.spec, v1 backup work/aux/bak/m9k_probe.py.v1 + m9k_rom33.v1.json): residual against the models of a
+  copy work/m9k_specf whose pips lack every M9K route pip (R4/C4/M4K/M9K nodes, LE_BUFFERs feeding them, MQ line ->
+  LUT ports) -> bundle 1145 CRAM bits: +15 ((1840,117)(1841,116) line select, 13 LIM bits frames 1850..1856 row 31),
+  -1 ((1839,112)=0). MA LE_BUFFER selects already matched Quartus (frame +8 of (38,32) identical to m9k_gray).
+  Lesson: a bundle must be the residual against a model that knows NOTHING of the bundled nets' routes.
+  Note: work/pnr_rom8_open.rbf was re-emitted with the fixed bundle (now = rom8b); the failed file is gone (sha above).
+- Retry files (same placement, tree, design; only the bundle fix):
+  * work/pnr_rom8b_open.rbf sha256 6cb4ecf91575e90bad97e10737db5e1745a8f4f0cb7c1f1a2b5084e6864cefe1 (gray contents).
+    Expected as for rom8: all off, then gray code ~6 steps/s, exactly one LED changes per step, LED0 period 4 steps.
+  * work/pnr_rom8c_open.rbf sha256 92df3fd6191d8e91a62a5cff1e3b8218617e90f529258122b23e0bcca95e2abd: bisect, every word
+    0x55 (address path irrelevant): LEDs 0,2,4,6 on and 1,3,5,7 off, steady (within ~1 us of start).
+  Both: col-33 frames = Quartus m9k_gray / init map; spine = tree build + the 3 M9K clock bits; rbf.py OK; regression 19 SAME.
+  Read: rom8c OK + rom8b steady/wrong -> address path or M9K clocking; rom8c all on again -> data path/LIM still wrong;
+  rom8c all off -> M9K output/power-up or LED regs not loaded.
+- 2026-12-04 board: pnr_rom8_open.rbf (aa563daa) FAIL: all 8 LEDs steady ON.
+  Cause (found): the open flow has no pips for the bundle nets (pnr routes pseudo/real pins only to the slot LUT port, the
+  IO/bundle supplies the rest), but the m9k residual was taken against a model of the spec that DID include Quartus's
+  pips for those nets, so modelled bits were left out of the bundle: the (38,31) LIM select of each MQ LUT's datad
+  (13 bits, frames 1850..1856) and one R4 -> line select ((1840,117)(1841,116)). Our MQ LUTs (mask = datad) therefore
+  read an unconnected input = 1 -> l = FF -> all LEDs on. (The pin bundle io_all never had this: Quartus's IO pips are
+  not modelled.)
+  Fix (m9k_probe.py spec, v1 backups work/aux/bak/m9k_probe.py.v1, m9k_rom33.v1.json): the residual is taken against
+  work/m9k_specf = the spec with every pip on R4/C4/M4K/M9K nodes, LE_BUFFERs feeding them and the lines they reach
+  removed (91 pips) -> bundle 1145 CRAM bits; v2 - v1 = exactly those 15 bits (+ (1839,112) no longer forced 0).
+  Re-emit of the old dir with the v1 bundle reproduces aa563daa byte for byte; rom8b differs from it in only these 15 bits.
+  LE_BUFFER selects of the MA FFs are equal to Quartus's gray build (no change needed).
+- Retry files (same pnr dir/placement/tree as pnr_rom8; only the bundle (and rom8c the contents) differ):
+  * work/pnr_rom8b_open.rbf sha256 6cb4ecf91575e90bad97e10737db5e1745a8f4f0cb7c1f1a2b5084e6864cefe1: gray contents,
+    expected as stated above for rom8 (one LED changes per step, ~6 steps/s, LED0 period 4 steps).
+  * work/pnr_rom8c_open.rbf sha256 92df3fd6191d8e91a62a5cff1e3b8218617e90f529258122b23e0bcca95e2abd: bisect, contents
+    0x55 at every address -> LED0/2/4/6 on, LED1/3/5/7 off, steady (independent of the address counter). Tests data
+    path + init + M9K clock/read without the address path.
+  Both: column 33 = Quartus gray build (rom8b; rom8c differs only in init), spine = tree build + the 3 M9K clock bits,
+  rbf.py OK; simcheck2/random states as rom8 (logic unchanged). An "LEDs = address counter" bisect does not place
+  ((38,32) -> (38,31) has one proven hop).
+  Reading: rom8c right + rom8b wrong -> address path/clock (MA routes); rom8c all on again -> data path still open;
+  rom8c all off -> M9K output 0 (clock/read enable).
+- 2026-12-04 board: pnr_rom8c PASS (LED0/2/4/6 on, steady), pnr_rom8b PASS (gray code, one LED per step). M9K bundle v2 (1145 bits), init map fuzz/m9k_init33.json and tree L37x33_37x32_38x32_38x31 board-proven (marked in m9k_rom33.json / proven_trees.json).

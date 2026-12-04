@@ -24,7 +24,7 @@ if r.returncode:
     sys.exit(r.stderr[-800:])
 conflicts = [l for l in r.stdout.splitlines() if l.startswith("conflict")]
 rb = Rbf.load(f"{R}/work/{name}_model_only.rbf")
-ALL = json.load(open(R + "/fuzz/" + {"all": "io_paths_all.json", "out31": "io_paths_out31.json"}[info.get("bundle", "all")]))
+ALL = json.load(open(R + "/fuzz/" + {"all": "io_paths_all.json", "out31": "io_paths_out31.json", "m9k33": "m9k_rom33.json"}[info.get("bundle", "all")]))
 used = [p for p in info.get("inputs", []) + info.get("outputs", []) if p != "A15"]
 setbits = {}
 # Bundles are residuals measured against the merged 3-LAB clock tree; entries on clock-tree positions are
@@ -56,6 +56,17 @@ for pin in info.get("inverted_pins", []):       # I/O-cell output inversion (pow
     _, f, b, k, v = INV[pin]
     o = F0 + FLEN * f + b
     rb.d[o] = (rb.d[o] & ~(1 << k)) | (v << k)
+# M9K ROM contents (bundle "m9k33"): words from work/<name>/rom.hex (one hex word per line, address order) written
+# through the measured init map fuzz/m9k_init33.json {"addr,bit": [frame, byte, bit, inv]}; replaces the spec words
+if "m9k" in ALL:
+    _words = [int(l, 16) for l in open(d + "/rom.hex") if l.strip()] if os.path.exists(d + "/rom.hex") else [0] * 256
+    _words += [0] * (256 - len(_words))
+    for _k, (f, b, k, inv) in json.load(open(R + "/fuzz/m9k_init33.json")).items():
+        _a, _bit = map(int, _k.split(","))
+        v = ((_words[_a] >> _bit) & 1) ^ inv
+        o = F0 + FLEN * f + b
+        rb.d[o] = (rb.d[o] & ~(1 << k)) | (v << k)
+    print(f"emit: M9K {ALL['m9k']} ROM init from {'rom.hex' if os.path.exists(d + '/rom.hex') else 'zeros'}")
 # carry chains: every LE that takes a carry in has its LUT input C on cin: bit (-1, LEOFF[n] + (k even)) = 0
 from rlabel import relbyte
 G = json.load(open(R + "/fuzz/lab_grid.json"))

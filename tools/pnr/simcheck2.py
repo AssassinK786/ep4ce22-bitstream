@@ -70,6 +70,7 @@ for b in back:
     m2 = re.match(r"(FF|LCCOMB)_X(\d+)_Y(\d+)_N(\d+)$", node)
     inport[(at[(int(m[1]), int(m[2]), int(m[3]))], m[4])] = (at[(int(m2[2]), int(m2[3]), int(m2[4]) - (m2[1] == "FF"))], "reg" if m2[1] == "FF" else "comb")
 IO = json.load(open(R + "/fuzz/io_paths.json"))
+BR = json.load(open(R + "/fuzz/" + pnr.BUNDLES[info.get("bundle", "all")])).get("routes", {})   # bundle-only pseudo pins (M9K MQ*)
 pin_le = {}                                      # input pin -> (le, port)
 out_le = {}                                      # output pin -> le
 for i, e in les.items():
@@ -77,7 +78,7 @@ for i, e in les.items():
     if m:
         pin = m[1]
         if pin in info.get("inputs", []):
-            pin_le[pin] = (i, IO[pin]["route"]["port"])
+            pin_le[pin] = (i, IO[pin]["route"]["port"] if pin in IO else BR[pin]["port"])
         else:
             out_le[pin] = i
 for pin in info.get("absorbed", {}):              # design register placed at the LED's slot: no extra cycle

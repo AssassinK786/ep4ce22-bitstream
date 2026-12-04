@@ -468,5 +468,27 @@
   ],
   "tree": "clock_tree_L35x32_35x31_39x31_38x31.json",
   "board": "pnr_r4f39"
+ },
+ {
+  "labs": [
+   [
+    37,
+    33
+   ],
+   [
+    37,
+    32
+   ],
+   [
+    38,
+    32
+   ],
+   [
+    38,
+    31
+   ]
+  ],
+  "tree": "clock_tree_L37x33_37x32_38x32_38x31.json",
+  "board": "pnr_rom8b / pnr_rom8c (M9K)"
  }
 ]
