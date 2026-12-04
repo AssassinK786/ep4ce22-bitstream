@@ -1231,3 +1231,60 @@ our own routing clocks every FF from BLK_CLK_BUF).
   the new XNOR bit, the pattern shifts LED0 -> LED7 each step, irregular (period 2^32-1). FAIL -> suspect the new tree
   first, then the comb -> hop buffer (I29 at 37,30 / I30 at 38,31); test pnr_ftv37d first.
 - 2026-12-03 board test: pnr_ftv37d_open.rbf PASS (feed-through LE output drives inter-LAB hop); pnr_lfsr32dft6_open.rbf PASS (LFSR-32 auto-placed, 73 LEs incl. 2 feed-throughs, 6 LABs; pattern shifts LED0->LED7 ~6 steps/s); 6-LAB tree proven.
+
+## Item 1 (2026-12-03): all six inputs in one board test — pnr_inp6
+- Input pins were already handled by the open flow (section "Open P&R: input pins", 2026-11-26): per-pin fixed slot in LAB
+  (38,30), input buffer + IO->LAB route from the Quartus-measured bundle fuzz/io_paths_all.json (io_all specimen), and
+  board-proven by sw_led (KEY0, SW0-3) and key_toggle (README/examples). Not yet board-run: KEY1 (E1, clock-capable pin used
+  as data, line 3) and LED5 (F3) from the "all" bundle.
+- Lesson: pnr/emit WITHOUT PNR_VALIDATED_ONLY may pick unvalidated col_vert entries; one at (38,31) (LE_BUFFER(0,-1) I2 ->
+  C4 I0 -> line 12) even has bit offsets outside the row (negative bit -> blinky_gen crash). Always build with
+  PNR_VALIDATED_ONLY=1. With it, (38,30) -> (38,31) has exactly one hop (N0 I1 -> line 29), and with the 13 reserved pin
+  slots (38,30) has only N0/N28/N30 free -> PNR_FEEDTHRU needed for any design that sends an input to LED0.
+- work/pnr/inp6.v + inp6.pins: LED0..3 = SW0..3 (pin register + s), KEY0 press toggles LED4 (k0a & ~key edge, k0a powers
+  up 0), LED5 = ~KEY1 (pin register only). PNR_FEEDTHRU=4 PNR_HORIZ=1 PNR_VALIDATED_ONLY=1 PNR_ITERS=60000 PNR_ATTEMPTS=6:
+  9 LUTs/13 DFFs -> 15 LEs, LABs (38,30),(38,31), 1 feed-through le14 (38,30) N0 "copy" of io_M1_q (SW0 pin register) ->
+  I1 -> (38,31) line 29 -> LED0 reg. Emit: clock_tree3.json (rows 30/31, board-proven by sw_led), 284 bundle bits.
+- work/pnr_inp6_open.rbf sha256 ad2e721e5650607a6d2c389d072051a7051f6afcdfc6cf4eb91677619115a628.
+  Checks: tree_gap 0 (vs work/bl3_full), spine 0, datac on arith 0, simcheck2 6000 cycles 0 + 2000 random states 0,
+  rbf.py OK. qcheck2: Quartus accepts placement/pins, LUTs 3/3 equal, 12 absorbed; 126 CRAM + 32 periphery diff bits
+  (work/logs/qclass_inp6.txt). 107 of them are in the board-PASS sw_led qcheck2 diff too (same pin bundle). The 19 others
+  all in (38,30): (11,b) register/LE_BUFFER bits of the pin-slot LEs (ours = sw_led ours = sw_led Quartus = 1, Quartus
+  0 here because its build of this netlist feeds the LEDs differently), (-12,32)(-11,32)(1,30) LAB clock-control mux
+  (known class in board-PASS designs) and (-18,35)(-17,35)(-8,30)(-2,31) line selects of Quartus's own routes.
+  Expected: power-up LEDs 4-7 off; LED0..3 lit exactly when SW0..3 are ON (follow within microseconds); every KEY0 press
+  toggles LED4 (one toggle per press, nothing on release); LED5 lit only while KEY1 is held; LED6/7 always off.
+  FAIL split: LED0 wrong only -> feed-through copy from a pin register; LED5 -> E1 bundle path; LED4 -> edge logic.
+- 2026-12-03 board test: pnr_inp6_open.rbf PASS (LED0-3 = SW0-3, KEY0 toggles LED4, LED5 while KEY1 held; KEY1/E1 path, LED5/F3 and feed-through from a pin register proven). First check was misread against the sw_led mapping.
+
+## Item 2 (2026-12-03): direct hops into columns 36/40, R4 3-4 columns into 37/39
+- Sweeps (row_horiz.py, default fitter, J=1, SNS=0,4,..,28): direct 35->36, 37->36, 39->40, 41->40 at dest rows 29..32
+  (128, work/logs/rh_3640_direct.log); R4 34->37, 41->37, 35->39, 43->39 at dest rows 26..31 (192, work/logs/rh_3739_r4far.log).
+- fuzz/row_horiz_36.json (new): 12 direct entries (35 I8/I12/I21/I25/I29, 37 I1/I9/I13/I16/I20/I24/I28), codes = the
+  column-independent direct-link codes. fuzz/row_horiz_40.json (new): first 0 accepted, all 16 chains hit the artefact
+  guard: (13,-3)(15,-4) are set in ALL 64 builds into column 40 (both sides, every slot). tools/row_horiz_accept.py now
+  treats them as artefact for XD=40 only (backup scratchpad bak/row_horiz_accept.py.bak_art40) -> 15 entries, again
+  the column-independent codes. Confirmed: in hz40's qcheck2 Quartus does not set them at (40,31) either.
+- 37/39 MERGED, not replaced (backups scratchpad bak/row_horiz_3{7,9}_before_r4far.json): old entries + only the new
+  far-source R4 entries. 37 +8 (34 I20 -> R4 X34 I9 -> line 9, phases 1/3 validated; 34 I13 -> R4 I5 -> line 19 phases
+  1/2 single-select suspect; 41 I1 -> R4 X37 I20 -> line 2 phases 1/3 validated; 41 I5 -> R4 I19 -> line 2 unvalidated).
+  39 +3 (35 I12 -> R4 X36 I5 -> line 19, phases 0/1/3). 43 -> 39: nothing accepted (chains vary).
+  (A blind recompute would have dropped 3 of 39's 24 entries.)
+- Regression (14 board files) byte-identical after the new tables.
+- Board files (auto.py --labs .. --validated --place work/pnr/place/<N>.txt --qcheck, PNR_COLV_ONLY=99, SIMN=6000;
+  script scratchpad auto4.sh, log work/logs/auto4.log). Same counter design as hz37 (LED0 ~6 Hz). Each: spine 0, datac on
+  arith 0, simcheck2 6000 cycles + 1000 random states 0, rbf.py OK, Quartus routes the SAME hops; qcheck2 diff by position
+  (work/logs/qclass_<N>.txt): 0 bits at any hop/LIM position; only clock spine (1836/1837), (1841,96) dest clock-line
+  select, and the 6 source-LAB clock-control bits (-12,32)(-11,32)(-8,30)(-2,31)(1,30)(13,35) = the r4a/r4b class.
+  * work/pnr_hz36_open.rbf sha256 0eb5e8b8db0fbcb6be426788493077af2d8c1d71f581e7409d5768cacea968d4: NEW direct
+    (35,31) I12 -> (36,31) line 20 -> t N10 -> proven R4 I10 -> R4 X37 I3 -> (38,31) line 3. NEW tree L35x32_35x31_36x31_38x31.
+  * work/pnr_hz40_open.rbf sha256 56e3e521d0060f33ae4238915580e4823f24e7b30cddb4deb870f9191bb5ca75: NEW direct
+    (41,31) I20 -> (40,31) line 10 -> t N24 -> proven I24 -> (39,31) line 12 -> u N24 -> proven I24 -> (38,31) line 12.
+    NEW tree L41x32_41x31_40x31_39x31_38x31 ((41,32) on I3).
+  * work/pnr_r4f37_open.rbf sha256 baa6f440e12247884b2653e1657dcad3580932c66ab30f9325d700b507a527ed: NEW R4
+    (34,31) I20 -> R4 X34 Y31 I9 -> (37,31) line 9 (phase 3) -> t N12 -> proven I12 -> (38,31) line 20. NEW tree L34x32_34x31_37x31_38x31.
+  * work/pnr_r4f39_open.rbf sha256 5c073b6207c3f2ceae76af5c725756de4ff11fb4c4e81d91ae338842882c12ec: NEW R4
+    (35,31) I12 -> R4 X36 Y31 I5 -> (39,31) line 19 (phase 3) -> t N24 -> proven I24 -> (38,31) line 12. NEW tree L35x32_35x31_39x31_38x31.
+  Expected each: LED0 off at start, then steady ~6 Hz (toggle every 2^22 clk = 84 ms); LED1-7 off. FAIL -> new tree
+  first (column 35 never run on the board; 34/36/40/41 were), then the new hop.
+- 2026-12-04 board test: pnr_hz36, pnr_hz40, pnr_r4f37, pnr_r4f39 all PASS (LED0 ~6 Hz). Marked board PASS in row_horiz_36/40/37/39 (35 I12->36 line 20; 41 I20->40 line 10; 34 I20->R4 I9->37 line 9 ph3; 35 I12->R4 X36 I5->39 line 19 ph3); 4 trees added to proven_trees.json (backups scratchpad bak/pre_item2mark/). Column-40 artefact rule holds; columns 35/36 run.

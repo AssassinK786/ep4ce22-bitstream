@@ -21,6 +21,9 @@ XD = int(sys.argv[1]) if len(sys.argv) > 1 else 38
 G = json.load(open(R + "/fuzz/lab_grid.json")); RW = {int(k): tuple(v) for k, v in G["row"].items()}
 CB = {int(k): v for k, v in G["col"].items()}
 ART = {(19, -2), (21, -1)}
+# column 40: (13,-3)(15,-4) are set in ALL 64 natural builds into (40,y) from both sides (sources 39 and 41, every
+# slot/line), below the dest LAB rows; the remainder equals the column-independent direct-link codes (2026-12-03)
+ART |= {40: {(13, -3), (15, -4)}}.get(XD, set())
 TOP = LIN(*RW[max(RW)])
 QF = bool(os.environ.get("RH_QFAST"))
 res = []

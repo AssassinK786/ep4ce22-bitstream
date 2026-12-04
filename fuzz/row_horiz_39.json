@@ -972,5 +972,151 @@
 ]
 ],
 "method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-4,
+0,
+12
+],
+[
+"R4",
+-3,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+19
+]
+],
+"x": 39,
+"xs": 35,
+"validated": true,
+"phase": 0,
+"rows": [
+28
+],
+"bits": [
+[
+-128,
+24
+],
+[
+-126,
+24
+],
+[
+-18,
+19
+],
+[
+-17,
+19
+]
+],
+"method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-4,
+0,
+12
+],
+[
+"R4",
+-3,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+19
+]
+],
+"x": 39,
+"xs": 35,
+"validated": true,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-128,
+24
+],
+[
+-126,
+24
+],
+[
+-18,
+19
+],
+[
+-17,
+19
+]
+],
+"method": "natiso-core-h-phase"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-4,
+0,
+12
+],
+[
+"R4",
+-3,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+19
+]
+],
+"x": 39,
+"xs": 35,
+"validated": true,
+"phase": 3,
+"rows": [
+27,
+31
+],
+"bits": [
+[
+-128,
+24
+],
+[
+-126,
+24
+],
+[
+-18,
+19
+],
+[
+-17,
+19
+]
+],
+"method": "natiso-core-h-phase",
+"board": "PASS 2026-12-04 pnr_r4f39_open, dest (39,31); tree clock_tree_L35x32_35x31_39x31_38x31.json"
 }
 ]
