@@ -91,7 +91,8 @@ LED_LAB, LED_LE = (38, 31), 2           # FF N3 of LAB (38,31) drives LED0 (deco
 # applied whenever a design uses any pin besides LED0, with all 13 slots reserved.
 BUNDLES = {"all": "io_paths_all.json",          # 6 inputs + LED1..7 in LAB (38,30)
            "out31": "io_paths_out31.json",      # LED1..7 in LAB (38,31) N4..N16, no inputs
-           "m9k33": "m9k_rom33.json"}           # out31 + M9K_X33_Y31 ROM: MA0..7 (38,32) N16..30, MQ0..6 (38,31) N18..30, MQ7 N0
+           "m9k33": "m9k_rom33.json",           # out31 + M9K_X33_Y31 ROM: MA0..7 (38,32) N16..30, MQ0..6 (38,31) N18..30, MQ7 N0
+           "mul42": "mul42.json"}               # out31 + 9x9 multiplier X42_Y31: MA0..7 as m9k33, MP0..7 on the MQ slots
 IOALL, IO_SLOT, IO = {}, {}, {}
 BUNDLE = "all"
 

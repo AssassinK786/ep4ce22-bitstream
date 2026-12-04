@@ -1369,3 +1369,27 @@ our own routing clocks every FF from BLK_CLK_BUF).
   Reading: rom8c right + rom8b wrong -> address path/clock (MA routes); rom8c all on again -> data path still open;
   rom8c all off -> M9K output 0 (clock/read enable).
 - 2026-12-04 board: pnr_rom8c PASS (LED0/2/4/6 on, steady), pnr_rom8b PASS (gray code, one LED per step). M9K bundle v2 (1145 bits), init map fuzz/m9k_init33.json and tree L37x33_37x32_38x32_38x31 board-proven (marked in m9k_rom33.json / proven_trees.json).
+
+## Item 3b (2026-12-04): embedded 9x9 multiplier — tools/pnr/mul_probe.py, bundle "mul42"
+- Multiplier columns are X13 and X42 (the +25-frame columns; column 42 = frames 1998..2022). Atoms cycloneive_mac_mult +
+  cycloneive_mac_out (instantiated directly), locations DSPMULT_X42_Y31_N0 / DSPOUT_X42_Y31_N2 (one block per LAB row).
+- Spec work/mul_spec: unsigned 9x9, no input/output registers, p = {0,a} * {0,a}; a[k] from MA0..7 = (38,32) N16..N30
+  (same slots as m9k33), p[7:0] into LUTs at MP0..7 = the MQ slots ((38,31) N18..N30, N0). Residual against a model
+  WITHOUT the multiplier route pips (89 dropped, the M9K-v1 lesson): 112 own CRAM bits, only 4 in column 42; the rest =
+  the block's input/output interconnect in column 41's right frames (1976..1997) + R4/C4 + (38,31)/(38,32) LIM/line
+  selects; no clock (unregistered). MP routes: lines 16,34,33,27,2,19,21,32, ports datad/datac. + out31 LED bundle (no
+  clash) -> fuzz/mul42.json. pnr.py/emit.py: bundle name mul42.
+- Board file work/pnr_mul8_open.rbf sha256 2ac36dd7245ec15029d31e7df42ff6cac051e254a007bab06677d67d43667d6e
+  (work/pnr/mul8.v = rom8.v with the ROM data replaced by the product, mul8.pins, place t 37,32,28; auto.py --bundle
+  mul42 --labs 37,33:37,32:38,32:38,31 --proven: same placement/hop/tree as the board-PASS rom8b, tree proven).
+  Checks: spine diffs 0, datac on arith 0, simcheck2 4000 cycles 0 + 500 random states 0, rbf.py OK; frames 1940..2049
+  (columns 40-42) and every multiplier bundle bit equal to Quartus's spec build except out31 LED-route bits (proven).
+  Unproven: the multiplier bundle (mode, input/output routing).
+  Expected: all LEDs off at start, then a steps every 168 ms (~6/s) and LED0..7 = (a*a) mod 256. Signatures: LED0
+  toggles every step (a odd), LED1 never lights (squares mod 4 are 0/1), LED2 on exactly at a = 2, 6, 10, 14, ...
+  First steps (LED0..LED7): 0 00000000, 1 10000000, 2 00100000, 3 10010000, 4 00001000, 5 10011000, 6 00100100,
+  7 10001100, 8 00000010, 9 10001010, 10 00100110, 11 10011110, 12 00001001, 13 10010101, 14 00100011, 15 10000111,
+  16 00000000. FAIL split: all on -> MP LIM/route open (like rom8 v1); LED0 toggling but upper bits wrong -> input/
+  product routing; frozen -> multiplier not driven.
+- Regression: 19 board files + rom8b/rom8c byte-identical (work/aux/regress_ft.sh now has 21).
+- 2026-12-04 board: pnr_mul8 PASS (LED0 toggles each step, LED1 never, LED2 every 4th step, upper bits = a*a mod 256). mul42 bundle board-proven (marked in fuzz/mul42.json).

@@ -24,7 +24,7 @@ if r.returncode:
     sys.exit(r.stderr[-800:])
 conflicts = [l for l in r.stdout.splitlines() if l.startswith("conflict")]
 rb = Rbf.load(f"{R}/work/{name}_model_only.rbf")
-ALL = json.load(open(R + "/fuzz/" + {"all": "io_paths_all.json", "out31": "io_paths_out31.json", "m9k33": "m9k_rom33.json"}[info.get("bundle", "all")]))
+ALL = json.load(open(R + "/fuzz/" + {"all": "io_paths_all.json", "out31": "io_paths_out31.json", "m9k33": "m9k_rom33.json", "mul42": "mul42.json"}[info.get("bundle", "all")]))
 used = [p for p in info.get("inputs", []) + info.get("outputs", []) if p != "A15"]
 setbits = {}
 # Bundles are residuals measured against the merged 3-LAB clock tree; entries on clock-tree positions are
