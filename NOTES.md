@@ -1393,3 +1393,30 @@ our own routing clocks every FF from BLK_CLK_BUF).
   product routing; frozen -> multiplier not driven.
 - Regression: 19 board files + rom8b/rom8c byte-identical (work/aux/regress_ft.sh now has 21).
 - 2026-12-04 board: pnr_mul8 PASS (LED0 toggles each step, LED1 never, LED2 every 4th step, upper bits = a*a mod 256). mul42 bundle board-proven (marked in fuzz/mul42.json).
+
+## Item 4 (2026-12-04): a ROM-programmed design — LED sequencer with program loop (work/pnr/seq.v)
+- Chosen over a UART/CPU because of current reach: (38,31) is completely taken by the 8 MQ slots + 8 LED slots, and the
+  only proven links into/out of it from (38,32) are the column-38 N0/I1 up link and N30/I30 down link, so at most ONE
+  ROM data bit can reach logic outside (38,31); a CPU needs the whole instruction word in its LAB. A UART needs a GPIO
+  output pin bundle (not measured; DE0-Nano GPIO headers never probed) and a serial adapter to observe.
+- Design: program counter a (LUT ripple, MA0..7) steps on tick t (2^23 clocks); ROM word bits 6..0 -> LED0..6, bit 7 ->
+  LED7 and "last word": at the next tick a := 0. q[7] goes MQ7 (38,31) N0 -> I1 -> (38,32) line 29 into the PC logic
+  (real control flow from ROM data). Program work/pnr_seq/rom.hex: 01 02 04 08 10 20 40 20 10 08 04 02 55 2A 55 2A 7F 00 80.
+- auto.py --bundle m9k33 --labs 38,33:38,32:38,31:37,33:37,32 --proven --feedthru 4 (4-LAB set: 70 LEs > 64 slots):
+  NO feed-through needed in the end; hops (37,32) I29 -> (38,32) line 28 (hzB, proven) and (38,31) I1 -> (38,32) line 29;
+  tree = kauto's L38x33_38x32_38x31_37x33_37x32 (board-proven; clock lines (37,33)/(38,33) on I3 as measured).
+- tools/tree_gap.py: optional 4th argument = block bundle; its positions are never written as tree gaps; auto.py passes
+  it for m9k33/mul42 (the auto run had again added the M9K's (1836,67/68/75) to the kauto tree file: restored from git).
+  Backups work/aux/bak/tree_gap.py.bak_m9k, auto.py.bak_m9k.
+- work/pnr_seq_open.rbf sha256 ca4d19d1c5e69c2bf9f08d709b6ef2c77d59b6d3f04fe89d416d0969d7dd990e. Checks: spine = tree build +
+  the 3 M9K clock bits, datac on arith 0, simcheck2 4000 cycles 0 + 1000 random states x 41 registers 0, rbf.py OK; column
+  33 vs Quartus gray build differs only in init frames 1556..1683 (contents). Regression 22 files byte-identical.
+  New vs proven: q7 from an MQ slot register through the up link into logic (link proven at row 30->31 before, here 31->32
+  under PNR_PROVEN_ONLY), the PC's synchronous jump.
+  Expected: LED0 lit right after configuration; one step every 168 ms (~6/s), 19-step loop (~3.2 s): dot LED0 -> LED6
+  and back to LED1 (12 steps), LED0/2/4/6, LED1/3/5, LED0/2/4/6, LED1/3/5, LED0..6 all on, all off, LED7 alone, then
+  LED0 again (repeats forever). FAIL: after "LED7 alone" ~40 s dark then restart -> jump (q7 path) broken.
+- 2026-12-04 board: pnr_seq_open.rbf PASS — full 19-step loop, LED7 step goes straight back to LED0 (jump via ROM bit 7 works).
+  Board-proven: column-38 up link (38,31) N0 I1 -> (38,32) line 29 at row 31->32 (before only 30->31), an MQ slot register
+  feeding logic outside (38,31), ROM-driven control flow. Copied to examples/de0nano_seq_autoplaced.{rbf,v,pins,rom.hex}
+  (sha256 in examples/openflow.sha256). Items 1-4 of the 2026-12-03 request complete.

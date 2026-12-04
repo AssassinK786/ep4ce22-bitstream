@@ -10,11 +10,14 @@ from rbf import F0, FLEN
 tp, qd, ours = sys.argv[1:4]
 t = json.load(open(tp)); q = open(qd + "/top.rbf", "rb").read(); a = open(ours, "rb").read()
 gap = {tuple(e[1:4]): e for e in t.get("R8_gap_frames", [])}
+# optional 4th arg: a block bundle (m9k33/mul42); its own spine bits (e.g. the M9K row clock (1836,67/68/75)) are
+# not tree gaps (2026-12-04: they had polluted two tree files)
+skip = {tuple(e[1:4]) for e in json.load(open(sys.argv[4]))["bits"] if e[0] == "cram"} if len(sys.argv) > 4 else set()
 for f in range(1836, 1838):
     for b in range(1, 296):
         x = a[F0 + FLEN * f + b] ^ q[F0 + FLEN * f + b]
         for k in range(8):
-            if x >> k & 1:
+            if x >> k & 1 and (f, b, k) not in skip:
                 gap[(f, b, k)] = ["cram", f, b, k, q[F0 + FLEN * f + b] >> k & 1]
 t["R8_gap_frames"] = sorted(gap.values())
 json.dump(t, open(tp, "w"), indent=0)
