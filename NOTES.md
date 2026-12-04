@@ -1507,3 +1507,41 @@ our own routing clocks every FF from BLK_CLK_BUF).
 - 2026-12-04 board: pnr_g2_open.rbf PASS (LED0 blinks steadily ~6 Hz; pin 35 not probed): column-38 down link (38,33)->(38,32) board-proven.
 - 2026-12-04 board: pnr_gp1_open.rbf LED part PASS (LED0 toggles ~0.67 s); GPIO pins not probed.
 - 2026-12-04 board: UART PASS via FT232 adapter on JP1 pin 35 (GPIO_028, C11) / GND pin 30. pnr_uart9600_open.rbf: 2568 bytes in 5 s = 171 complete "DE0 open flow\r\n" lines, no errors (capture rate 514 B/s at 9600 and 6117 B/s at 115200: the ROM pass is 256 bit times with 150 data bits, so the expected rate is 15 B per 256 bit times = 562 / 6795 B/s; the capture got ~91 % of that over a short pyserial window, lines intact). pnr_uart_open.rbf: 18352 bytes in 3 s, 1223 complete lines, no errors at 115200. GPIO output bundle gpio32 (C11) and the M9K-ROM-driven UART TX are board-proven.
+- 2026-12-04 board (pin 35 watched through the FT232 RX at 9600: each low phase gives a 0x00 break byte): pnr_g3_open.rbf PASS, pin 35 low every 0.35-0.41 s (~2.8 Hz, expected ~3 Hz): column-38 up link (38,32)->(38,33) board-proven. pnr_gp1_open.rbf: pin 35 low every 1.47 s (expected 1.34 s period from 0.67 s toggles; both runs read ~7-10 % slow, timing from host-side read timestamps over USB/IP), so pin 35 follows LED0. Pins 36/37/40 not probed.
+- 2026-12-04 board, JP1 pin sweep (serial RX, board reloaded after each wire move: touching the header can reset it into the factory image): plain Quartus design (C11/B11/A12/B12 = c[25]/c[24]/c[23]/c[22], uncompressed rbf) toggles on pin 36 (B11, 0.72 s period) and pin 40 (B12, ~0.17 s), so the JP1 map is right. pnr_gp1_open.rbf: pins 35 (C11) and 37 (A12) PASS, pins 36 (B11) and 40 (B12) FAIL (silent). B11/B12 bits were never compared against a Quartus build that uses those pins. Under investigation. (An earlier "pin 36 silent" run used a compressed Quartus rbf, which JTAG rejects; the board then reboots its factory image.)
+
+### 5e (2026-12-04, later): B11 / B12 silent on the board -> GPIO bundle fix, pnr_gp1/gp1a rebuilt, new pnr_gp4_open.rbf
+- Board facts (JP1 through a serial adapter's RX): a plain Quartus 13.1 design (uncompressed rbf, ON_CHIP_BITSTREAM_DECOMPRESSION OFF; a compressed rbf fails JTAG config silently and the
+  board reboots its factory image; counter c, C11 = c[25], B11 = c[24], A12 = c[23], B12 = c[22], 3.3-V LVTTL) toggles on pin 36 (B11) and pin 40 (B12): the pin map is right.
+  Open flow pnr_gp1_open.rbf (old sha 96357b9c...): LED0 toggles, pin 35 (C11) and 37 (A12) toggle with LED0 = PASS; pin 36 (B11) and pin 40 (B12, the 1.5 kHz wave) SILENT = FAIL.
+  g3/uart on C11 pass. Until now only C11's bits had been compared against a Quartus build that uses the pin.
+- Root cause: bundle specimen artefact. gpio_spec was a toggle RING (slot k fed by slot k+1). For the slots N4 / N8 (B11 / B12) Quartus then sends the FF through LE_BUFFER I4 / I8 to a local
+  line (ring leg) and drives the pin from I5 / I9, whereas C11 / A12 (N2 / N6) use a direct LOCAL_LINE for the ring and I2 / I6 for the pin. The bit models know the ring pips
+  (FF -> LE_BUFFER I4 / I8), so the model absorbed bits that a pin-only slot needs: the residual (Quartus minus pin-blind model) lacked the 4 CRAM bits (1874,185,0) (1874,193,0)
+  (1876,185,0) (1876,193,0) (the FF -> LE_BUFFER I4 / I8 source selects of LAB (38,32)); gp1 has no ring, so they were never set and Quartus's own pin-only route (I4/I8 -> R4 X39Y32 ->
+  C4) never existed. Exactly the two pins that failed. The 5d "ring legs removed" step was a symptom treatment; its statement that Quartus leaves those bits unset was only true for
+  the other two bits (1840/1841) and is superseded. Diagnosis by data: Quartus build of gp1's own netlist (work/pnr_gp1_q, via qcheck2) picks I4 -> R4 X39Y32 I4 -> C4 X41Y33 I3 for B11 and
+  I8 -> R4 X39Y32 I10 -> R4 X43Y32 I12 -> C4 X43Y33 I9 for B12 (old bundle: I5 / R4 X38Y32 I2 and I9 / R4 X38Y32 I16, C11 and A12 identical to the bundle: PASS); qcheck2 diff vs Quartus
+  172 -> 133 CRAM bits (the 39 pin-path bits are gone), and all 78 bits of gpio32n equal Quartus's bits in the build of gp1 / gp1a.
+- Changes: tools/pnr/gpio_probe.py: specimen is now ring-free (every slot self-toggles, ring=False), gpio32n (GPIO only, 78 bits) from it; gpio32 (GPIO + LED1..7, 264 bits) from a second
+  ring-free specimen work/gpio_spec3 with LED1..7 used too (so LED3 = A11, which shares periphery bits with B11, is consistent in ONE Quartus run; the old merge took board-proven out31 LED
+  bits next to GPIO bits of a run with unused LEDs); m9kgpio = old m9kgpio with ONLY its GPIO part replaced by gpio32n (M9K part and LED part unchanged, board-proven UART bits kept).
+  Backups work/aux/bak/{gpio32,gpio32n,m9kgpio}.v2_ring.json, gpio_probe.py.bak_item5e, m9kgpio.v3_ringfree_joint.json (Quartus joint M9K+ring-free run, not used: other M9K route bits).
+  Old specimen dirs work/gpio_spec_ring, m9kgpio_spec_ring. Regression: 22 files byte-identical (work/logs/regress_gp4fix.log). pnr_g2/g3/uart/uart9600 .rbf were NOT re-emitted (board-proven;
+  a re-emit now differs in 87 bytes = B11/A12/B12 route bits that are only driven low there).
+- Rebuilt (re-emit, same placement/tree as before): * work/pnr_gp1_open.rbf sha256 5b3fb300e17d02e1fa4b43b54fef11d55ce2f1fab72ddf8f52657fabfa9aa692
+  * work/pnr_gp1a_open.rbf sha256 b4de9eefcc7bb070bc5e9d8ec2ec394aa69ee0f948f5aff5d0895e2758d982c8 (the 6e3a.../4fee... values of the intermediate GPIO-only fix are superseded).
+  Expected unchanged: LED0 and pins 35/36/37 toggle every 0.67 s (period 1.34 s), pin 40 = 1.526 kHz square wave (gp1a: pin 40 = copy, 0.67 s).
+- New test work/pnr/gp4.v (+gp4.pins), bundle gpio32, labs 37,33:37,32:38,32:38,31, tree fuzz/clock_tree_gp4_gap.json (= kauto 4-LAB tree + gap bits; the shared tree file was restored):
+  22-bit prescaler (37,33)/(37,32) -> tick t (one pulse per 2^22 clocks = 83.9 ms) -> hop (37,32) I29 -> (38,32) line 28 (as gp1) -> 4-bit carry-chain counter whose FFs ARE the GPIO slot
+  registers (38,32) N2/N4/N6/N8; t2 (t one clock later) -> down link (38,32) I30 -> (38,31) line 15 -> second counter in (38,31) N2/N4/N6/N8 = LED0..LED3 slot registers. LED4..7 not in the design.
+  * work/pnr_gp4_open.rbf sha256 a6f489e13de5206b917557a66f24f429a3e44caee108df35864104a861ec5bce
+  Checks: simcheck2 3000 cycles + 1500 random states 0 mismatches (gp1, gp1a, gp4), spine diffs 0, datac on arith 0, rbf.py OK; qcheck2 gp4: CRAM diff vs Quartus 89 bits (LED4..7 /
+  unused cells + A11 route choice), periphery 56 (unused LED4..7 cells driven low here vs Quartus's, A11 alternative route). Not board-tested.
+  Expected (50 MHz clock, all start low, first toggle after ~42 ms): pin 35 C11 / LED0 = k0 toggles every 83.9 ms (period 168 ms, 5.96 Hz); pin 36 B11 / LED1 = k1 period 336 ms (2.98 Hz);
+  pin 37 A12 / LED2 = k2 period 671 ms (1.49 Hz); pin 40 B12 / LED3 = k3 period 1.342 s (0.75 Hz). (C11 is the FASTEST here: carry-chain order; qgpio had C11 slowest.)
+  FAIL split: LEDs ok but pins silent -> pin bundle; LED0 only -> down link / (38,31) counter; nothing -> prescaler hop (37,32) I29.
+- 2026-12-04 board: pnr_gp4_open.rbf (fixed GPIO bundle, 5e) pin 40 (B12) PASS: low every 1.17-1.63 s (mean 1.40 s, expected 1.342 s).
+- 2026-12-04 board: pnr_gp4_open.rbf pin 36 (B11) PASS: low every 0.369 s mean (expected 0.336 s).
+- 2026-12-04 board: pnr_gp4_open.rbf pin 35 (C11) PASS: low every 0.185 s mean (expected 0.168 s).
+- 2026-12-04 board: pnr_gp4_open.rbf pin 37 (A12) PASS: low every 0.731 s mean (expected 0.671 s). gp4 ALL FOUR GPIO pins PASS (35/36/37/40 = C11/B11/A12/B12); fixed bundle (5e) board-proven. All periods read ~9-10 % long; the 50 MHz clock is right (the 115200/9600 UART decodes cleanly, which a 9 % clock error would not), so the offset is on the host side (a constant ratio, not a fixed latency: probably WSL timekeeping), not the board.
