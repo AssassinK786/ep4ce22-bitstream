@@ -92,6 +92,8 @@ for i in masks:
         if ((masks[i] >> ka) & 1) != ((qm >> kb) & 1):
             same = False; break
     ok += same; bad += (not same)
+    if not same and os.environ.get('QC_VERBOSE'):
+        print('   LUT differs: LE', i, pos[i], 'ours', hex(masks[i]), 'ports', {p_: conn.get((i, p_)) for p_ in pnr.PORTS}, 'quartus', hex(qm), qin)
 fit = open(q + "/top.fit.summary").read()
 print(f"qcheck2 {name}: Quartus accepted our placement and pins ({re.search(r'Total logic elements : ([^\n]+)', fit)[1].strip()}); "
       f"LUT functions equal {ok}/{ok+bad}; LUTs Quartus absorbed: {absorbed}")

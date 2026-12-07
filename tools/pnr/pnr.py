@@ -95,6 +95,7 @@ BUNDLES = {"all": "io_paths_all.json",          # 6 inputs + LED1..7 in LAB (38,
            "mul42": "mul42.json",               # out31 + 9x9 multiplier X42_Y31: MA0..7 as m9k33, MP0..7 on the MQ slots
            "m9kgpio": "m9kgpio.json",           # m9k33 + the four GPIO pins of gpio32, measured in one specimen
            "gpio32n": "gpio32n.json",           # GPIO pins only (no LED1..7 bundle): (38,31) N4..N16 stay free
+           "gpioin2": "gpioin2.json",           # C11 + D11 only (N4/N6/N8 free), 2026-12-07
            "gpioin": "gpioin.json",             # gpio32 + input pin D11 (JP1 38) at (38,32) N10, one specimen (2026-12-04)
            "gpio32": "gpio32.json"}             # out31 + GPIO_0 C11 B11 A12 B12 (JP1 35/36/37/40) at (38,32) N2/N4/N6/N8
 IOALL, IO_SLOT, IO = {}, {}, {}
@@ -368,10 +369,19 @@ def drivers(les):
 
 
 # ---------------------------------------------------------------- place
+def _netnames():
+    try:
+        nn = json.load(open(SYNTH_JSON))["modules"]["top"]["netnames"]
+        return {b: n for n, v in nn.items() for b in v["bits"] if not n.startswith("$")}
+    except Exception:
+        return {}
+
+
 def place(les, labs, fixed_names, seed, init=None, noft=False):
     """init (FT pass 2): start from this placement, skip stage 1 (LABs stay), stage 2 + repair + polish only;
     noft: no further feed-throughs (every crossing needs a direct hop)."""
     rnd = random.Random(seed)
+    _NN = _netnames()
     drv = drivers(les)
     slots = [(x, y, n) for (x, y) in labs for n in range(0, 32, 2)]
     fixed = {e["id"]: fixed_names[e["lut"]["name"]] for e in les if e["lut"]["name"] in fixed_names}
@@ -652,7 +662,7 @@ def place(les, labs, fixed_names, seed, init=None, noft=False):
                 s_ = lab_of(drv[net][0]); n_ = pos[drv[net][0]][2]
                 for t in {lab_of(i) for i in rd} - {s_}:
                     if not REACH.get((s_, t), set()) & {n_, n_ + 1}:
-                        print("pnr: violating net", net, "from", pos[drv[net][0]], "to", t, "reach", sorted(REACH.get((s_, t), [])), file=sys.stderr)
+                        print("pnr: violating net", net, _NN.get(net, ""), "from", pos[drv[net][0]], "to", t, "reach", sorted(REACH.get((s_, t), [])), file=sys.stderr)
     def chain_shift(C, st):
         """move chain C to start st (displacing movable LEs into its old slots); returns undo dict or None"""
         sq = seq(st, len(C))

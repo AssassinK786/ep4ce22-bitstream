@@ -296,7 +296,7 @@ def nat_iso(ys, yd, sn):
 
 if __name__ == "__main__" and MODE == "natiso":
     DROWS = [int(v) for v in os.environ.get("DROWS", "29,30,31,32").split(",")]
-    jobs = [(yd + dy, yd, sn) for yd in DROWS for dy in (-2, -1, 1, 2) if (X, yd + dy) in LEG for sn in range(0, 32, 2)]
+    jobs = [(yd + dy, yd, sn) for yd in DROWS for dy in [int(v) for v in os.environ.get("NDY", "-2,-1,1,2").split(",")] if (X, yd + dy) in LEG for sn in range(0, 32, 2)]
     print("designs", len(jobs), flush=True)
     with cf.ThreadPoolExecutor(int(os.environ.get("J", "2"))) as ex:
         for r in ex.map(lambda j: nat_iso(*j), jobs):
