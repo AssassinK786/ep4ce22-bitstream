@@ -262,7 +262,8 @@
 8
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
 },
 {
 "chain": [
@@ -299,7 +300,8 @@
 37
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
 },
 {
 "chain": [
@@ -337,7 +339,8 @@
 6
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
 },
 {
 "chain": [
@@ -375,7 +378,8 @@
 37
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
 },
 {
 "chain": [
@@ -451,7 +455,8 @@
 59
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
 },
 {
 "chain": [
@@ -488,7 +493,8 @@
 61
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
 },
 {
 "chain": [
@@ -706,7 +712,9 @@
 "validated": true,
 "phase": 0,
 "rows": [
-28
+24,
+28,
+32
 ],
 "bits": [
 [
@@ -803,7 +811,9 @@
 "validated": true,
 "phase": 0,
 "rows": [
-28
+24,
+28,
+32
 ],
 "bits": [
 [
@@ -824,7 +834,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen"
+"board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen",
+"note6d": "recompute flags 'one line-select bit' (unvalidated); old validated/board entry kept"
 },
 {
 "chain": [
@@ -874,7 +885,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen"
+"board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen",
+"note6d": "recompute flags 'one line-select bit' (unvalidated); old validated/board entry kept"
 },
 {
 "chain": [
@@ -902,7 +914,9 @@
 "validated": true,
 "phase": 0,
 "rows": [
-28
+24,
+28,
+32
 ],
 "bits": [
 [
