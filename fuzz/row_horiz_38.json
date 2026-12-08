@@ -589,7 +589,7 @@
 ],
 "x": 38,
 "xs": 36,
-"validated": false,
+"validated": true,
 "phase": 0,
 "rows": [
 28,
@@ -610,7 +610,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_12R (07e9ef7c), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,32)",
+"note6i": "local toggling source s<=~s in (36,32) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 32 (phase 0); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -635,7 +636,7 @@
 ],
 "x": 38,
 "xs": 36,
-"validated": false,
+"validated": true,
 "phase": 2,
 "rows": [
 26,
@@ -656,7 +657,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_13R (421e1801), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,30)",
+"note6i": "local toggling source s<=~s in (36,30) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 30 (phase 2); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -1744,7 +1746,7 @@
 ],
 "x": 38,
 "xs": 36,
-"validated": false,
+"validated": true,
 "phase": 0,
 "rows": [
 28,
@@ -1765,7 +1767,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_37R (2e118b78), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,32)",
+"note6i": "local toggling source s<=~s in (36,32) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 32 (phase 0); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -1790,7 +1793,7 @@
 ],
 "x": 38,
 "xs": 36,
-"validated": false,
+"validated": true,
 "phase": 2,
 "rows": [
 26,
@@ -1811,7 +1814,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_38R (f439b0f0), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,30)",
+"note6i": "local toggling source s<=~s in (36,30) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 30 (phase 2); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -1836,7 +1840,7 @@
 ],
 "x": 38,
 "xs": 36,
-"validated": false,
+"validated": true,
 "phase": 3,
 "rows": [
 27,
@@ -1857,7 +1861,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_39R (eadf0db9), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,31)",
+"note6i": "local toggling source s<=~s in (36,31) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 31 (phase 3); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -2440,7 +2445,7 @@
 ],
 "x": 38,
 "xs": 41,
-"validated": false,
+"validated": true,
 "phase": 0,
 "rows": [
 28,
@@ -2461,7 +2466,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_52R (68b7d78d), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,32)",
+"note6i": "local toggling source s<=~s in (41,32) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 32 (phase 0); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -2486,7 +2492,7 @@
 ],
 "x": 38,
 "xs": 41,
-"validated": false,
+"validated": true,
 "phase": 2,
 "rows": [
 26,
@@ -2507,7 +2513,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_53R (f7d9f33d), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,30)",
+"note6i": "local toggling source s<=~s in (41,30) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 30 (phase 2); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -2532,7 +2539,7 @@
 ],
 "x": 38,
 "xs": 36,
-"validated": false,
+"validated": true,
 "phase": 0,
 "rows": [
 28,
@@ -2553,7 +2560,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_54R (3fddbc87), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,32)",
+"note6i": "local toggling source s<=~s in (36,32) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 32 (phase 0); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -2578,7 +2586,7 @@
 ],
 "x": 38,
 "xs": 36,
-"validated": false,
+"validated": true,
 "phase": 2,
 "rows": [
 26,
@@ -2599,7 +2607,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_55R (8c87ab93), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,30)",
+"note6i": "local toggling source s<=~s in (36,30) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 30 (phase 2); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -2723,7 +2732,7 @@
 ],
 "x": 38,
 "xs": 41,
-"validated": false,
+"validated": true,
 "phase": 1,
 "rows": [
 25,
@@ -2744,7 +2753,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_58R (7edf5e25), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,29)",
+"note6i": "local toggling source s<=~s in (41,29) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 29 (phase 1); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -2769,7 +2779,7 @@
 ],
 "x": 38,
 "xs": 41,
-"validated": false,
+"validated": true,
 "phase": 3,
 "rows": [
 27,
@@ -2790,7 +2800,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_59R (f734039b), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,31)",
+"note6i": "local toggling source s<=~s in (41,31) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 31 (phase 3); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -3631,7 +3642,7 @@
 ],
 "x": 38,
 "xs": 41,
-"validated": false,
+"validated": true,
 "phase": 2,
 "rows": [
 26,
@@ -3652,7 +3663,8 @@
 ]
 ],
 "method": "natiso-core-h-parity",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_78R (c1b898bb), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,30)",
+"note6i": "local toggling source s<=~s in (41,30) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 30 (phase 2); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
@@ -3677,7 +3689,7 @@
 ],
 "x": 38,
 "xs": 41,
-"validated": false,
+"validated": true,
 "phase": 1,
 "rows": [
 25,
@@ -3698,7 +3710,8 @@
 ]
 ],
 "method": "natiso-core-h-parity",
-"suspect": "one line-select bit"
+"board": "PASS 2026-12-08 rh38_79R (f754a3ea), 3x518 bytes UART gate test, 0 mismatched blocks; dest (38,29)",
+"note6i": "local toggling source s<=~s in (41,29) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 29 (phase 1); former flag: one line-select bit. tools/rh/"
 },
 {
 "chain": [
