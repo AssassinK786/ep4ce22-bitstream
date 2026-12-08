@@ -40,9 +40,11 @@
 89
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_0R_open (c2eeb7e9) 3x518 bytes, 0 mismatched blocks; Z control FAIL",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -85,9 +87,11 @@
 89
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_1R_open (d7b5f0ed) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h); source row below measured hop range (extrapolated), still PASS"
 },
 {
 "chain": [
@@ -228,9 +232,11 @@
 73
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_4R_open (dd1019a7) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h); source row below measured hop range (extrapolated), still PASS"
 },
 {
 "chain": [
@@ -274,9 +280,11 @@
 73
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_5R_open (37ad40d1) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -320,9 +328,11 @@
 108
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_6R_open (838ff3d8) 3x518 bytes, 0 mismatched blocks; Z control FAIL",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -559,9 +569,11 @@
 194
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_11R_open (bbe6bb59) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -604,9 +616,11 @@
 194
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_12R_open (c19b3f15) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -650,9 +664,11 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_13R_open (e7d398dd) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -695,9 +711,11 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_14R_open (a2369321) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -839,9 +857,11 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_17R_open (21884fdb) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -884,9 +904,11 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_18R_open (d3b6e132) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -930,9 +952,11 @@
 124
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_19R_open (e6ffe2a0) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -1074,9 +1098,11 @@
 124
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_22R_open (6288b744) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -1212,9 +1238,11 @@
 178
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_25R_open (3c850d0a) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h); source row below measured hop range (extrapolated), still PASS"
 },
 {
 "chain": [
@@ -1257,9 +1285,11 @@
 73
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_26R_open (8acf6c37) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h); source row below measured hop range (extrapolated), still PASS"
 },
 {
 "chain": [
@@ -1303,9 +1333,11 @@
 73
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_27R_open (2ab40f98) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -1789,9 +1821,11 @@
 -54
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_37R_open (96b3ca28) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -1835,9 +1869,11 @@
 128
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_38R_open (d62cef4a) 3x518 bytes, 0 mismatched blocks; Z control FAIL",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -1881,9 +1917,11 @@
 73
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_39R_open (759f303e) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -1927,9 +1965,11 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_40R_open (9d6f54ff) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -1972,9 +2012,11 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_41R_open (b4260a82) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -2018,9 +2060,11 @@
 73
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_42R_open (97801808) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -2064,9 +2108,11 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_43R_open (083c4e52) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -2166,9 +2212,11 @@
 -63
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_45R_open (35d492bd) 3x518 bytes, 0 mismatched blocks; Z control FAIL",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -2212,9 +2260,11 @@
 124
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_46R_open (ca264dd7) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -2404,9 +2454,11 @@
 -63
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_50R_open (a717268d) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -2789,9 +2841,11 @@
 128
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_58R_open (101c77fc) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
@@ -2933,9 +2987,11 @@
 135
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PASS 2026-12-08 cv37_61R_open (2bde05b4) 3x518 bytes, 0 mismatched blocks",
+"note6h": "board-proven via tools/cv37 (NOTES 6h)"
 },
 {
 "chain": [
