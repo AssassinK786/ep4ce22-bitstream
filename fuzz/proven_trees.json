@@ -490,5 +490,37 @@
   ],
   "tree": "clock_tree_L37x33_37x32_38x32_38x31.json",
   "board": "pnr_rom8b / pnr_rom8c (M9K)"
+ },
+ {
+  "labs": [
+   [
+    38,
+    32
+   ],
+   [
+    39,
+    32
+   ]
+  ],
+  "tree": "clock_tree_L38x32_39x32.json",
+  "board": "hopA4/A17/A27 2026-12-08"
+ },
+ {
+  "labs": [
+   [
+    38,
+    32
+   ],
+   [
+    39,
+    32
+   ],
+   [
+    40,
+    32
+   ]
+  ],
+  "tree": "clock_tree_L38x32_39x32_40x32.json",
+  "board": "hopB4/B16/B28 2026-12-08"
  }
 ]

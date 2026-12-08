@@ -1,1136 +1,1142 @@
 [
-{
-"chain": [
-[
-"LE_BUFFER",
-1,
-0,
-24
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-12
-]
-],
-"x": 39,
-"xs": 40,
-"validated": true,
-"phase": null,
-"rows": [
-29,
-30,
-31,
-32
-],
-"bits": [
-[
-13,
-56
-],
-[
-15,
-57
-]
-],
-"method": "natiso-core-h",
-"board": "PASS 2026-12-03 pnr_hz39_open, dest (39,31); tree clock_tree_L40x32_40x31_39x31_38x31.json"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-14
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-33
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--16,
-29
-],
-[
--14,
-28
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-19
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-23
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-42
-],
-[
--17,
-42
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-29
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-28
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-62
-],
-[
--17,
-62
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-10
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-19
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-19
-],
-[
--17,
-19
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-23
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-25
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-50
-],
-[
--17,
-51
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
-1,
-0,
-5
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-2
-]
-],
-"x": 39,
-"xs": 40,
-"validated": true,
-"phase": null,
-"rows": [
-29,
-30,
-31,
-32
-],
-"bits": [
-[
-13,
-8
-],
-[
-15,
-8
-]
-],
-"method": "natiso-core-h",
-"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
-1,
-0,
-16
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-8
-]
-],
-"x": 39,
-"xs": 40,
-"validated": true,
-"phase": null,
-"rows": [
-29,
-30,
-31,
-32
-],
-"bits": [
-[
-13,
-37
-],
-[
-15,
-37
-]
-],
-"method": "natiso-core-h",
-"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-4
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-17
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-7
-],
-[
--17,
-6
-]
-],
-"method": "natiso-core-h",
-"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-17
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-34
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--16,
-36
-],
-[
--14,
-37
-]
-],
-"method": "natiso-core-h",
-"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-2
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-16
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-3
-],
-[
--17,
-3
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-27
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-27
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-58
-],
-[
--17,
-59
-]
-],
-"method": "natiso-core-h",
-"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
-1,
-0,
-28
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-13
-]
-],
-"x": 39,
-"xs": 40,
-"validated": true,
-"phase": null,
-"rows": [
-29,
-30,
-31,
-32
-],
-"bits": [
-[
-13,
-61
-],
-[
-15,
-61
-]
-],
-"method": "natiso-core-h",
-"note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-12
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-20
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-23
-],
-[
--17,
-23
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-8
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-18
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-15
-],
-[
--17,
-14
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-31
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-29
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-66
-],
-[
--17,
-67
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-21
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-24
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-46
-],
-[
--17,
-46
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--1,
-0,
-25
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-26
-]
-],
-"x": 39,
-"xs": 38,
-"validated": true,
-"phase": null,
-"rows": [
-28,
-29,
-30,
-31,
-32
-],
-"bits": [
-[
--19,
-54
-],
-[
--17,
-55
-]
-],
-"method": "natiso-core-h"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--2,
-0,
-1
-],
-[
-"R4",
--2,
-0,
-2
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-2
-]
-],
-"x": 39,
-"xs": 37,
-"validated": true,
-"phase": 0,
-"rows": [
-24,
-28,
-32
-],
-"bits": [
-[
--92,
-1
-],
-[
--91,
-0
-],
-[
-13,
-8
-],
-[
-15,
-9
-]
-],
-"method": "natiso-core-h-phase"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--2,
-0,
-1
-],
-[
-"R4",
--2,
-0,
-2
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-2
-]
-],
-"x": 39,
-"xs": 37,
-"validated": true,
-"phase": 2,
-"rows": [
-26,
-30
-],
-"bits": [
-[
--92,
-1
-],
-[
--91,
-0
-],
-[
-13,
-8
-],
-[
-15,
-9
-]
-],
-"method": "natiso-core-h-phase"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--2,
-0,
-13
-],
-[
-"R4",
--2,
-0,
-5
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-19
-]
-],
-"x": 39,
-"xs": 37,
-"validated": true,
-"phase": 0,
-"rows": [
-24,
-28,
-32
-],
-"bits": [
-[
--92,
-24
-],
-[
--91,
-24
-],
-[
--18,
-18
-],
-[
--17,
-19
-]
-],
-"method": "natiso-core-h-phase",
-"board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen",
-"note6d": "recompute flags 'one line-select bit' (unvalidated); old validated/board entry kept"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--2,
-0,
-13
-],
-[
-"R4",
--2,
-0,
-5
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-19
-]
-],
-"x": 39,
-"xs": 37,
-"validated": true,
-"phase": 3,
-"rows": [
-27,
-31
-],
-"bits": [
-[
--92,
-24
-],
-[
--91,
-24
-],
-[
--18,
-18
-],
-[
--17,
-19
-]
-],
-"method": "natiso-core-h-phase",
-"board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen",
-"note6d": "recompute flags 'one line-select bit' (unvalidated); old validated/board entry kept"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--2,
-0,
-20
-],
-[
-"R4",
--2,
-0,
-12
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-11
-]
-],
-"x": 39,
-"xs": 37,
-"validated": true,
-"phase": 0,
-"rows": [
-24,
-28,
-32
-],
-"bits": [
-[
--92,
-45
-],
-[
--91,
-45
-],
-[
-13,
-49
-],
-[
-14,
-48
-]
-],
-"method": "natiso-core-h-phase"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--2,
-0,
-20
-],
-[
-"R4",
--2,
-0,
-12
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-11
-]
-],
-"x": 39,
-"xs": 37,
-"validated": true,
-"phase": 2,
-"rows": [
-26,
-30
-],
-"bits": [
-[
--92,
-45
-],
-[
--91,
-45
-],
-[
-13,
-49
-],
-[
-14,
-48
-]
-],
-"method": "natiso-core-h-phase"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--4,
-0,
-12
-],
-[
-"R4",
--3,
-0,
-5
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-19
-]
-],
-"x": 39,
-"xs": 35,
-"validated": true,
-"phase": 0,
-"rows": [
-28
-],
-"bits": [
-[
--128,
-24
-],
-[
--126,
-24
-],
-[
--18,
-19
-],
-[
--17,
-19
-]
-],
-"method": "natiso-core-h-phase"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--4,
-0,
-12
-],
-[
-"R4",
--3,
-0,
-5
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-19
-]
-],
-"x": 39,
-"xs": 35,
-"validated": true,
-"phase": 1,
-"rows": [
-29
-],
-"bits": [
-[
--128,
-24
-],
-[
--126,
-24
-],
-[
--18,
-19
-],
-[
--17,
-19
-]
-],
-"method": "natiso-core-h-phase"
-},
-{
-"chain": [
-[
-"LE_BUFFER",
--4,
-0,
-12
-],
-[
-"R4",
--3,
-0,
-5
-],
-[
-"LOCAL_INTERCONNECT",
-0,
-0,
-19
-]
-],
-"x": 39,
-"xs": 35,
-"validated": true,
-"phase": 3,
-"rows": [
-27,
-31
-],
-"bits": [
-[
--128,
-24
-],
-[
--126,
-24
-],
-[
--18,
-19
-],
-[
--17,
-19
-]
-],
-"method": "natiso-core-h-phase",
-"board": "PASS 2026-12-04 pnr_r4f39_open, dest (39,31); tree clock_tree_L35x32_35x31_39x31_38x31.json"
-}
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    1,
+    0,
+    24
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    12
+   ]
+  ],
+  "x": 39,
+  "xs": 40,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    13,
+    56
+   ],
+   [
+    15,
+    57
+   ]
+  ],
+  "method": "natiso-core-h",
+  "board": "PASS 2026-12-03 pnr_hz39_open, dest (39,31); tree clock_tree_L40x32_40x31_39x31_38x31.json"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    14
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    33
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -16,
+    29
+   ],
+   [
+    -14,
+    28
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    19
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    23
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    42
+   ],
+   [
+    -17,
+    42
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    29
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    28
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    62
+   ],
+   [
+    -17,
+    62
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    10
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    19
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    19
+   ],
+   [
+    -17,
+    19
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    23
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    25
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    50
+   ],
+   [
+    -17,
+    51
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    1,
+    0,
+    5
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    2
+   ]
+  ],
+  "x": 39,
+  "xs": 40,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    13,
+    8
+   ],
+   [
+    15,
+    8
+   ]
+  ],
+  "method": "natiso-core-h",
+  "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
+  "board": "PASS 2026-12-08 pnr_hopB4_open (be87d086), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32_40x32"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    1,
+    0,
+    16
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    8
+   ]
+  ],
+  "x": 39,
+  "xs": 40,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    13,
+    37
+   ],
+   [
+    15,
+    37
+   ]
+  ],
+  "method": "natiso-core-h",
+  "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
+  "board": "PASS 2026-12-08 pnr_hopB16_open (b9b987b5), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32_40x32"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    4
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    17
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    7
+   ],
+   [
+    -17,
+    6
+   ]
+  ],
+  "method": "natiso-core-h",
+  "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
+  "board": "PASS 2026-12-08 pnr_hopA4_open (b7588191), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    17
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    34
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -16,
+    36
+   ],
+   [
+    -14,
+    37
+   ]
+  ],
+  "method": "natiso-core-h",
+  "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
+  "board": "PASS 2026-12-08 pnr_hopA17_open (c7eb4118), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    2
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    16
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    3
+   ],
+   [
+    -17,
+    3
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    27
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    27
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    58
+   ],
+   [
+    -17,
+    59
+   ]
+  ],
+  "method": "natiso-core-h",
+  "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
+  "board": "PASS 2026-12-08 pnr_hopA27_open (ab8baa5e), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    1,
+    0,
+    28
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    13
+   ]
+  ],
+  "x": 39,
+  "xs": 40,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    13,
+    61
+   ],
+   [
+    15,
+    61
+   ]
+  ],
+  "method": "natiso-core-h",
+  "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
+  "board": "PASS 2026-12-08 pnr_hopB28_open (df8d02d7), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32_40x32"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    12
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    20
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    23
+   ],
+   [
+    -17,
+    23
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    8
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    18
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    15
+   ],
+   [
+    -17,
+    14
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    31
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    29
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    66
+   ],
+   [
+    -17,
+    67
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    21
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    24
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    46
+   ],
+   [
+    -17,
+    46
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -1,
+    0,
+    25
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    26
+   ]
+  ],
+  "x": 39,
+  "xs": 38,
+  "validated": true,
+  "phase": null,
+  "rows": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "bits": [
+   [
+    -19,
+    54
+   ],
+   [
+    -17,
+    55
+   ]
+  ],
+  "method": "natiso-core-h"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -2,
+    0,
+    1
+   ],
+   [
+    "R4",
+    -2,
+    0,
+    2
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    2
+   ]
+  ],
+  "x": 39,
+  "xs": 37,
+  "validated": true,
+  "phase": 0,
+  "rows": [
+   24,
+   28,
+   32
+  ],
+  "bits": [
+   [
+    -92,
+    1
+   ],
+   [
+    -91,
+    0
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    15,
+    9
+   ]
+  ],
+  "method": "natiso-core-h-phase"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -2,
+    0,
+    1
+   ],
+   [
+    "R4",
+    -2,
+    0,
+    2
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    2
+   ]
+  ],
+  "x": 39,
+  "xs": 37,
+  "validated": true,
+  "phase": 2,
+  "rows": [
+   26,
+   30
+  ],
+  "bits": [
+   [
+    -92,
+    1
+   ],
+   [
+    -91,
+    0
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    15,
+    9
+   ]
+  ],
+  "method": "natiso-core-h-phase"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -2,
+    0,
+    13
+   ],
+   [
+    "R4",
+    -2,
+    0,
+    5
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    19
+   ]
+  ],
+  "x": 39,
+  "xs": 37,
+  "validated": true,
+  "phase": 0,
+  "rows": [
+   24,
+   28,
+   32
+  ],
+  "bits": [
+   [
+    -92,
+    24
+   ],
+   [
+    -91,
+    24
+   ],
+   [
+    -18,
+    18
+   ],
+   [
+    -17,
+    19
+   ]
+  ],
+  "method": "natiso-core-h-phase",
+  "board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen",
+  "note6d": "recompute flags 'one line-select bit' (unvalidated); old validated/board entry kept"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -2,
+    0,
+    13
+   ],
+   [
+    "R4",
+    -2,
+    0,
+    5
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    19
+   ]
+  ],
+  "x": 39,
+  "xs": 37,
+  "validated": true,
+  "phase": 3,
+  "rows": [
+   27,
+   31
+  ],
+  "bits": [
+   [
+    -92,
+    24
+   ],
+   [
+    -91,
+    24
+   ],
+   [
+    -18,
+    18
+   ],
+   [
+    -17,
+    19
+   ]
+  ],
+  "method": "natiso-core-h-phase",
+  "board": "PASS 2026-12-03 pnr_r4_39b_open (605d40fe); first try pnr_r4_39_open FAILED from a stray li_joint bit (-19,19)=1, fixed in blinky_gen",
+  "note6d": "recompute flags 'one line-select bit' (unvalidated); old validated/board entry kept"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -2,
+    0,
+    20
+   ],
+   [
+    "R4",
+    -2,
+    0,
+    12
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    11
+   ]
+  ],
+  "x": 39,
+  "xs": 37,
+  "validated": true,
+  "phase": 0,
+  "rows": [
+   24,
+   28,
+   32
+  ],
+  "bits": [
+   [
+    -92,
+    45
+   ],
+   [
+    -91,
+    45
+   ],
+   [
+    13,
+    49
+   ],
+   [
+    14,
+    48
+   ]
+  ],
+  "method": "natiso-core-h-phase"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -2,
+    0,
+    20
+   ],
+   [
+    "R4",
+    -2,
+    0,
+    12
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    11
+   ]
+  ],
+  "x": 39,
+  "xs": 37,
+  "validated": true,
+  "phase": 2,
+  "rows": [
+   26,
+   30
+  ],
+  "bits": [
+   [
+    -92,
+    45
+   ],
+   [
+    -91,
+    45
+   ],
+   [
+    13,
+    49
+   ],
+   [
+    14,
+    48
+   ]
+  ],
+  "method": "natiso-core-h-phase"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -4,
+    0,
+    12
+   ],
+   [
+    "R4",
+    -3,
+    0,
+    5
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    19
+   ]
+  ],
+  "x": 39,
+  "xs": 35,
+  "validated": true,
+  "phase": 0,
+  "rows": [
+   28
+  ],
+  "bits": [
+   [
+    -128,
+    24
+   ],
+   [
+    -126,
+    24
+   ],
+   [
+    -18,
+    19
+   ],
+   [
+    -17,
+    19
+   ]
+  ],
+  "method": "natiso-core-h-phase"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -4,
+    0,
+    12
+   ],
+   [
+    "R4",
+    -3,
+    0,
+    5
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    19
+   ]
+  ],
+  "x": 39,
+  "xs": 35,
+  "validated": true,
+  "phase": 1,
+  "rows": [
+   29
+  ],
+  "bits": [
+   [
+    -128,
+    24
+   ],
+   [
+    -126,
+    24
+   ],
+   [
+    -18,
+    19
+   ],
+   [
+    -17,
+    19
+   ]
+  ],
+  "method": "natiso-core-h-phase"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    -4,
+    0,
+    12
+   ],
+   [
+    "R4",
+    -3,
+    0,
+    5
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    19
+   ]
+  ],
+  "x": 39,
+  "xs": 35,
+  "validated": true,
+  "phase": 3,
+  "rows": [
+   27,
+   31
+  ],
+  "bits": [
+   [
+    -128,
+    24
+   ],
+   [
+    -126,
+    24
+   ],
+   [
+    -18,
+    19
+   ],
+   [
+    -17,
+    19
+   ]
+  ],
+  "method": "natiso-core-h-phase",
+  "board": "PASS 2026-12-04 pnr_r4f39_open, dest (39,31); tree clock_tree_L35x32_35x31_39x31_38x31.json"
+ }
 ]
