@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""6j: column-38 vertical chain board test (byte-stream path) at any dest row.
+usage: tools/cv38/build.py NAME IDX R|Z ROW   (dest c = (38,ROW); source b = (38,ROW+dy), dy from the entry's LE_BUFFER hop)
+D11 pin -> proven I30 down links (regs N30, rows 32..S+1; S=33: N0 up link from (38,32)) -> b (38,S) slot of the entry's buffer
+-> chain under test -> c (38,ROW) (free slot) -> d (38,ROW) N0 (ROW=33: N30) -> proven I1 up links (regs N0) -> t C11 pin reg (38,32).
+Entry temporarily validated, same-triple entries of all columns masked, pristine fuzz copies restored after the build."""
+import json, sys, os, subprocess, shutil
+R0 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R0)
+os.makedirs("work/pnr", exist_ok=True)
+name, idx, var, row = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
+F = "fuzz/col_vert_38.json"
+BKD = "work/cv38_bak"; os.makedirs(BKD, exist_ok=True)       # pristine copies, restored after every build
+for f_ in ("col_vert_37.json", "col_vert_38.json", "col_vert_39.json"):
+    if not os.path.exists(f"{BKD}/{f_}"): shutil.copy("fuzz/" + f_, f"{BKD}/{f_}")
+BK = f"{BKD}/col_vert_38.json"
+d = json.load(open(BK)); e = d[idx]
+dy = e["chain"][0][2]; buf = e["chain"][0][3]; k = buf if buf % 2 == 0 else buf - 1
+S = row + dy
+assert e["phase"] is None or row % 4 == e["phase"], (row, e["phase"])
+assert row in e["rows"] and 24 <= row <= 33 and 24 <= S <= 33, (row, S, e["rows"])
+e["validated"] = True; e.pop("suspect", None)
+if var == "Z": e["bits"] = []
+regs, pl, lines = [], [], []
+prev = "rx"
+def add(n, x, y, slot):
+    global prev
+    regs.append(n); lines.append(f"{n} <= {prev};"); prev = n
+    if slot is not None: pl.append(f"{n} {x},{y},{slot}")
+if S == 33:   add("p32", 38, 32, 0)
+elif S < 32:
+    add("p32", 38, 32, 30)
+    for y in range(31, S, -1): add(f"p{y}", 38, y, 30)
+CS = os.environ.get("CSLOT"); NOD = CS == "nod"; CS = None if CS in (None, "", "free") else (0 if NOD else int(CS))
+add("b", 38, S, k); add("c", 38, row, CS)
+if row == 33: add("d", 38, 33, 30)
+else:
+    if not NOD: add("d", 38, row, 0 if row != 32 else None)
+    for y in range(row + 1, 32): add(f"u{y}", 38, y, 0)
+add("t", 38, 32, None)
+lo, hi = min(S, row), max(32, S, row)
+labs = [(38, y) for y in ([hi] + [yy for yy in range(32, lo - 1, -1) if yy != hi] if hi > 32 else range(32, lo - 1, -1))]
+v = f"work/pnr/{name}.v"
+open(v, "w").write("// 6j column-38 chain test, dest row %d, source row %d, entry idx %d (%s)\nmodule top(input clk, input rx, output tx);\n  reg %s;\n  always @(posedge clk) begin %s end\n  assign tx = t;\nendmodule\n" % (row, S, idx, var, ", ".join(r + " = 0" for r in regs), " ".join(lines)))
+open(f"work/pnr/{name}.place", "w").write("\n".join(pl) + "\n")
+labarg = ":".join(f"{x},{y}" for x, y in labs)
+print("LABS", labarg, flush=True)
+if os.environ.get("DRY"): sys.exit()
+trip = [h[3] for h in e["chain"]]
+for q_i, q in enumerate(d):                                      # same-triple entries of this column (other than idx) off
+    if q_i != idx and [h[3] for h in q["chain"]] == trip: q["validated"] = False
+json.dump(d, open(F, "w"), indent=1)
+for xf in ("fuzz/col_vert_37.json", "fuzz/col_vert_39.json"):     # same-triple entries of other columns would give extra hops
+    o = json.load(open(f"{BKD}/" + os.path.basename(xf)))
+    for q in o:
+        if [h[3] for h in q["chain"]] == trip: q["validated"] = False
+    json.dump(o, open(xf, "w"), indent=1)
+try:
+    env = dict(os.environ, J="1", PNR_COLV_ONLY=",".join(str(h[3]) for h in e["chain"]))
+    r = subprocess.run(["nice", "-n", "19", "python3", "tools/pnr/auto.py", v, name, "--labs", labarg,
+        "--pins", "tools/cv38/hop.pins", "--bundle", "gpioin2", "--place", f"work/pnr/{name}.place", "--validated"],
+        env=env, capture_output=True, text=True)
+    print(r.stdout[-3000:], r.stderr[-1500:])
+finally:
+    for f_ in ("col_vert_37.json", "col_vert_38.json", "col_vert_39.json"): shutil.copy(f"{BKD}/{f_}", "fuzz/" + f_)

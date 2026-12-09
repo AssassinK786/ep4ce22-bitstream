@@ -230,9 +230,10 @@
 -124
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_4R (e8d7c240) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N10 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [25, 26, 27, 28, 29, 30, 31]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -275,9 +276,10 @@
 148
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_5R (10bd6caa) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N6 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [28, 32]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -321,9 +323,10 @@
 148
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_6R (0bedaea4) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N6 -> chain under test -> c (38,33) -> d -> proven I1 up links -> C11 pin reg; dest row 33; row-phase code of rows [25, 29, 33]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -366,9 +369,10 @@
 139
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_7R (be7364d6) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N2 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [26, 30]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -411,9 +415,10 @@
 139
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_8R (ec2326f8) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N2 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [27, 31]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -857,7 +862,9 @@
 ],
 "validated": false,
 "method": "natiso-core-parity",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "FAIL 2026-12-08 cv38_17R (666cf7a0) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N0 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -1251,7 +1258,9 @@
 ],
 "validated": false,
 "method": "natiso-core-parity",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PARTIAL 2026-12-08: PASS at dest row 27 (cv38_25R27 a74276e2) 3x518 bytes, 0 mismatched blocks; FAIL at dest row 31 (earlier: 2026-12-08 cv38_25R (5c10facd) rc1(received 0 mismatched-blocks 1). Entry stays unvalidated",
+"note6j": "6j: byte-stream D11 -> proven I30/I1 links -> source b (38,29) -> chain -> c (38,27) -> d -> I1 up links -> C11; row 27 PASS, row 31 FAIL (phase-3 rows [27,31]; row-parity bit dropped in the entry), not validated"
 },
 {
 "chain": [
@@ -1584,9 +1593,10 @@
 139
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_32R (391b2d83) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N0 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [26, 30]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -1629,9 +1639,10 @@
 139
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_33R (32764ae5) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N0 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [27, 31]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -1914,9 +1925,10 @@
 189
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_39R (f210adce) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N22 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [28, 32]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -1958,9 +1970,10 @@
 189
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_40R (2a9c1f0f) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N22 -> chain under test -> c (38,33) -> d -> proven I1 up links -> C11 pin reg; dest row 33; row-phase code of rows [33]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2003,9 +2016,10 @@
 189
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_41R (dcbff948) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N22 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [27, 31]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2291,9 +2305,10 @@
 159
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_47R (dd707355) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N12 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [28, 32]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2336,9 +2351,10 @@
 159
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_48R (fe32824e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N12 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [27, 31]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2623,9 +2639,10 @@
 89
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_54R (fde4c17a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N12 -> chain under test -> c (38,33) -> d -> proven I1 up links -> C11 pin reg; dest row 33; row-phase code of rows [25, 29, 33]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2730,7 +2747,9 @@
 ],
 "validated": false,
 "method": "natiso-core-parity",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
+"board": "PARTIAL 2026-12-08: PASS at dest row 27 (cv38_56R27 824f0997) 3x518 bytes, 0 mismatched blocks; FAIL at dest row 31 (earlier: 2026-12-08 cv38_56R (2b84d9e3) rc1(received 0 mismatched-blocks 1). Entry stays unvalidated",
+"note6j": "6j: byte-stream D11 -> proven I30/I1 links -> source b (38,29) -> chain -> c (38,27) -> d -> I1 up links -> C11; row 27 PASS, row 31 FAIL (phase-3 rows [27,31]; row-parity bit dropped in the entry), not validated"
 },
 {
 "chain": [
@@ -2774,9 +2793,10 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_57R (881e95b3) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N14 -> chain under test -> c (38,33) -> d -> proven I1 up links -> C11 pin reg; dest row 33; row-phase code of rows [25, 29, 33]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2819,9 +2839,10 @@
 94
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_58R (dae0d5bb) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N14 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [26, 30]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2904,9 +2925,10 @@
 -124
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_60R (1d4800ca) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N12 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [26, 30]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -2949,9 +2971,10 @@
 -124
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_61R (8c477557) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N12 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [27, 31]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -3050,9 +3073,10 @@
 73
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-parity",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_63R (3db419a2) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N4 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [27, 31]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -3191,9 +3215,10 @@
 155
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_66R (9a046f2b) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,26) slot N8 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28, 32]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -3236,9 +3261,10 @@
 155
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_67R (a22645dc) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N8 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [26, 30]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -3326,9 +3352,10 @@
 89
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-phase",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+"board": "PASS 2026-12-08 cv38_69R (37d7f723) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N10 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [25, 29]; was suspect: dest select is not 2 bits (row-parity bit dropped?)"
 },
 {
 "chain": [
@@ -3602,7 +3629,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_74R (23bc3599) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N30 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -3680,7 +3709,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_75R (9757a232) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N4 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -3812,7 +3843,9 @@
 119
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_77R (76152412) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N18 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -3890,7 +3923,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_78R (14b06be0) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -3952,7 +3987,9 @@
 73
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_79R (1aec73ed) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N2 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -4022,7 +4059,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_80R (10b43232) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N26 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -4100,7 +4139,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_81R (18f9f43e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N6 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -4174,7 +4215,9 @@
 205
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_82R (e5632fa0) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N26 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -4482,7 +4525,9 @@
 -140
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_86R (c845dd5a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N2 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -4544,7 +4589,9 @@
 -78
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_87R (1d1d6618) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -4618,7 +4665,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_88R (a033461f) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N14 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -4692,7 +4741,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_89R (516fb3d3) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,26) slot N26 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -4774,7 +4825,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_90R (c4c6dd10) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N24 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -4836,7 +4889,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_91R (c0318e36) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -4984,7 +5039,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_93R (5e93a923) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N12 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -5050,7 +5107,9 @@
 112
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_94R (09dc8f35) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N16 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -5112,7 +5171,9 @@
 135
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_95R (a335fb90) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N26 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -5190,7 +5251,9 @@
 -35
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_96R (4b2d8046) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N26 -> chain under test -> c (38,25) -> d -> proven I1 up links -> C11 pin reg; dest row 25; row-phase code of rows [25]"
 },
 {
 "chain": [
@@ -5272,7 +5335,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_97R (4889db30) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N8 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -5342,7 +5407,9 @@
 85
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_98R (ba7c8d12) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N10 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -5506,7 +5573,9 @@
 -94
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_100R (682b9d63) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N20 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -5580,7 +5649,9 @@
 143
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_101R (a79c0ed2) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N2 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -5662,7 +5733,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_102R (eb435a36) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N18 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -5810,7 +5883,9 @@
 -35
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_104R (4c10cab4) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N28 -> chain under test -> c (38,25) -> d -> proven I1 up links -> C11 pin reg; dest row 25; row-phase code of rows [25]"
 },
 {
 "chain": [
@@ -5888,7 +5963,9 @@
 -78
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_105R (c0f0456a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N28 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; row-phase code of rows [28]"
 },
 {
 "chain": [
@@ -5958,7 +6035,9 @@
 108
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_106R (b7709326) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N16 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -6237,7 +6316,9 @@
 29
 ],
 "validated": false,
-"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27"
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"board": "FAIL 2026-12-08 cv38_111R (c6ddd26c) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) ; also FAIL at row 27 (cv38_111R27 27d027f5)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated; retried at row 27: FAIL (rc1, 0 bytes) -> stays unvalidated"
 },
 {
 "chain": [
@@ -6333,7 +6414,9 @@
 29
 ],
 "validated": false,
-"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27"
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"board": "FAIL 2026-12-08 cv38_113R (3ca10b75) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -6746,7 +6829,9 @@
 198
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_121R (be3fdfce) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N24 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -6812,7 +6897,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_122R (edcea38f) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N4 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -6878,7 +6965,9 @@
 -94
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_123R (927daf64) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N20 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -6944,7 +7033,9 @@
 108
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_124R (58ffdf6f) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N16 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -7014,7 +7105,9 @@
 73
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_125R (af640fa2) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N2 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -7072,7 +7165,9 @@
 -4
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_126R (6ac87294) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N28 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -7134,7 +7229,9 @@
 -70
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_127R (a9419c27) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N4 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -7208,7 +7305,9 @@
 159
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_128R (82fab779) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N10 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -7274,7 +7373,9 @@
 -74
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_129R (1562b1b9) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N30 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -7348,7 +7449,9 @@
 164
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_130R (8712645c) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N14 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -7406,7 +7509,9 @@
 17
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_131R (3d722c55) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N10 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -7476,7 +7581,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_132R (3e7c5719) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N4 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -7562,7 +7669,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_133R (655ce9ba) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N16 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -7620,7 +7729,9 @@
 -8
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_134R (70ea525a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N26 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -7682,7 +7793,9 @@
 135
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_135R (e3f81948) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N26 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -7756,7 +7869,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_136R (b2fa9dde) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N6 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -7822,7 +7937,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_137R (0492ce1a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N18 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -7884,7 +8001,9 @@
 -70
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_138R (be851c89) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N0 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -7950,7 +8069,9 @@
 -58
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_139R (8baa355b) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N8 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -8020,7 +8141,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_140R (dfe6a64e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N8 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -8090,7 +8213,9 @@
 94
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_141R (ee5c4ccf) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N14 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -8152,7 +8277,9 @@
 128
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_142R (1965efe9) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N24 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -8284,7 +8411,9 @@
 -229
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_144R (d20bc14c) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N30 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -8350,7 +8479,9 @@
 -90
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_145R (6845904d) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N22 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -8416,7 +8547,9 @@
 -128
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_146R (090e954d) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N6 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -8478,7 +8611,9 @@
 -78
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_147R (44d748eb) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N26 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -8544,7 +8679,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_148R (a1af7650) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N22 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -8606,7 +8743,9 @@
 135
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_149R (5f7512c0) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N30 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -8676,7 +8815,9 @@
 -128
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_150R (13341176) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N8 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -8750,7 +8891,9 @@
 178
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_151R (120590ad) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N16 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -8816,7 +8959,9 @@
 143
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_152R (ba7dcdec) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N4 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -8894,7 +9039,9 @@
 135
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_153R (adb07a1a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -8956,7 +9103,9 @@
 194
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_154R (7176888c) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N22 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -9030,7 +9179,9 @@
 -229
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_155R (6f3090d9) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N2 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -9096,7 +9247,9 @@
 -20
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_156R (3ae947a6) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N22 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -9170,7 +9323,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_157R (a0fe1f1f) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N22 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -9244,7 +9399,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_158R (58026b21) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N22 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -9318,7 +9475,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_159R (bc79b75c) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N14 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -9376,7 +9535,9 @@
 -8
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_160R (26a47cf5) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N26 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -9442,7 +9603,9 @@
 -140
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_161R (5978fd0a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N2 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -9508,7 +9671,9 @@
 -24
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_162R (363d4dae) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N20 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -9570,7 +9735,9 @@
 182
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_163R (b605e623) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N16 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -9640,7 +9807,9 @@
 -24
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_164R (35c6cd47) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N20 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -9718,7 +9887,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_165R (6aa12ccc) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -9792,7 +9963,9 @@
 159
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_166R (1d474203) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N10 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -9862,7 +10035,9 @@
 85
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_167R (b32e8251) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N8 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -9924,7 +10099,9 @@
 135
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_168R (3daa4dda) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N28 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -9986,7 +10163,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_169R (77b166e1) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N6 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -10060,7 +10239,9 @@
 124
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_170R (cb7877c7) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N24 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -10130,7 +10311,9 @@
 119
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_171R (5d13fcaa) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N20 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -10208,7 +10391,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_172R (ef673e90) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -10270,7 +10455,9 @@
 194
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_173R (d7f43883) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N24 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -10348,7 +10535,9 @@
 205
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_174R (d352ba17) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -10410,7 +10599,9 @@
 135
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_175R (15167bf1) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N28 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -10476,7 +10667,9 @@
 -54
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_176R (2056826b) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N12 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -10542,7 +10735,9 @@
 -90
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_177R (f623fcfc) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N20 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -10600,7 +10795,9 @@
 9
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_178R (03981c9b) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N16 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -10666,7 +10863,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_179R (363fabf2) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N24 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -10724,7 +10923,9 @@
 -8
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_180R (9c0baaeb) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N28 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -10810,7 +11011,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_181R (aa858c1e) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N24 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -10884,7 +11087,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_182R (6ac9214d) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N24 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -10950,7 +11155,9 @@
 -229
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_183R (39887c02) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N22 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -11024,7 +11231,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_184R (9222b9c4) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -11102,7 +11311,9 @@
 -4
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_185R (5ba13127) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -11164,7 +11375,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_186R (14126a75) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N12 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -11312,7 +11525,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_188R (8f54b4c3) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N20 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -11378,7 +11593,9 @@
 78
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_189R (d405c1dd) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N6 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -11448,7 +11665,9 @@
 -229
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_190R (cd6e18f3) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N28 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -11518,7 +11737,9 @@
 155
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_191R (50f13fa7) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N8 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -11592,7 +11813,9 @@
 205
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_192R (3b6ee9f9) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N28 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -11666,7 +11889,9 @@
 119
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_193R (316dd7ca) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N22 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -11736,7 +11961,9 @@
 -24
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_194R (068e6e60) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N20 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -11818,7 +12045,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_195R (df4610b0) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N28 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -11888,7 +12117,9 @@
 143
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_196R (34d23379) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N4 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -11954,7 +12185,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_197R (eb783e81) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N4 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -12024,7 +12257,9 @@
 143
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_198R (d3f5bfb2) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N4 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -12086,7 +12321,9 @@
 -70
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_199R (e40e45cd) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N4 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -12160,7 +12397,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_200R (4266fa2b) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N8 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -12234,7 +12473,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_201R (20bcadd0) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N6 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -12370,7 +12611,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_203R (07ffcf13) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N26 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -12514,7 +12757,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_205R (919aee32) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N8 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -12588,7 +12833,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_206R (27a5475e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -12650,7 +12897,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_207R (0fb48e19) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N14 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -12708,7 +12957,9 @@
 9
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_208R (a8694f7c) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N22 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -12774,7 +13025,9 @@
 -74
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_209R (8e1cfe28) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N28 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -12840,7 +13093,9 @@
 178
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_210R (aba05707) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N16 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -12926,7 +13181,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_211R (9cc638ec) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N18 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -12992,7 +13249,9 @@
 -58
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_212R (cb66b6fc) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N6 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -13066,7 +13325,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_213R (ab5dc0bc) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N12 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -13128,7 +13389,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_214R (2f341184) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N24 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -13186,7 +13449,9 @@
 9
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_215R (dc6c5088) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N18 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -13256,7 +13521,9 @@
 198
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_216R (5916f16b) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N24 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -13318,7 +13585,9 @@
 -13
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_217R (e9059998) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N24 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -13392,7 +13661,9 @@
 124
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_218R (379c1634) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N24 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -13462,7 +13733,9 @@
 205
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_219R (5b64257e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N28 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -13532,7 +13805,9 @@
 -229
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_220R (0f4d4879) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N18 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -13602,7 +13877,9 @@
 205
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_221R (2bb0ac78) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N30 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -13668,7 +13945,9 @@
 89
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_222R (b059499c) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N10 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -13738,7 +14017,9 @@
 73
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_223R (52d31207) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N4 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -13796,7 +14077,9 @@
 9
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_224R (da203002) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N20 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -13866,7 +14149,9 @@
 -24
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_225R (cae1b654) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N18 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -13944,7 +14229,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_226R (4ff54683) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N16 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -14018,7 +14305,9 @@
 159
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_227R (71071431) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N12 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -14084,7 +14373,9 @@
 78
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_228R (2add452f) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N6 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -14158,7 +14449,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_229R (e7b9f801) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N16 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -14220,7 +14513,9 @@
 159
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_230R (c6c0d031) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N10 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -14298,7 +14593,9 @@
 -64
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_231R (4b4cb485) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N14 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; row-phase code of rows [31]"
 },
 {
 "chain": [
@@ -14368,7 +14665,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_232R (c699560f) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N22 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -14430,7 +14729,9 @@
 -229
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_233R (1efb9b51) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N24 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -14504,7 +14805,9 @@
 124
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_234R (f7f8ab90) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N22 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -14570,7 +14873,9 @@
 -24
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_235R (13ac0e88) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N18 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -14644,7 +14949,9 @@
 94
 ]
 ],
-"validated": false
+"validated": false,
+"board": "FAIL 2026-12-08 cv38_236R (1ef0cf7d) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N14 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
 },
 {
 "chain": [
@@ -14710,7 +15017,9 @@
 -117
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_237R (bfb1a2c3) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N14 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -14784,7 +15093,9 @@
 -4
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_238R (4c28670e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N28 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -14846,7 +15157,9 @@
 164
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_239R (7eda1b52) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N14 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -14916,7 +15229,9 @@
 119
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_240R (e9b4837d) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N22 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 },
 {
 "chain": [
@@ -14982,7 +15297,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_241R (35079764) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -15114,7 +15431,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_243R (baff5675) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N8 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -15188,7 +15507,9 @@
 -8
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_244R (576e111a) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N26 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -15258,7 +15579,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_245R (14a08508) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N18 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -15332,7 +15655,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_246R (e8f19e2e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N24 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -15394,7 +15719,9 @@
 164
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_247R (0e2de59c) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N14 -> chain under test -> c (38,30) -> d -> proven I1 up links -> C11 pin reg; dest row 30; row-phase code of rows [30]"
 },
 {
 "chain": [
@@ -15460,7 +15787,9 @@
 -282
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_248R (fc780183) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N22 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; row-phase code of rows [29]"
 },
 {
 "chain": [
@@ -15534,6 +15863,8 @@
 205
 ]
 ],
-"validated": false
+"validated": true,
+"board": "PASS 2026-12-08 cv38_249R (685807b9) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N30 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
 }
 ]
