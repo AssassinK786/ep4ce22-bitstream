@@ -319,7 +319,7 @@ for b in list(_into):
         if mm[1] == "LE_BUFFER":
             break
     for e in COLV:
-        if e["x"] == x and e["phase"] in (None, y % 4) and e["chain"] == chain:
+        if e["x"] == x and e["phase"] in (None, y % 4) and e.get("row") in (None, y) and e["chain"] == chain:
             # a measured chain code owns its line's select bits: clear 1s that the LAB-relative li_joint rule
             # put for this line alone (2026-12-03, pnr_r4_39 board FAIL: li_joint "19|R4@-2,0_I5" -> (-19,19)=1,
             # learned elsewhere; Quartus at (39,31) uses (-18,18)(-17,19) and leaves (-19,19)=0)

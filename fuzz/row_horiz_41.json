@@ -1,0 +1,153 @@
+[
+{
+"chain": [
+[
+"LE_BUFFER",
+-1,
+0,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+18
+]
+],
+"x": 41,
+"xs": 40,
+"validated": true,
+"phase": null,
+"rows": [
+29,
+30,
+31,
+32
+],
+"bits": [
+[
+-19,
+15
+],
+[
+-17,
+14
+]
+],
+"method": "natiso-core-h",
+"board_data": "PASS 2026-12-09 hl41R (40580c42) row 32, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl41Z FAIL 3x (0 bytes)",
+"board": "PASS 2026-12-09 hl41R (40580c42) row 32, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl41Z FAIL 3x (0 bytes)",
+"note6k": "link proven in byte-stream ladder hl41R (hops 39:8,40:1,41:0,40:14,39:6,38:36, row 32); proven into columns 34/35/36/41 by the ladder + Z control (other line code in place of this hop's code)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-1,
+0,
+0
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+15
+]
+],
+"x": 41,
+"xs": 40,
+"validated": true,
+"phase": null,
+"rows": [
+29,
+30,
+31,
+32
+],
+"bits": [
+[
+-19,
+-1
+],
+[
+-17,
+-2
+]
+],
+"method": "natiso-core-h"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-1,
+0,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+20
+]
+],
+"x": 41,
+"xs": 40,
+"validated": true,
+"phase": null,
+"rows": [
+29,
+30,
+31,
+32
+],
+"bits": [
+[
+-19,
+23
+],
+[
+-17,
+23
+]
+],
+"method": "natiso-core-h"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+-1,
+0,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+17
+]
+],
+"x": 41,
+"xs": 40,
+"validated": true,
+"phase": null,
+"rows": [
+29,
+30,
+31,
+32
+],
+"bits": [
+[
+-19,
+7
+],
+[
+-17,
+6
+]
+],
+"method": "natiso-core-h"
+}
+]

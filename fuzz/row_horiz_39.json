@@ -264,7 +264,8 @@
   ],
   "method": "natiso-core-h",
   "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
-  "board": "PASS 2026-12-08 pnr_hopB4_open (be87d086), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32_40x32"
+  "board": "PASS 2026-12-08 pnr_hopB4_open (be87d086), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32_40x32",
+  "board_data": "PASS 2026-12-09 hl41R (40580c42) row 32, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl41Z FAIL 3x (0 bytes)"
  },
  {
   "chain": [
@@ -343,7 +344,8 @@
   ],
   "method": "natiso-core-h",
   "note6d": "2026-12-07: accept rerun (also with 2026-12-07 extra dest rows 24-27) still rejects on single-row residue bits shared by many chains ((-3,-2)/(-12,-2) row 31 10/48, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48; threshold 25%); core passes leave-one-out + guard; judged row-common design artefact, kept validated",
-  "board": "PASS 2026-12-08 pnr_hopA4_open (b7588191), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32"
+  "board": "PASS 2026-12-08 pnr_hopA4_open (b7588191), UART level mirror D11->C11 on the board, dest (39,32); 0/134 errors; tree L38x32_39x32",
+  "board_data": "PASS 2026-12-09 hl41R (40580c42) row 32, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl41Z FAIL 3x (0 bytes)"
  },
  {
   "chain": [

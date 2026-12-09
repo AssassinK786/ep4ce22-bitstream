@@ -58,7 +58,7 @@ for _f, _kind in _files:
             continue                       # bisection: only this chain (buffer,C4..,line indices)
         for _yd in range(1, 34):
             _ph = _e.get("board_phase", _e["phase"]) if PROVEN else _e["phase"]
-            if (_ph is not None and _yd % 4 != _ph) or (_e["x"], _yd) not in _LEGAL or (PROVEN and not 25 <= _yd <= 33):
+            if (_ph is not None and _yd % 4 != _ph) or _e.get("row", _yd) != _yd or (_e["x"], _yd) not in _LEGAL or (PROVEN and not 25 <= _yd <= 33):
                 continue
             _r = [[h[0], _e["x"] + h[1], _yd + h[2], h[3]] for h in _e["chain"]]
             if (_r[0][1], _r[0][2]) in _LEGAL:

@@ -72,7 +72,8 @@
    ]
   ],
   "method": "natiso-core-h",
-  "board": "PASS 2026-12-08 pnr_hopB4/B16/B28_open (39->40 I0 -> line 15 on every path), dest (40,32); tree L38x32_39x32_40x32"
+  "board": "PASS 2026-12-08 pnr_hopB4/B16/B28_open (39->40 I0 -> line 15 on every path), dest (40,32); tree L38x32_39x32_40x32",
+  "board_data": "PASS 2026-12-09 hl41R (40580c42) row 32, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl41Z FAIL 3x (0 bytes)"
  },
  {
   "chain": [
@@ -554,6 +555,7 @@
    ]
   ],
   "method": "natiso-core-h",
-  "board": "PASS 2026-12-04 pnr_hz40_open, dest (40,31) (column-40 artefact rule); tree clock_tree_L41x32_41x31_40x31_39x31_38x31.json"
+  "board": "PASS 2026-12-04 pnr_hz40_open, dest (40,31) (column-40 artefact rule); tree clock_tree_L41x32_41x31_40x31_39x31_38x31.json",
+  "board_data": "PASS 2026-12-09 hl41R (40580c42) row 32, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl41Z FAIL 3x (0 bytes)"
  }
 ]

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""apply board results: update_json.py jobs.txt board.log [more pairs...]; writes col_vert_38.json to fuzz/, work/cv38_bak/, work/bak6j/fuzz/.
+"""apply board results: update_json.py jobs.txt board.log [more pairs...]; writes col_vert_38.json to fuzz/, work/cv38_bak/, work/bak6k/fuzz/.
 PASS (3x rc0, 518 bytes, 0 mismatched blocks) -> validated True + board PASS + note6j; FAIL -> stays unvalidated with board FAIL note."""
 import json, sys, os, re
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-P = ["work/cv38_bak/col_vert_38.json", "fuzz/col_vert_38.json", "work/bak6j/fuzz/col_vert_38.json"]
+P = ["work/cv38_bak/col_vert_38.json", "fuzz/col_vert_38.json", "work/bak6k/fuzz/col_vert_38.json"]
 d = json.load(open(P[0]))
 args = sys.argv[1:]; npass = nfail = 0; zres = {}
 for jobs, log in zip(args[::2], args[1::2]):

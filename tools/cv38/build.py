@@ -4,7 +4,8 @@ usage: tools/cv38/build.py NAME IDX R|Z ROW   (dest c = (38,ROW); source b = (38
 D11 pin -> proven I30 down links (regs N30, rows 32..S+1; S=33: N0 up link from (38,32)) -> b (38,S) slot of the entry's buffer
 -> chain under test -> c (38,ROW) (free slot) -> d (38,ROW) N0 (ROW=33: N30) -> proven I1 up links (regs N0) -> t C11 pin reg (38,32).
 Entry temporarily validated, same-triple entries of all columns masked, pristine fuzz copies restored after the build."""
-import json, sys, os, subprocess, shutil
+import json, sys, os, subprocess, shutil, signal
+signal.signal(signal.SIGTERM, lambda *a: sys.exit(1))      # 6l: SIGTERM must still run the finally (fuzz restore)
 R0 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R0)
 os.makedirs("work/pnr", exist_ok=True)
 name, idx, var, row = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
@@ -17,8 +18,9 @@ d = json.load(open(BK)); e = d[idx]
 dy = e["chain"][0][2]; buf = e["chain"][0][3]; k = buf if buf % 2 == 0 else buf - 1
 S = row + dy
 assert e["phase"] is None or row % 4 == e["phase"], (row, e["phase"])
-assert row in e["rows"] and 24 <= row <= 33 and 24 <= S <= 33, (row, S, e["rows"])
+assert (row in e["rows"] or os.environ.get("CV_BITS")) and 24 <= row <= 33 and 24 <= S <= 33, (row, S, e["rows"])
 e["validated"] = True; e.pop("suspect", None)
+if os.environ.get("CV_BITS"): e["bits"] = json.loads(os.environ["CV_BITS"])   # 6l: bit variants (corrected / per-row codes)
 if var == "Z": e["bits"] = []
 regs, pl, lines = [], [], []
 prev = "rx"

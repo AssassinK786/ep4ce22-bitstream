@@ -415,7 +415,8 @@
 ]
 ],
 "method": "natiso-core-h",
-"board": "PASS 2026-11-30 pnr_hzB_open (38,31)->(37,31)"
+"board": "PASS 2026-11-30 pnr_hzB_open (38,31)->(37,31)",
+"board_data": "PASS 2026-12-09 hl36R (6e05ed29) row 31, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl36Z FAIL 3x (0 bytes)"
 },
 {
 "chain": [
@@ -567,7 +568,8 @@
 ]
 ],
 "method": "natiso-core-h",
-"board": "PASS 2026-12-03 pnr_hz37_open, dest (37,31); tree clock_tree_L36x32_36x31_37x31_38x31.json"
+"board": "PASS 2026-12-03 pnr_hz37_open, dest (37,31); tree clock_tree_L36x32_36x31_37x31_38x31.json",
+"board_data": "PASS 2026-12-09 hl36R (6e05ed29) row 31, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl36Z FAIL 3x (0 bytes)"
 },
 {
 "chain": [
@@ -665,7 +667,8 @@
 ]
 ],
 "method": "natiso-core-h-phase",
-"board": "PASS 2026-12-04 pnr_r4f37_open, dest (37,31); tree clock_tree_L34x32_34x31_37x31_38x31.json"
+"board": "PASS 2026-12-04 pnr_r4f37_open, dest (37,31); tree clock_tree_L34x32_34x31_37x31_38x31.json",
+"board_data": "PASS 2026-12-09 hl34R (0872c61f) row 31, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl34Z FAIL 3x (0 bytes)"
 },
 {
 "chain": [
@@ -711,7 +714,9 @@
 ],
 "method": "natiso-core-h-phase",
 "board": "PASS 2026-12-08 rh37_17R (99125e00), 3x518 bytes UART gate test, 0 mismatched blocks; dest (37,29)",
-"note6i": "local toggling source s<=~s in (34,29) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 29 (phase 1); former flag: one line-select bit. tools/rh/"
+"note6i": "local toggling source s<=~s in (34,29) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 29 (phase 1); former flag: one line-select bit. tools/rh/",
+"board_data": "PASS 2026-12-09 hk37_17R (e41f03ee) row 29, 3x518 bytes byte stream D11 -> ladder -> source LAB (34,29) -> this hop -> (37,29) -> C11",
+"note6k": "6k: byte-stream through the hop: path (file:idx) 37:10,36:0,35:0,34:0,37:17,38:45, source reg at the hop's buffer slot, into-column hops board-proven by hl* ladders"
 },
 {
 "chain": [
@@ -758,7 +763,9 @@
 ],
 "method": "natiso-core-h-phase",
 "board": "PASS 2026-12-08 rh37_18R (3a48e513), 3x518 bytes UART gate test, 0 mismatched blocks; dest (37,30)",
-"note6i": "local toggling source s<=~s in (34,30) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 30 (phase 2); former flag: one line-select bit. tools/rh/"
+"note6i": "local toggling source s<=~s in (34,30) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 30 (phase 2); former flag: one line-select bit. tools/rh/",
+"board_data": "PASS 2026-12-09 hk37_18R (1f9adc1c) row 30, 3x518 bytes byte stream D11 -> ladder -> source LAB (34,30) -> this hop -> (37,30) -> C11",
+"note6k": "6k: byte-stream through the hop: path (file:idx) 37:10,36:0,35:0,34:0,37:18,38:45, source reg at the hop's buffer slot, into-column hops board-proven by hl* ladders"
 },
 {
 "chain": [
@@ -804,7 +811,9 @@
 ],
 "method": "natiso-core-h-phase",
 "board": "PASS 2026-12-08 rh37_19R (2fca21e3), 3x518 bytes UART gate test, 0 mismatched blocks; dest (37,29)",
-"note6i": "local toggling source s<=~s in (41,29) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 29 (phase 1); former flag: one line-select bit. tools/rh/"
+"note6i": "local toggling source s<=~s in (41,29) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 29 (phase 1); former flag: one line-select bit. tools/rh/",
+"board_data": "PASS 2026-12-09 hk37_19R (352465ab) row 29, 3x518 bytes byte stream D11 -> ladder -> source LAB (41,29) -> this hop -> (37,29) -> C11",
+"note6k": "6k: byte-stream through the hop: path (file:idx) 39:8,40:1,41:0,37:19,38:45, source reg at the hop's buffer slot, into-column hops board-proven by hl* ladders"
 },
 {
 "chain": [
@@ -851,7 +860,9 @@
 ],
 "method": "natiso-core-h-phase",
 "board": "PASS 2026-12-08 rh37_20R (6d688f9b), 3x518 bytes UART gate test, 0 mismatched blocks; dest (37,31)",
-"note6i": "local toggling source s<=~s in (41,31) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 31 (phase 3); former flag: one line-select bit. tools/rh/"
+"note6i": "local toggling source s<=~s in (41,31) at the entry's buffer slot -> hop -> c/rp/xr = c^rp (1 while the hop carries the 25 MHz toggle) gates the D11->C11 mirror (t = p | ~xr); return via proven 37->38 I12 (x=37) / direct (x=38) + I1 up links; Z control (hop bits omitted) FAILs 3x (0 bytes). Row 31 (phase 3); former flag: one line-select bit. tools/rh/",
+"board_data": "PASS 2026-12-09 hk37_20R (500f7960) row 31, 3x518 bytes byte stream D11 -> ladder -> source LAB (41,31) -> this hop -> (37,31) -> C11",
+"note6k": "6k: byte-stream through the hop: path (file:idx) 39:8,40:1,41:0,37:20,38:45, source reg at the hop's buffer slot, into-column hops board-proven by hl* ladders"
 },
 {
 "chain": [

@@ -839,8 +839,7 @@
 "x": 38,
 "phase": 3,
 "rows": [
-27,
-31
+27
 ],
 "bits": [
 [
@@ -864,7 +863,15 @@
 "method": "natiso-core-parity",
 "suspect": "dest select is not 2 bits (row-parity bit dropped?)",
 "board": "FAIL 2026-12-08 cv38_17R (666cf7a0) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N0 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N0 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31
+],
+"status6k": "FAIL: FAIL at 31; row 27 not buildable (source slot N0 at row 29 collides with the I1 up-link register of the return path; simcheck 10007 mismatches), not board-tested",
+"note6k": "FAIL at 31; row 27 not buildable (source slot N0 at row 29 collides with the I1 up-link register of the return path; simcheck 10007 mismatches), not board-tested",
+"row": 27,
+"note6l": "6l: row-27 code (same core as 25/56), not buildable/untested at row 27"
 },
 {
 "chain": [
@@ -1235,8 +1242,7 @@
 "x": 38,
 "phase": 3,
 "rows": [
-27,
-31
+27
 ],
 "bits": [
 [
@@ -1256,11 +1262,19 @@
 -140
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-parity",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
 "board": "PARTIAL 2026-12-08: PASS at dest row 27 (cv38_25R27 a74276e2) 3x518 bytes, 0 mismatched blocks; FAIL at dest row 31 (earlier: 2026-12-08 cv38_25R (5c10facd) rc1(received 0 mismatched-blocks 1). Entry stays unvalidated",
-"note6j": "6j: byte-stream D11 -> proven I30/I1 links -> source b (38,29) -> chain -> c (38,27) -> d -> I1 up links -> C11; row 27 PASS, row 31 FAIL (phase-3 rows [27,31]; row-parity bit dropped in the entry), not validated"
+"note6j": "6j: byte-stream D11 -> proven I30/I1 links -> source b (38,29) -> chain -> c (38,27) -> d -> I1 up links -> C11; row 27 PASS, row 31 FAIL (phase-3 rows [27,31]; row-parity bit dropped in the entry), not validated",
+"rows_pass": [
+27
+],
+"rows_fail": [
+31
+],
+"status6k": "PARTIAL: PASS at row 27, FAIL at row 31 (code good at only one of the two measured rows)",
+"row": 27,
+"note6l": "6l: the 4-bit core is the row-27 code (PASS cv38_25R27); row 31 has its own entry"
 },
 {
 "chain": [
@@ -2724,8 +2738,7 @@
 "x": 38,
 "phase": 3,
 "rows": [
-27,
-31
+27
 ],
 "bits": [
 [
@@ -2745,11 +2758,19 @@
 -140
 ]
 ],
-"validated": false,
+"validated": true,
 "method": "natiso-core-parity",
-"suspect": "dest select is not 2 bits (row-parity bit dropped?)",
 "board": "PARTIAL 2026-12-08: PASS at dest row 27 (cv38_56R27 824f0997) 3x518 bytes, 0 mismatched blocks; FAIL at dest row 31 (earlier: 2026-12-08 cv38_56R (2b84d9e3) rc1(received 0 mismatched-blocks 1). Entry stays unvalidated",
-"note6j": "6j: byte-stream D11 -> proven I30/I1 links -> source b (38,29) -> chain -> c (38,27) -> d -> I1 up links -> C11; row 27 PASS, row 31 FAIL (phase-3 rows [27,31]; row-parity bit dropped in the entry), not validated"
+"note6j": "6j: byte-stream D11 -> proven I30/I1 links -> source b (38,29) -> chain -> c (38,27) -> d -> I1 up links -> C11; row 27 PASS, row 31 FAIL (phase-3 rows [27,31]; row-parity bit dropped in the entry), not validated",
+"rows_pass": [
+27
+],
+"rows_fail": [
+31
+],
+"status6k": "PARTIAL: PASS at row 27, FAIL at row 31 (code good at only one of the two measured rows)",
+"row": 27,
+"note6l": "6l: the 4-bit core is the row-27 code (PASS cv38_56R27); row 31 has its own entry"
 },
 {
 "chain": [
@@ -4019,6 +4040,37 @@
 ],
 "bits": [
 [
+13,
+9
+],
+[
+14,
+8
+],
+[
+15,
+29
+],
+[
+19,
+129
+],
+[
+21,
+128
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_80E28 (c38c5477) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N26 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+28
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"hypothesis6k": "bit decode: sibling 142 (same C4 10 / LI 7 / phase 0, row 28) has (19,128),(21,128) and no (19,-282),(22,-282),(0,-360) extras; this entry has (19,129)+(19,-282),(22,-282),(0,-360),(13,-368): extra bits from a different run, (19,129) probably off by one (128)",
+"bits_before6l": [
+[
 0,
 -360
 ],
@@ -4059,9 +4111,9 @@
 -282
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_80R (10b43232) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,27) slot N26 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_80R (10b43232) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 28,
+"note6l": "6l: row-specific code (core of the natiso code, extras dropped) at dest row 28; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -4591,7 +4643,13 @@
 ],
 "validated": false,
 "board": "FAIL 2026-12-08 cv38_87R (1d1d6618) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+29
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"status6l": "FAIL: raw row-29 code and entry code fail, c slots 14/6/20 all fail; chain not forcible at row 25 (Quartus refuses)"
 },
 {
 "chain": [
@@ -4891,7 +4949,13 @@
 ],
 "validated": false,
 "board": "FAIL 2026-12-08 cv38_91R (c0318e36) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+29
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"status6l": "FAIL: raw row-29 code and entry code fail, c slots 14/6/20 all fail; chain not forcible at row 25"
 },
 {
 "chain": [
@@ -5299,6 +5363,52 @@
 -2
 ],
 [
+15,
+45
+],
+[
+19,
+-282
+],
+[
+19,
+-127
+],
+[
+21,
+-128
+],
+[
+22,
+-282
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_97Q28 (2a2e879e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N8 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+28
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"bits_before6l": [
+[
+-19,
+59
+],
+[
+-17,
+58
+],
+[
+-12,
+-2
+],
+[
+-3,
+-2
+],
+[
 -1,
 -360
 ],
@@ -5335,9 +5445,9 @@
 -282
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_97R (4889db30) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N8 -> chain under test -> c (38,28) -> d -> proven I1 up links -> C11 pin reg; dest row 28; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_97R (4889db30) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 28,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 28; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -6318,7 +6428,15 @@
 "validated": false,
 "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
 "board": "FAIL 2026-12-08 cv38_111R (c6ddd26c) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) ; also FAIL at row 27 (cv38_111R27 27d027f5)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated; retried at row 27: FAIL (rc1, 0 bytes) -> stays unvalidated"
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated; retried at row 27: FAIL (rc1, 0 bytes) -> stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+29,
+27
+],
+"status6k": "FAIL: FAIL at both measured rows testable in 24..33 (29, 27)",
+"note6k": "FAIL at both measured rows testable in 24..33 (29, 27)",
+"status6l": "FAIL: unchanged"
 },
 {
 "chain": [
@@ -6416,7 +6534,16 @@
 "validated": false,
 "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
 "board": "FAIL 2026-12-08 cv38_113R (3ca10b75) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+29,
+27,
+25
+],
+"status6k": "FAIL: FAIL at 29, 27, 25 (rows 15..29 measured; 23 and below are outside the tested 24..33 window); empty core (0 bits): Z control = R rbf (same sha aa1e6914), so nothing can differ from the negative control: the core bits are simply missing",
+"note6k": "FAIL at 29, 27, 25 (rows 15..29 measured; 23 and below are outside the tested 24..33 window); empty core (0 bits): Z control = R rbf (same sha aa1e6914), so nothing can differ from the negative control: the core bits are simply missing",
+"status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)"
 },
 {
 "chain": [
@@ -10988,6 +11115,64 @@
 ],
 [
 13,
+67
+],
+[
+15,
+67
+],
+[
+19,
+-63
+],
+[
+22,
+-64
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_181Q31 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N24 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"bits_before6l": [
+[
+-16,
+-84
+],
+[
+-16,
+10
+],
+[
+-16,
+53
+],
+[
+-15,
+-83
+],
+[
+-15,
+52
+],
+[
+-14,
+11
+],
+[
+-11,
+-2
+],
+[
+-3,
+-1
+],
+[
+13,
 -159
 ],
 [
@@ -11011,9 +11196,9 @@
 -64
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_181R (aa858c1e) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N24 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_181R (aa858c1e) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -11486,6 +11671,64 @@
 ],
 [
 13,
+44
+],
+[
+13,
+67
+],
+[
+15,
+44
+],
+[
+15,
+67
+],
+[
+19,
+-93
+],
+[
+19,
+-63
+],
+[
+22,
+-94
+],
+[
+22,
+-64
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_188Q31 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N20 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"bits_before6l": [
+[
+-16,
+53
+],
+[
+-15,
+52
+],
+[
+-12,
+-2
+],
+[
+-3,
+-2
+],
+[
+13,
 -159
 ],
 [
@@ -11525,9 +11768,9 @@
 -64
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_188R (8f54b4c3) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N20 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_188R (8f54b4c3) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -12259,7 +12502,14 @@
 ],
 "validated": false,
 "board": "FAIL 2026-12-08 cv38_198R (d3f5bfb2) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N4 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,29) slot N4 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31,
+27
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"status6l": "FAIL: entry, raw row-31, core-only, +(15,9) at row 31 and raw row-27 code all fail"
 },
 {
 "chain": [
@@ -12899,7 +13149,16 @@
 ],
 "validated": false,
 "board": "FAIL 2026-12-08 cv38_207R (0fb48e19) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N14 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N14 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+29,
+25
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"hypothesis6k": "bit decode: sibling 186 (same C4 16 / LI 8 / phase 1, source slot 12 vs 14) has (19,-118),(21,-117); this entry has (19,-117),(21,-117): the (19,.) bit looks off by one (probably (19,-118) belongs; compare 6k note)",
+"status6l": "FAIL: entry, corrected (19,-118), raw row-29 (c slots 14/6/20) and raw row-25 code all fail",
+"note6l": "6l: (19,-117) is what Quartus emits at rows 25 and 29 (slot 14); the sibling-bit hypothesis is refuted on the board"
 },
 {
 "chain": [
@@ -13142,6 +13401,64 @@
 ],
 [
 13,
+44
+],
+[
+13,
+67
+],
+[
+15,
+44
+],
+[
+15,
+67
+],
+[
+19,
+-94
+],
+[
+19,
+-63
+],
+[
+21,
+-94
+],
+[
+22,
+-64
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_211Q31 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N18 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"bits_before6l": [
+[
+-16,
+53
+],
+[
+-15,
+52
+],
+[
+-11,
+-2
+],
+[
+-3,
+-1
+],
+[
+13,
 -159
 ],
 [
@@ -13181,9 +13498,9 @@
 -64
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_211R (9cc638ec) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N18 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_211R (9cc638ec) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -13497,6 +13814,45 @@
 -1
 ],
 [
+15,
+49
+],
+[
+19,
+198
+],
+[
+21,
+198
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_216Q32 (4a85df78) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N24 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+32
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"hypothesis6k": "bit decode: sibling 89 (same C4 10 / LI 11 / phase 0, source slot 27 vs 25) has (19,199),(21,198); this entry has (19,198),(21,198): (19,.) bit looks off by one (probably (19,199))",
+"bits_before6l": [
+[
+-19,
+67
+],
+[
+-17,
+66
+],
+[
+-6,
+-1
+],
+[
+-2,
+-1
+],
+[
 0,
 -80
 ],
@@ -13521,9 +13877,9 @@
 198
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_216R (5916f16b) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N24 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_216R (5916f16b) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 32,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 32; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -14345,6 +14701,40 @@
 44
 ],
 [
+13,
+40
+],
+[
+14,
+41
+],
+[
+19,
+79
+],
+[
+21,
+78
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_228Q31 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N6 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"bits_before6l": [
+[
+-16,
+45
+],
+[
+-15,
+44
+],
+[
 0,
 -150
 ],
@@ -14373,9 +14763,9 @@
 78
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_228R (2add452f) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N6 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_228R (2add452f) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -14421,6 +14811,44 @@
 -1
 ],
 [
+15,
+29
+],
+[
+19,
+112
+],
+[
+21,
+112
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_229Q29 (c2db8b7e) 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N16 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+29
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"bits_before6l": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
 0,
 -290
 ],
@@ -14449,9 +14877,9 @@
 -282
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_229R (e7b9f801) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,28) slot N16 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_229R (e7b9f801) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 29,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 29; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -14777,6 +15205,49 @@
 -1
 ],
 [
+13,
+45
+],
+[
+14,
+44
+],
+[
+19,
+124
+],
+[
+21,
+124
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_234Q31 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N22 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"hypothesis6k": "bit decode: sibling 218 (same C4 9 / LI 10 / phase 3, source slot 24 vs 22) has (19,125),(21,124); this entry has (19,124),(21,124): (19,.) bit looks off by one (probably (19,125))",
+"bits_before6l": [
+[
+-16,
+45
+],
+[
+-15,
+44
+],
+[
+-12,
+-1
+],
+[
+-3,
+-1
+],
+[
 0,
 -150
 ],
@@ -14805,9 +15276,9 @@
 124
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_234R (f7f8ab90) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N22 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_234R (f7f8ab90) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -14921,6 +15392,48 @@
 -1
 ],
 [
+13,
+25
+],
+[
+14,
+25
+],
+[
+19,
+94
+],
+[
+21,
+94
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_236Q31 3x518 bytes, 0 mismatched blocks",
+"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N14 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
+"rows_pass": [],
+"rows_fail": [
+31
+],
+"status6k": "FAIL: single measured row: no other row to retest",
+"bits_before6l": [
+[
+-16,
+45
+],
+[
+-15,
+44
+],
+[
+-12,
+-1
+],
+[
+-3,
+-1
+],
+[
 0,
 -150
 ],
@@ -14949,9 +15462,9 @@
 94
 ]
 ],
-"validated": false,
-"board": "FAIL 2026-12-08 cv38_236R (1ef0cf7d) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-"note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N14 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated"
+"board_6j": "FAIL 2026-12-08 cv38_236R (1ef0cf7d) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31; the 6j code (extra/merged bits) failed"
 },
 {
 "chain": [
@@ -15866,5 +16379,629 @@
 "validated": true,
 "board": "PASS 2026-12-08 cv38_249R (685807b9) 3x518 bytes, 0 mismatched blocks",
 "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,30) slot N30 -> chain under test -> c (38,32) -> d -> proven I1 up links -> C11 pin reg; dest row 32; row-phase code of rows [32]"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+27
+],
+[
+"C4",
+0,
+0,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 38,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+13,
+9
+],
+[
+14,
+8
+],
+[
+15,
+29
+],
+[
+19,
+129
+],
+[
+21,
+128
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_80F32 (3b9a062f) 3x518 bytes, 0 mismatched blocks",
+"row": 32,
+"note6l": "6l: row-specific code (Quartus forced_iso 6l) at dest row 32"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+24
+],
+[
+"C4",
+-1,
+-2,
+21
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+31
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+27
+],
+"bits": [
+[
+-16,
+-84
+],
+[
+-16,
+10
+],
+[
+-16,
+44
+],
+[
+-15,
+-83
+],
+[
+-14,
+11
+],
+[
+-13,
+44
+],
+[
+-12,
+-1
+],
+[
+-3,
+-1
+],
+[
+19,
+-282
+],
+[
+22,
+-282
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_181Q27 3x518 bytes, 0 mismatched blocks",
+"row": 27,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 27"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+21
+],
+[
+"C4",
+0,
+-2,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+27
+],
+"bits": [
+[
+-16,
+44
+],
+[
+-13,
+44
+],
+[
+-12,
+-2
+],
+[
+-3,
+-2
+],
+[
+13,
+44
+],
+[
+15,
+44
+],
+[
+19,
+-282
+],
+[
+19,
+-93
+],
+[
+22,
+-282
+],
+[
+22,
+-94
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_188Q27 3x518 bytes, 0 mismatched blocks",
+"row": 27,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 27"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+19
+],
+[
+"C4",
+0,
+-2,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+27
+],
+"bits": [
+[
+-16,
+44
+],
+[
+-13,
+44
+],
+[
+-12,
+-1
+],
+[
+-3,
+-1
+],
+[
+13,
+44
+],
+[
+15,
+44
+],
+[
+19,
+-282
+],
+[
+19,
+-94
+],
+[
+21,
+-94
+],
+[
+22,
+-282
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_211Q27 3x518 bytes, 0 mismatched blocks",
+"row": 27,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 27"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+25
+],
+[
+"C4",
+0,
+-1,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 38,
+"phase": 0,
+"rows": [
+28
+],
+"bits": [
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+14,
+8
+],
+[
+15,
+49
+],
+[
+19,
+-282
+],
+[
+19,
+198
+],
+[
+21,
+198
+],
+[
+22,
+-282
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_216Q28 (9193a6ae) 3x518 bytes, 0 mismatched blocks",
+"row": 28,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 28"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+17
+],
+[
+"C4",
+0,
+0,
+7
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+33
+],
+"bits": [
+[
+-16,
+10
+],
+[
+-15,
+11
+],
+[
+15,
+29
+],
+[
+19,
+112
+],
+[
+21,
+112
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv38_229Q33 (f1b0a9f2) 3x518 bytes, 0 mismatched blocks",
+"row": 33,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 33"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+2
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-16,
+53
+],
+[
+-15,
+52
+],
+[
+-11,
+-2
+],
+[
+-3,
+-1
+],
+[
+13,
+67
+],
+[
+15,
+45
+],
+[
+15,
+67
+],
+[
+19,
+-140
+],
+[
+19,
+-63
+],
+[
+22,
+-140
+],
+[
+22,
+-64
+]
+],
+"validated": true,
+"method": "natiso-core-parity",
+"board": "PASS 2026-12-09 cv38_25Q31 3x518 bytes, 0 mismatched blocks",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+4
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-16,
+53
+],
+[
+-15,
+52
+],
+[
+-11,
+-2
+],
+[
+-3,
+-1
+],
+[
+13,
+67
+],
+[
+15,
+45
+],
+[
+15,
+67
+],
+[
+19,
+-139
+],
+[
+19,
+-63
+],
+[
+21,
+-140
+],
+[
+22,
+-64
+]
+],
+"validated": true,
+"method": "natiso-core-parity",
+"board": "PASS 2026-12-09 cv38_56Q31 3x518 bytes, 0 mismatched blocks",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+0
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-16,
+53
+],
+[
+-15,
+52
+],
+[
+-11,
+-2
+],
+[
+-3,
+-1
+],
+[
+13,
+67
+],
+[
+15,
+45
+],
+[
+15,
+67
+],
+[
+19,
+-140
+],
+[
+19,
+-63
+],
+[
+21,
+-140
+],
+[
+22,
+-64
+]
+],
+"validated": true,
+"method": "natiso-core-parity",
+"board": "PASS 2026-12-09 cv38_17Q31 (bc0d8601) 3x518 bytes, 0 mismatched blocks",
+"row": 31,
+"note6l": "6l: row-specific code (natiso code of that row) at dest row 31"
 }
 ]
