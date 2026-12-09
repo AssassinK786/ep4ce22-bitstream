@@ -88,7 +88,7 @@ class RoutingModel:
         for e in self.WIRES:
             if e["chain"] == chain:
                 return {self.pos(x, y, df, db): v for df, db, v in e["bits"]}
-        for e in self.COLV:                        # column vertical chains (tools/col_vert.py), by row phase
+        for e in sorted(self.COLV, key=lambda e: e.get("row") is None):   # column vertical chains (tools/col_vert.py), by row phase; row-specific entries first (6m)
             if e["x"] == x and e["phase"] in (None, y % 4) and e.get("row") in (None, y) and e["chain"] == chain:
                 return {self.pos(x, y, df, db): 1 for df, db in e["bits"]}
         return None

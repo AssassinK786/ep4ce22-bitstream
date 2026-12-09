@@ -6379,8 +6379,24 @@
 "x": 38,
 "bits": [
 [
+13,
+40
+],
+[
+14,
+40
+],
+[
 14,
 49
+],
+[
+19,
+135
+],
+[
+21,
+135
 ]
 ],
 "rows": [
@@ -6389,7 +6405,16 @@
 26,
 30
 ],
-"validated": true
+"validated": true,
+"board": "PASS 2026-12-09 cv38_110C30 (151def5b) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: old code (14,49) alone FAILED at dest row 30 (cv38_110R30); code = entry 270 bits (core + (19,135)(21,135) + (13,40)(14,40)) PASS at rows 26 (cv38_270C26) and 30 (cv38_110C30); rows 10/14 not board-tested",
+"bits_before6m": [
+[
+14,
+49
+]
+],
+"board_fail6m": "FAIL 2026-12-09 cv38_110R30 (2354ca2f) rc1 3x (0 bytes), source 29, dest 30"
 },
 {
 "chain": [
@@ -17003,5 +17028,1417 @@
 "board": "PASS 2026-12-09 cv38_17Q31 (bc0d8601) 3x518 bytes, 0 mismatched blocks",
 "row": 31,
 "note6l": "6l: row-specific code (natiso code of that row) at dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+4
+],
+[
+"C4",
+0,
+-1,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+0,
+-290
+],
+[
+15,
+-300
+],
+[
+15,
+4
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+143
+],
+[
+21,
+143
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 122); row-25 entry untested",
+"src6m": 122,
+"board": "PASS 2026-12-09 cv38_259R25 (68ba31c9) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+23
+],
+[
+"C4",
+0,
+-1,
+9
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+15,
+-300
+],
+[
+15,
+45
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+194
+],
+[
+21,
+194
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 157); row-25 entry untested",
+"src6m": 157,
+"board": "PASS 2026-12-09 cv38_260R25 (5ff6952d) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+14
+],
+[
+"C4",
+0,
+-1,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+15,
+-300
+],
+[
+15,
+21
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+164
+],
+[
+21,
+164
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 159); row-25 entry untested",
+"src6m": 159,
+"board": "PASS 2026-12-09 cv38_261R25 (9f9b1d4f) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after; first run 1 of 3 streams had 2 mismatched blocks (usbip flake), 6 further streams PASS"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+31
+],
+[
+"C4",
+0,
+-1,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+13,
+28
+],
+[
+14,
+29
+],
+[
+15,
+-300
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+205
+],
+[
+21,
+205
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 165); row-25 entry untested",
+"src6m": 165,
+"board": "PASS 2026-12-09 cv38_262R25 (3e8ce799) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+10
+],
+[
+"C4",
+0,
+-1,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+6
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+15,
+-300
+],
+[
+15,
+25
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+158
+],
+[
+22,
+-282
+],
+[
+22,
+79
+],
+[
+22,
+159
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 166); row-25 entry untested",
+"src6m": 166,
+"board": "PASS 2026-12-09 cv38_263R25 (9322c109) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+29
+],
+[
+"C4",
+0,
+-1,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+13,
+28
+],
+[
+14,
+29
+],
+[
+15,
+-300
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+205
+],
+[
+22,
+-282
+],
+[
+22,
+79
+],
+[
+22,
+205
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 174); row-25 entry untested",
+"src6m": 174,
+"board": "PASS 2026-12-09 cv38_264R25 (4de4df63) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+27
+],
+[
+"C4",
+0,
+-1,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+0
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+15,
+-300
+],
+[
+15,
+1
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+199
+],
+[
+21,
+198
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 184); row-25 entry untested",
+"src6m": 184,
+"board": "PASS 2026-12-09 cv38_265R25 (12ca648b) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+8
+],
+[
+"C4",
+0,
+-1,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+13,
+16
+],
+[
+14,
+16
+],
+[
+15,
+-300
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+155
+],
+[
+21,
+155
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 205); row-25 entry untested",
+"src6m": 205,
+"board": "PASS 2026-12-09 cv38_266R25 (fce24536) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+12
+],
+[
+"C4",
+0,
+-1,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+6
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+15,
+-300
+],
+[
+15,
+25
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+159
+],
+[
+21,
+159
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 213); row-25 entry untested",
+"src6m": 213,
+"board": "PASS 2026-12-09 cv38_267R25 (e6789932) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+17
+],
+[
+"C4",
+0,
+-1,
+6
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+6
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+13,
+25
+],
+[
+15,
+-300
+],
+[
+15,
+24
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+179
+],
+[
+21,
+178
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 226); row-25 entry untested",
+"src6m": 226,
+"board": "PASS 2026-12-09 cv38_268R25 (b4ded5be) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+25
+],
+[
+"C4",
+0,
+-1,
+9
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 38,
+"phase": 1,
+"rows": [
+25
+],
+"bits": [
+[
+-19,
+6
+],
+[
+-17,
+7
+],
+[
+-10,
+-2
+],
+[
+-2,
+-1
+],
+[
+0,
+-290
+],
+[
+15,
+-300
+],
+[
+15,
+45
+],
+[
+19,
+-282
+],
+[
+19,
+78
+],
+[
+19,
+195
+],
+[
+21,
+194
+],
+[
+22,
+-282
+],
+[
+22,
+79
+]
+],
+"validated": true,
+"row": 25,
+"note6m": "6m step A: raw natiso data at row 25 (all slots) has the extra bits (19,78)(22,79) over the core; core board-PASS at row 29 only (entry 246); row-25 entry untested",
+"src6m": 246,
+"board": "PASS 2026-12-09 cv38_269R25 (0091e9c9) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-25 entry (core + (19,78)(22,79)), source row 23, dest row 25, 10-LAB tree, c slot 14; Z control cv38_259Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+31
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"phase": 2,
+"x": 38,
+"bits": [
+[
+13,
+40
+],
+[
+14,
+40
+],
+[
+14,
+49
+],
+[
+19,
+135
+],
+[
+21,
+135
+]
+],
+"rows": [
+26
+],
+"validated": true,
+"row": 26,
+"note6m": "6m step A: raw natiso data rows 26 and 30 all slots have (19,135)(21,135) over the stored bits; untested",
+"src6m": 110,
+"bits_before6m": [
+[
+14,
+49
+],
+[
+19,
+135
+],
+[
+21,
+135
+]
+],
+"board": "PASS 2026-12-09 cv38_270C26 (224e4c9a) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row 26 (source 25, dest 26): the first entry (core (14,49) + (19,135)(21,135)) FAILED 3x (cv38_270R26), (14,49) alone FAILED (270A26), (13,40)(14,40)(14,49) FAILED (270B26); core + (19,135)(21,135) + (13,40)(14,40) PASSES; Z control cv38_270Z26 FAIL 3x (0 bytes)",
+"board_fail6m": "270R26 (1ed78450), 270A26 (bb6a0818), 270B26 (b769fac4): 3x FAIL (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+4,
+30
+],
+[
+"C4",
+-1,
+0,
+23
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+29
+]
+],
+"phase": 1,
+"x": 38,
+"bits": [
+[
+-18,
+67
+],
+[
+-17,
+67
+],
+[
+-16,
+-214
+],
+[
+-15,
+-214
+],
+[
+-5,
+-2
+],
+[
+-3,
+-2
+],
+[
+13,
+5
+],
+[
+15,
+5
+],
+[
+19,
+-203
+],
+[
+22,
+-204
+]
+],
+"rows": [
+29
+],
+"validated": true,
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
+"row": 29,
+"method": "forced_iso",
+"board": "PASS 2026-12-09 cv38_113F29 (c13795a1) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:29) of entry 113 at dest row 29; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 113 stays FAIL",
+"src6m": 113
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+4,
+30
+],
+[
+"C4",
+-1,
+0,
+23
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+29
+]
+],
+"phase": 3,
+"x": 38,
+"bits": [
+[
+-18,
+67
+],
+[
+-17,
+67
+],
+[
+-16,
+-214
+],
+[
+-15,
+-214
+],
+[
+-8,
+-1
+],
+[
+13,
+49
+],
+[
+14,
+48
+],
+[
+19,
+-282
+],
+[
+22,
+-282
+]
+],
+"rows": [
+27
+],
+"validated": true,
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
+"row": 27,
+"method": "forced_iso",
+"board": "PASS 2026-12-09 cv38_113F27 (41f54b51) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:27) of entry 113 at dest row 27; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 113 stays FAIL",
+"src6m": 113
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+4,
+30
+],
+[
+"C4",
+-1,
+0,
+23
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+29
+]
+],
+"phase": 1,
+"x": 38,
+"bits": [
+[
+-19,
+23
+],
+[
+-18,
+-6
+],
+[
+-18,
+67
+],
+[
+-17,
+-5
+],
+[
+-17,
+22
+],
+[
+-17,
+67
+],
+[
+-16,
+-214
+],
+[
+-16,
+128
+],
+[
+-15,
+-214
+],
+[
+-13,
+129
+],
+[
+-4,
+-1
+],
+[
+12,
+-14
+],
+[
+15,
+-35
+]
+],
+"rows": [
+25
+],
+"validated": true,
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
+"row": 25,
+"method": "forced_iso",
+"board": "PASS 2026-12-09 cv38_113F25 (54c3e383) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:25) of entry 113 at dest row 25; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 113 stays FAIL",
+"src6m": 113
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+3,
+30
+],
+[
+"C4",
+-1,
+-1,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+28
+]
+],
+"phase": 1,
+"x": 38,
+"bits": [
+[
+-19,
+63
+],
+[
+-17,
+62
+],
+[
+-16,
+-147
+],
+[
+-15,
+-148
+],
+[
+-7,
+-2
+],
+[
+13,
+56
+],
+[
+14,
+57
+]
+],
+"rows": [
+29
+],
+"validated": true,
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"status6l": "FAIL: unchanged",
+"row": 29,
+"method": "forced_iso",
+"board": "PASS 2026-12-09 cv38_111F29 (eaa14c5e) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:29) of entry 111 at dest row 29; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 111 stays FAIL",
+"src6m": 111
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+3,
+30
+],
+[
+"C4",
+-1,
+-1,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+28
+]
+],
+"phase": 3,
+"x": 38,
+"bits": [
+[
+-19,
+63
+],
+[
+-18,
+49
+],
+[
+-17,
+62
+],
+[
+-16,
+-147
+],
+[
+-16,
+37
+],
+[
+-15,
+-148
+],
+[
+-15,
+36
+],
+[
+19,
+-282
+],
+[
+22,
+-282
+]
+],
+"rows": [
+27
+],
+"validated": true,
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"status6l": "FAIL: unchanged",
+"row": 27,
+"method": "forced_iso",
+"board": "PASS 2026-12-09 cv38_111F27 (d4b4df7f) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:27) of entry 111 at dest row 27; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 111 stays FAIL",
+"src6m": 111
 }
 ]

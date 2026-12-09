@@ -5,7 +5,7 @@ then waits until fewer than 2 heavy jobs run (gate), exactly like all.sh."""
 import os, sys, subprocess, time, json
 R0 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R0)
 name, idx, var, row, bits = sys.argv[1:6]
-GATE = r"ps -eo args | grep -cE '[n]gspice -b|[q]uartus_|[n]extpnr|[k]layout|[o]penroad|[r]ustc'"
+GATE = r"ps -eo comm= | grep -cxE 'ngspice|quartus_map|quartus_fit|quartus_asm|quartus_sta|quartus_sh|quartus_cdb|openroad|vivado|nextpnr-xilinx|ld-linux-x86-64|klayout'"
 if os.path.exists(f"work/{name}_open.rbf"): print(name, "exists"); sys.exit()
 env0 = dict(os.environ)
 if bits != "-": env0["CV_BITS"] = bits

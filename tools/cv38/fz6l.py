@@ -11,7 +11,7 @@ sys.argv = ["col_vert.py", "forced", "38"] + sys.argv[1:]; jobs = sys.argv[3:]
 os.environ["J"] = "1"
 sys.path.insert(0, "tools")
 import col_vert as cv
-GATE = r"ps -eo args | grep -cE '[n]gspice -b|[q]uartus_|[n]extpnr|[k]layout|[o]penroad|[r]ustc'"
+GATE = r"ps -eo comm= | grep -cxE 'ngspice|quartus_map|quartus_fit|quartus_asm|quartus_sta|quartus_sh|quartus_cdb|openroad|vivado|nextpnr-xilinx|ld-linux-x86-64|klayout'"
 for j in jobs:
     i, yd = map(int, j.split(":")); ch = d[i]["chain"]
     while int(subprocess.run(GATE, shell=True, capture_output=True, text=True).stdout) >= 2: time.sleep(20)
