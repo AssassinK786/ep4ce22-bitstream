@@ -74,7 +74,11 @@
 14
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_1R (f93e8950) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:1,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_1R (f93e8950) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:1,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "FAIL 2026-12-11 ho36_1Z (0e40f1c9) row 31"
 },
 {
 "chain": [
@@ -111,7 +115,11 @@
 0
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_2R (1993e2b4) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:2,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_2R (1993e2b4) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:2,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "FAIL 2026-12-11 ho36_2Z (4924f8ca) row 32"
 },
 {
 "chain": [
@@ -148,7 +156,10 @@
 16
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_3R (2378cf59) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:3,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_3R (2378cf59) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:3,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -224,7 +235,10 @@
 37
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_5R (b0da8a59) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:5,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_5R (b0da8a59) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:5,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -261,7 +275,10 @@
 55
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_6R (c0bc3d0a) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:6,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_6R (c0bc3d0a) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:6,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -298,7 +315,10 @@
 61
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_7R (45a4e85a) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:7,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_7R (45a4e85a) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:7,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -335,7 +355,10 @@
 62
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_8R (bf555a65) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:8,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_8R (bf555a65) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:8,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -372,7 +395,10 @@
 57
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_9R (9d48de32) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:9,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_9R (9d48de32) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:9,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -409,7 +435,10 @@
 24
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_10R (c701467c) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:10,37:14,38:0 -> C11",
+"board_data": "PASS 2026-12-11 ho36_10R (c701467c) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:10,37:14,38:0 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -446,6 +475,9 @@
 46
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho36_11R (e6f9e954) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:11,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho36_11R (e6f9e954) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:0,36:11,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 }
 ]

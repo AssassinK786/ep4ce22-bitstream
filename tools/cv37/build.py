@@ -3,7 +3,8 @@
 usage: tools/cv37/build.py NAME IDX R|Z ROW   (dest row of c = ROW; b at (37,ROW+dy), dy from the entry's LE_BUFFER hop)
 Down path (38,32)->(38,S) by proven I30 links (regs at N30), a (38,S) N14 -> 38->37 I15 (line 7) -> b (37,S) -> chain -> c (37,ROW) N12
 -> 37->38 I12 (line 20) -> d (38,ROW) N0 -> up links I1 (regs N0) -> t C11 pin reg (38,32) N2. Entry temporarily validated, file restored."""
-import json, sys, os, subprocess, shutil
+import json, sys, os, subprocess, shutil, signal
+signal.signal(signal.SIGTERM, lambda *a: sys.exit(1))      # 6o: SIGTERM must still run the finally (fuzz restore)
 R0 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R0)
 os.makedirs("work/pnr", exist_ok=True)
 name, idx, var, row = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
@@ -15,7 +16,7 @@ BK = f"{BKD}/col_vert_37.json"
 d = json.load(open(BK)); e = d[idx]
 dy = e["chain"][0][2]; buf = e["chain"][0][3]; k = buf if buf % 2 == 0 else buf - 1
 S = row + dy
-assert row % 4 == e["phase"] and row in e["rows"], (row, e["phase"], e["rows"])
+assert (e["phase"] is None or row % 4 == e["phase"]) and row in e["rows"], (row, e["phase"], e["rows"])
 e["validated"] = True; e.pop("suspect", None)
 if var == "N":
     e["bits"] = [b for b in e["bits"] if b not in ([-16, 10], [-15, 10])]

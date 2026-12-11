@@ -18,7 +18,7 @@ def gated(argv, *a, **k):
         while True:
             if os.path.exists("work/.stop_nat36") or (DEAD and time.time() > DEAD): raise Stop()
             with lock:
-                if int(real(GATE, shell=True, capture_output=True, text=True).stdout) < 3 and int(real("free -m | awk '$1==\"Mem:\"{print $7}'", shell=True, capture_output=True, text=True).stdout) > 1500:
+                if int(real(GATE, shell=True, capture_output=True, text=True).stdout) < 2 and int(real("free -m | awk '$1==\"Mem:\"{print $7}'", shell=True, capture_output=True, text=True).stdout) > 1500:
                     p = subprocess.Popen(argv, **{kk: v for kk, v in k.items() if kk in ("cwd",)}, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                     time.sleep(4); break
             time.sleep(1)

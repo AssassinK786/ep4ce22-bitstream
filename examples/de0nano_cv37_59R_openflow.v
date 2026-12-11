@@ -1,0 +1,6 @@
+// 6h column-37 chain test, dest row 29, entry idx 59 (R)
+module top(input clk, input rx, output tx);
+  reg p32 = 0, p31 = 0, p30 = 0, p29 = 0, p28 = 0, a = 0, b = 0, c = 0, d = 0, u30 = 0, u31 = 0, t = 0;
+  always @(posedge clk) begin p32 <= rx; p31 <= p32; p30 <= p31; p29 <= p30; p28 <= p29; a <= p28; b <= a; c <= b; d <= c; u30 <= d; u31 <= u30; t <= u31; end
+  assign tx = t;
+endmodule

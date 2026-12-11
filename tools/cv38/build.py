@@ -18,7 +18,7 @@ d = json.load(open(BK)); e = d[idx]
 dy = e["chain"][0][2]; buf = e["chain"][0][3]; k = buf if buf % 2 == 0 else buf - 1
 S = row + dy
 assert e["phase"] is None or row % 4 == e["phase"], (row, e["phase"])
-assert (row in e["rows"] or os.environ.get("CV_BITS")) and 24 <= row <= 33 and 23 <= S <= 33, (row, S, e["rows"])
+assert (row in e["rows"] or os.environ.get("CV_BITS")) and 19 <= row <= 33 and 17 <= S <= 33, (row, S, e["rows"])
 e["validated"] = True; e.pop("suspect", None)
 if os.environ.get("CV_BITS"): e["bits"] = json.loads(os.environ["CV_BITS"])   # 6l: bit variants (corrected / per-row codes)
 if var == "Z": e["bits"] = []

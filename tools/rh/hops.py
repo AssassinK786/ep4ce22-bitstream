@@ -9,7 +9,8 @@ Registers: rx -> [p32..p(ROW+1) at (38,y) N30 down links, proven I30] -> reg0 (3
 k = buf (even) or buf-1 of the hop. ROW = 32: reg0 is the D11 pin reg slot, no vertical links.
 PNR_HORIZ_ONLY = exactly the hops listed; every other entry with the same (xs, x, chain indices) in any file is masked; pristine copies in
 work/rh_bak (restored after each build)."""
-import json, sys, os, subprocess, shutil, glob
+import json, sys, os, subprocess, shutil, glob, signal
+signal.signal(signal.SIGTERM, lambda *a: sys.exit(1))      # 6o: SIGTERM must still run the finally (fuzz restore)
 R0 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R0)
 os.makedirs("work/pnr", exist_ok=True)
 name, row, hops = sys.argv[1], int(sys.argv[2]), [tuple(map(int, h.split(":"))) for h in sys.argv[3].split(",")]
@@ -62,6 +63,9 @@ v = f"work/pnr/{name}.v"
 open(v, "w").write("// 6k hop ladder %s row %d hops %s (Z index %s)\nmodule top(input clk, input rx, output tx);\n  reg %s;\n  always @(posedge clk) begin %s end\n  assign tx = t;\nendmodule\n" % (
     name, row, sys.argv[3], zi, ", ".join(r + " = 0" for r in regs), " ".join(lines)))
 open(f"work/pnr/{name}.place", "w").write("\n".join(pl) + "\n")
+_slots = [tuple(map(int, l.split()[1].split(","))) for l in pl]       # 6o: two registers on one slot (or on a reserved pin slot) make the ladder invalid (6o: ho36_10R FAIL was this)
+_dup = sorted({s_ for s_ in _slots if _slots.count(s_) > 1} | {s_ for s_ in _slots if s_[:2] == (38, 32) and s_[2] in (2, 10)})
+if _dup and not os.environ.get("ALLOWDUP"): sys.exit(f"DUPSLOT {_dup}")
 labarg = ":".join(f"{a},{b}" for a, b in labs)
 print("LABS", labarg, "ONLY", ";".join(only), flush=True)
 if os.environ.get("DRY"): sys.exit()

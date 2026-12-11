@@ -34,10 +34,10 @@ for p in glob.glob(f"{R}/work/cvn_{X}_*/result.json"):
     r = json.load(open(p))
     if r["chain"] and r["code"] is not None and r["chain"][0][0] == "LE_BUFFER" and r["chain"][-1][0] == "LOCAL_INTERCONNECT":
         r["L0"] = LIN(*RW[r["yd"]]); res.append(r)
-if X == 36:      # 6n: no known constant base artefact for column 36: bits present in >= 95 % of ALL results (every row) are design artefacts
+if X in (36, 41):      # 6n/6o: no known constant base artefact for columns 36, 41: bits present in >= 95 % of ALL results (every row) are design artefacts
     _c = collections.Counter(tuple(b) for r in res for b in r["code"])
     ART = {b for b, v in _c.items() if v >= 0.95 * len(res)}
-    print("column 36 ART (measured):", sorted(ART))
+    print(f"column {X} ART (measured):", sorted(ART))
 n = collections.Counter(r["yd"] for r in res)
 cnt = collections.defaultdict(collections.Counter)
 for r in res:

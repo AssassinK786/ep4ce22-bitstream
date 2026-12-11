@@ -1,0 +1,6 @@
+// 6k hop ladder ho38_41R row 29 hops 39:8,40:1,38:41 (Z index None)
+module top(input clk, input rx, output tx);
+  reg p32 = 0, p31 = 0, p30 = 0, s0 = 0, s1 = 0, s2 = 0, d = 0, u30 = 0, u31 = 0, t = 0;
+  always @(posedge clk) begin p32 <= rx; p31 <= p32; p30 <= p31; s0 <= p30; s1 <= s0; s2 <= s1; d <= s2; u30 <= d; u31 <= u30; t <= u31; end
+  assign tx = t;
+endmodule

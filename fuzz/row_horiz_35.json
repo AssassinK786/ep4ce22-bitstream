@@ -80,7 +80,10 @@
 0
 ]
 ],
-"method": "natiso-core-h-parity"
+"method": "natiso-core-h-parity",
+"board": "PASS 2026-12-11 ho35_1R (eaa35980) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:1,36:4,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho35_1R (eaa35980) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:1,36:4,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -123,7 +126,10 @@
 0
 ]
 ],
-"method": "natiso-core-h-parity"
+"method": "natiso-core-h-parity",
+"board": "PASS 2026-12-11 ho35_2R (83b3a8bb) row 30, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:2,36:4,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho35_2R (83b3a8bb) row 30, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:2,36:4,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -158,7 +164,11 @@
 0
 ]
 ],
-"method": "natiso-core-h-parity"
+"method": "natiso-core-h-parity",
+"board": "PASS 2026-12-11 ho35_3R (04d36c92) row 29, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:3,36:4,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho35_3R (04d36c92) row 29, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:3,36:4,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "INCONCLUSIVE 6o: the Z control (another line's code) PASSED on the board and simcheck2 reports 0 mismatches for it: the alternative line code reaches the same input, not a control. PASS (!) 2026-12-11 ho35_3Z (770c8957) row 29"
 },
 {
 "chain": [
@@ -193,7 +203,11 @@
 0
 ]
 ],
-"method": "natiso-core-h-parity"
+"method": "natiso-core-h-parity",
+"board": "PASS 2026-12-11 ho35_4R (82226e51) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:4,36:4,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho35_4R (82226e51) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:4,36:4,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "INCONCLUSIVE 6o: the Z control (another line's code) PASSED on the board and simcheck2 reports 0 mismatches for it: the alternative line code reaches the same input, not a control. PASS (!) 2026-12-11 ho35_4Z (caa28c24) row 31"
 },
 {
 "chain": [
@@ -230,7 +244,10 @@
 24
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho35_5R (0840197e) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:5,36:4,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho35_5R (0840197e) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:5,36:4,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
 },
 {
 "chain": [
@@ -267,6 +284,10 @@
 8
 ]
 ],
-"method": "natiso-core-h"
+"method": "natiso-core-h",
+"board": "PASS 2026-12-11 ho35_6R (2068c67e) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:6,36:4,37:14,38:45 -> C11",
+"board_data": "PASS 2026-12-11 ho35_6R (2068c67e) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:6,36:4,37:14,38:45 -> C11",
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "FAIL 2026-12-11 ho35_6Z (9978bcf2) row 32"
 }
 ]

@@ -46,7 +46,10 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_0R (c27365c1) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o",
+  "board_z": "FAIL 2026-12-11 cv39_0Z (cae14235) 3x, 0 bytes"
  },
  {
   "chain": [
@@ -94,7 +97,10 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_1R (5f5f2800) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o",
+  "board_z": "FAIL 2026-12-11 cv39_1Z (8fbee688) 3x, 0 bytes"
  },
  {
   "chain": [
@@ -142,7 +148,10 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_2R (8d947ff4) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o",
+  "board_z": "FAIL 2026-12-11 cv39_2Z (59869328) 3x, 0 bytes"
  },
  {
   "chain": [
@@ -190,7 +199,10 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_3R (6b1ef1ff) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o",
+  "board_z": "FAIL 2026-12-11 cv39_3Z (56e5d6c6) 3x, 0 bytes"
  },
  {
   "chain": [
@@ -238,7 +250,9 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_4R (f289dc15) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o"
  },
  {
   "chain": [
@@ -286,7 +300,9 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_5R (b3ae0b32) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o"
  },
  {
   "chain": [
@@ -466,7 +482,10 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_8R (d29d0f33) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o",
+  "board_z": "FAIL 2026-12-11 cv39_8Z (63b586cf) 3x, 0 bytes"
  },
  {
   "chain": [
@@ -514,7 +533,9 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_9R (900d53a5) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o"
  },
  {
   "chain": [
@@ -933,7 +954,9 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_17R (f7ecbbbb) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o"
  },
  {
   "chain": [
@@ -981,7 +1004,9 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-11 cv39_18R (5102e5f5) 3x518 bytes, 0 mismatched blocks",
+  "note6o_board": "6o: byte-stream path (tools/cv39/build.py), dest row per design name table in NOTES 6o"
  },
  {
   "chain": [

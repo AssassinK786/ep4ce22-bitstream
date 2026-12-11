@@ -1180,7 +1180,7 @@ def try_place_route(les, labs, fixed_names, seed, attempts=int(os.environ.get("P
                 return True
             print(f"pnr: seed {seed + attempt}: placement cost {c}, {len(fts)} feed-throughs, routing failed: {probs[0][:200]}")
             continue
-        if c >= (300 if os.environ.get("PNR_CHAIN_SHUFFLE") else 500):   # 300: hop source at the wrong LE; 500: vertical link from the wrong LE; 1000: no decoded path
+        if c >= int(os.environ.get("PNR_MAXCOST") or (300 if os.environ.get("PNR_CHAIN_SHUFFLE") else 500)):   # 6o: PNR_MAXCOST for long ladders (28 vertical links x 10 + chain 20 = 300 is not a violation)   # 300: hop source at the wrong LE; 500: vertical link from the wrong LE; 1000: no decoded path
             if os.environ.get("PNR_VERBOSE"):
                 print(f"pnr: seed {seed + attempt}: placement cost {c}")
             continue
