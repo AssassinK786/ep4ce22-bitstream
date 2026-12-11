@@ -1,0 +1,2482 @@
+[
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+8
+],
+[
+"C4",
+0,
+0,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-10,
+-2
+],
+[
+-2,
+-2
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+20
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+85
+],
+[
+21,
+85
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_0R31 (d1d68d62) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-11 cv34_0Z31 (57220634) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+0
+],
+[
+"C4",
+0,
+-1,
+0
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+56
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+138
+],
+[
+21,
+139
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_1R31 (942c36aa) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-11 cv34_1Z31 (c0a8f568) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+29
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+64
+],
+[
+14,
+12
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+135
+],
+[
+22,
+135
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_2R31 (b1d049c1) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+17
+],
+[
+"C4",
+0,
+-3,
+18
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+2
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+15,
+9
+],
+[
+15,
+25
+],
+[
+19,
+-29
+],
+[
+21,
+-29
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_3R29 (efe9ce26) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"board_z": "FAIL 2026-12-11 cv34_3Z29 (3537694d) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+12
+],
+[
+"C4",
+0,
+-3,
+16
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+9
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+41
+],
+[
+14,
+41
+],
+[
+15,
+25
+],
+[
+19,
+-48
+],
+[
+21,
+-47
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_4R29 (4b7c53cf) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"board_z": "FAIL 2026-12-11 cv34_4Z29 (010c3469) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+12
+],
+[
+"C4",
+0,
+-1,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+4
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+159
+],
+[
+21,
+159
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_5R31 (40c48fd4) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+29
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-9,
+-1
+],
+[
+13,
+28
+],
+[
+13,
+64
+],
+[
+14,
+29
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+-7
+],
+[
+22,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_6R31 (8ebddab9) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-11 cv34_6Z31 (1c1557e6) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+28
+],
+[
+"C4",
+-1,
+-1,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+30
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-16,
+198
+],
+[
+-14,
+5
+],
+[
+-13,
+198
+],
+[
+-12,
+-2
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_7R31 (478ed041) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+25
+],
+[
+"C4",
+0,
+0,
+9
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-12,
+-2
+],
+[
+-3,
+-2
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+45
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+125
+],
+[
+21,
+124
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_8R31 (97927498) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-11 cv34_8Z31 (fdb2e00f) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+5
+],
+[
+"C4",
+-1,
+0,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+18
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-19,
+14
+],
+[
+-16,
+73
+],
+[
+-15,
+73
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_9R31 (a6974950) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+0
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+15,
+45
+],
+[
+15,
+61
+],
+[
+19,
+-140
+],
+[
+21,
+-140
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_10R29 (a11dfc94) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"board_z": "FAIL 2026-12-11 cv34_10Z29 (8e6f01fd) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+8
+],
+[
+"C4",
+0,
+-1,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+6
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-9,
+-2
+],
+[
+13,
+25
+],
+[
+13,
+64
+],
+[
+14,
+25
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+155
+],
+[
+21,
+155
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_11R31 (79aaa78c) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+17
+],
+[
+"C4",
+0,
+0,
+7
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+60
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+112
+],
+[
+21,
+112
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_12R31 (d6c4a870) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-11 cv34_12Z31 (87bd082b) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+24
+],
+[
+"C4",
+-1,
+-2,
+21
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+15
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+-1
+],
+[
+-17,
+-5
+],
+[
+-17,
+-2
+],
+[
+-16,
+-84
+],
+[
+-15,
+-83
+],
+[
+-12,
+-2
+],
+[
+-3,
+-2
+],
+[
+15,
+45
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_13R29 (cc55406e) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+21
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+15,
+25
+],
+[
+15,
+60
+],
+[
+19,
+-23
+],
+[
+22,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_14R29 (dfc8e96c) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+29
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+67
+],
+[
+-17,
+66
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_15R31 (85aa1069) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+8
+],
+[
+"C4",
+0,
+-3,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+8
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+37
+],
+[
+14,
+36
+],
+[
+15,
+25
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_16R29 (dea26dff) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"board_z": "FAIL 2026-12-11 cv34_16Z29 (fdc6d52f) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+8
+],
+[
+"C4",
+0,
+-3,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+60
+],
+[
+13,
+64
+],
+[
+14,
+60
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_17R31 (e832fe90) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+4
+],
+[
+"C4",
+0,
+-3,
+13
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+14
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-12,
+-2
+],
+[
+15,
+25
+],
+[
+15,
+64
+],
+[
+19,
+-64
+],
+[
+21,
+-63
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_18R29 (ec78ccd2) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+21
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+64
+],
+[
+14,
+56
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+-23
+],
+[
+22,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_19R31 (47e399f9) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+8
+],
+[
+"C4",
+0,
+-2,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+57
+],
+[
+14,
+57
+],
+[
+15,
+45
+],
+[
+19,
+-127
+],
+[
+21,
+-128
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_20R29 (08645b73) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"board_z": "FAIL 2026-12-11 cv34_20Z29 (dcf3b9c8) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+12
+],
+[
+"C4",
+0,
+-3,
+15
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+48
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+48
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+-53
+],
+[
+21,
+-54
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_21R31 (e77ca8a0) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+0
+],
+[
+"C4",
+0,
+-3,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+60
+],
+[
+14,
+60
+],
+[
+15,
+25
+],
+[
+19,
+-70
+],
+[
+21,
+-70
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_22R29 (b94e93dd) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+21
+],
+[
+"C4",
+0,
+-2,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+5
+],
+[
+15,
+5
+],
+[
+15,
+45
+],
+[
+19,
+-93
+],
+[
+22,
+-94
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_23R29 (953054a9) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+12
+],
+[
+"C4",
+0,
+0,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+4
+],
+[
+13,
+64
+],
+[
+14,
+5
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+89
+],
+[
+21,
+89
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_24R31 (4b23a24e) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-11 cv34_24Z31 (250291d7) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+29
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+5
+],
+[
+14,
+5
+],
+[
+15,
+25
+],
+[
+19,
+-7
+],
+[
+22,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_25R29 (401d9815) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+17
+],
+[
+"C4",
+0,
+-2,
+18
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+2
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+9
+],
+[
+15,
+8
+],
+[
+15,
+45
+],
+[
+19,
+-99
+],
+[
+21,
+-99
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_26R29 (af0fdb07) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+5
+],
+[
+"C4",
+-1,
+-3,
+13
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+29
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-19,
+67
+],
+[
+-16,
+-63
+],
+[
+-15,
+-63
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_27R31 (a1d6f20f) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+17
+],
+[
+"C4",
+0,
+-1,
+6
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-9,
+-1
+],
+[
+13,
+28
+],
+[
+13,
+64
+],
+[
+14,
+28
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+179
+],
+[
+21,
+178
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_28R31 (966a3ddf) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-11 cv34_28Z31 (2ad3b141) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+25
+],
+[
+"C4",
+0,
+-3,
+21
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+2
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+9
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+-14
+],
+[
+21,
+-13
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_29R31 (0c89997f) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+17
+],
+[
+"C4",
+0,
+-3,
+18
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+0
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-12,
+-2
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+0
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+-29
+],
+[
+21,
+-29
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_30R31 (0694c536) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+4
+],
+[
+"C4",
+0,
+-1,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-10,
+-1
+],
+[
+13,
+64
+],
+[
+14,
+17
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+143
+],
+[
+21,
+143
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_31R31 (5299bdc7) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+12
+],
+[
+"C4",
+0,
+-2,
+16
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+8
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+37
+],
+[
+14,
+37
+],
+[
+15,
+45
+],
+[
+19,
+-118
+],
+[
+21,
+-117
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_32R29 (229632f4) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"board_z": "FAIL 2026-12-11 cv34_32Z29 (7d74f0be) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+21
+],
+[
+"C4",
+0,
+0,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-10,
+-1
+],
+[
+13,
+17
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+17
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+119
+],
+[
+22,
+119
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_33R31 (2ce09a65) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+29
+],
+[
+"C4",
+0,
+-2,
+23
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+14
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-12,
+-2
+],
+[
+-3,
+-2
+],
+[
+14,
+65
+],
+[
+15,
+45
+],
+[
+19,
+-74
+],
+[
+22,
+-74
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_34R29 (bc9b3aa8) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+21
+],
+[
+"C4",
+0,
+-1,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-12,
+-2
+],
+[
+13,
+17
+],
+[
+13,
+64
+],
+[
+14,
+17
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+189
+],
+[
+22,
+189
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_35R31 (becce109) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+25
+],
+[
+"C4",
+0,
+-3,
+21
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+0
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-9,
+-2
+],
+[
+15,
+0
+],
+[
+15,
+25
+],
+[
+19,
+-14
+],
+[
+21,
+-13
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_36R29 (4f81af4c) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"board_z": "FAIL 2026-12-11 cv34_36Z29 (bad1d1d1) 3x, chain code removed"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+4
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 34,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+15,
+45
+],
+[
+15,
+61
+],
+[
+19,
+-139
+],
+[
+21,
+-140
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_37R29 (15aa8abb) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+25
+],
+[
+"C4",
+0,
+-1,
+9
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+15,
+49
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+195
+],
+[
+21,
+194
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_38R31 (60c407f9) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+1
+],
+[
+"C4",
+-1,
+-3,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+28
+]
+],
+"x": 34,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-19,
+63
+],
+[
+-16,
+-70
+],
+[
+-15,
+-70
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+16,
+0
+],
+[
+18,
+0
+]
+],
+"validated": true,
+"board": "PASS 2026-12-11 cv34_39R31 (dd28fd64) 3x518 bytes, 0 mismatched blocks",
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+}
+]

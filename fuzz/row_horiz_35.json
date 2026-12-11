@@ -37,7 +37,8 @@
 "method": "natiso-core-h",
 "board_data": "PASS 2026-12-09 hl35R (eda2feef) row 31, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl35Z FAIL 3x (0 bytes)",
 "board": "PASS 2026-12-09 hl35R (eda2feef) row 31, 3x518 bytes UART byte stream D11 -> ladder -> C11, Z control hl35Z FAIL 3x (0 bytes)",
-"note6k": "link proven in byte-stream ladder hl35R (hops 37:10,36:0,35:0,36:4,37:14,38:45, row 31); proven into columns 34/35/36/41 by the ladder + Z control (other line code in place of this hop's code)"
+"note6k": "link proven in byte-stream ladder hl35R (hops 37:10,36:0,35:0,36:4,37:14,38:45, row 31); proven into columns 34/35/36/41 by the ladder + Z control (other line code in place of this hop's code)",
+"board_z": "FAIL 2026-12-11 ho35_0Zn (b4851140) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)"
 },
 {
 "chain": [
@@ -83,7 +84,8 @@
 "method": "natiso-core-h-parity",
 "board": "PASS 2026-12-11 ho35_1R (eaa35980) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:1,36:4,37:14,38:45 -> C11",
 "board_data": "PASS 2026-12-11 ho35_1R (eaa35980) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:1,36:4,37:14,38:45 -> C11",
-"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "FAIL 2026-12-11 ho35_1Zn (b3fa7d5a) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)"
 },
 {
 "chain": [
@@ -129,7 +131,8 @@
 "method": "natiso-core-h-parity",
 "board": "PASS 2026-12-11 ho35_2R (83b3a8bb) row 30, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:2,36:4,37:14,38:45 -> C11",
 "board_data": "PASS 2026-12-11 ho35_2R (83b3a8bb) row 30, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:2,36:4,37:14,38:45 -> C11",
-"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "FAIL 2026-12-11 ho35_2Zn (bb8ae5ea) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)"
 },
 {
 "chain": [
@@ -168,7 +171,8 @@
 "board": "PASS 2026-12-11 ho35_3R (04d36c92) row 29, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:3,36:4,37:14,38:45 -> C11",
 "board_data": "PASS 2026-12-11 ho35_3R (04d36c92) row 29, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:3,36:4,37:14,38:45 -> C11",
 "note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
-"board_z": "INCONCLUSIVE 6o: the Z control (another line's code) PASSED on the board and simcheck2 reports 0 mismatches for it: the alternative line code reaches the same input, not a control. PASS (!) 2026-12-11 ho35_3Z (770c8957) row 29"
+"board_z": "FAIL 2026-12-11 ho35_3Zn (6c38d3e9) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)",
+"board_entry_only6p": "PASS 2026-12-11 ho35_3Rn (32bce86e) entry bits alone, li_struct suppressed"
 },
 {
 "chain": [
@@ -207,7 +211,8 @@
 "board": "PASS 2026-12-11 ho35_4R (82226e51) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:4,36:4,37:14,38:45 -> C11",
 "board_data": "PASS 2026-12-11 ho35_4R (82226e51) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:4,36:4,37:14,38:45 -> C11",
 "note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
-"board_z": "INCONCLUSIVE 6o: the Z control (another line's code) PASSED on the board and simcheck2 reports 0 mismatches for it: the alternative line code reaches the same input, not a control. PASS (!) 2026-12-11 ho35_4Z (caa28c24) row 31"
+"board_z": "FAIL 2026-12-11 ho35_4Zn (dd269909) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)",
+"board_entry_only6p": "PASS 2026-12-11 ho35_4Rn (3265a092) entry bits alone, li_struct suppressed"
 },
 {
 "chain": [
@@ -247,7 +252,8 @@
 "method": "natiso-core-h",
 "board": "PASS 2026-12-11 ho35_5R (0840197e) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:5,36:4,37:14,38:45 -> C11",
 "board_data": "PASS 2026-12-11 ho35_5R (0840197e) row 31, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,35:5,36:4,37:14,38:45 -> C11",
-"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_z": "FAIL 2026-12-11 ho35_5Zn (67273309) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)"
 },
 {
 "chain": [

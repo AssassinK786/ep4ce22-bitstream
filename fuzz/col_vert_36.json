@@ -173,7 +173,12 @@
 "method": "natiso-core",
 "board": "PASS 2026-12-09 cv36_3R31 (0f6f4c50) 3x518 bytes, 0 mismatched blocks",
 "note6n_board": "6n: direct link LE(0,-1,I1) -> line 29 at dest row 31 (source row 30); 2-node chain: no valid Z control (empty bits fall back to li_struct's code, 6k), so only the path as a whole is proven; the code is the same (-18,67)(-17,66) as columns 37/38",
-"board_other_row6o": "PASS 2026-12-11 cv36x_3R26 (a7186b58) 3x518 bytes, entry's own code (rows [30, 31, 32]) at dest row 26 = rows-4, same phase; hops 37:10/36:0/37:14/38:45 outside their measured rows (CV_ANYHOP)"
+"board_other_row6o": "PASS 2026-12-11 cv36x_3R26 (a7186b58) 3x518 bytes, entry's own code (rows [30, 31, 32]) at dest row 26 = rows-4, same phase; hops 37:10/36:0/37:14/38:45 outside their measured rows (CV_ANYHOP)",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_3R21 (7e81a5e7) row 21, source row 20",
+"PASS 2026-12-11 cv36y_3R24 (9864aae3) row 24, source row 23",
+"FAIL 2026-12-11 cv36y_3Z21 (7e81a5e7) Z control"
+]
 },
 {
 "chain": [
@@ -363,7 +368,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_6R31 (dcc25002) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"PASS 2026-12-11 cv36y_6R23 (ca6aa0dc) row 23, source row 24",
+"FAIL 2026-12-11 cv36y_6Z23 (4ccfaef6) Z control"
+]
 },
 {
 "chain": [
@@ -560,7 +569,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_9R29 (3a1ffa15) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_9R21 (daa0d3d6) row 21, source row 22",
+"FAIL 2026-12-11 cv36y_9Z21 (8b7e45be) Z control"
+]
 },
 {
 "chain": [
@@ -697,7 +710,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_11R32 (3b72ebdc) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"PASS 2026-12-11 cv36y_11R24 (48dfe9ef) row 24, source row 23",
+"FAIL 2026-12-11 cv36y_11Z24 (3bbd3813) Z control"
+]
 },
 {
 "chain": [
@@ -769,7 +786,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_12R30 (9541f4df) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_12Z30 (9f142780) FAIL 3x (0 bytes)"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_12Z30 (9f142780) FAIL 3x (0 bytes)",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_12R22 (8e892288) row 22, source row 21",
+"FAIL 2026-12-11 cv36y_12Z22 (0e51355f) Z control"
+]
 },
 {
 "chain": [
@@ -837,7 +858,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_13R32 (2331052f) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_13R20 (58c520c5) row 20, source row 19",
+"FAIL 2026-12-11 cv36y_13Z20 (dc622549) Z control"
+]
 },
 {
 "chain": [
@@ -897,7 +922,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_14R31 (de8b640c) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"PASS 2026-12-11 cv36y_14R23 (be68ebb9) row 23, source row 22",
+"FAIL 2026-12-11 cv36y_14Z23 (6aadf9d0) Z control"
+]
 },
 {
 "chain": [
@@ -961,7 +990,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_15R31 (cef32db5) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_15R19 (bd2dcbbd) row 19, source row 20",
+"FAIL 2026-12-11 cv36y_15Z19 (1d8a8e17) Z control"
+]
 },
 {
 "chain": [
@@ -1029,7 +1062,10 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_16R30 (35da4196) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_16R22 (cef103d4) row 22, source row 21"
+]
 },
 {
 "chain": [
@@ -1089,7 +1125,10 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_17R29 (0c7a4810) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_17R21 (601a487b) row 21, source row 22"
+]
 },
 {
 "chain": [
@@ -1277,7 +1316,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_20R31 (9fdff2c7) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_20Z31 (9499c8fe) FAIL 3x (0 bytes)"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_20Z31 (9499c8fe) FAIL 3x (0 bytes)",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_20R19 (f3b9fe4b) row 19, source row 18",
+"FAIL 2026-12-11 cv36y_20Z19 (21eb4697) Z control"
+]
 },
 {
 "chain": [
@@ -1409,7 +1452,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_22R30 (12bcc294) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"PASS 2026-12-11 cv36y_22R22 (00bd5261) row 22, source row 23",
+"FAIL 2026-12-11 cv36y_22Z22 (5a776b8e) Z control"
+]
 },
 {
 "chain": [
@@ -1758,7 +1805,11 @@
 "validated": true,
 "board": "PASS 2026-12-09 cv36_27R32 (c18b1636) 3x518 bytes, 0 mismatched blocks",
 "note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
-"board_other_row6o": "PASS 2026-12-11 cv36x_27R28 (6a1c4033) 3x518 bytes, entry's own code (rows [32]) at dest row 28 = rows-4, same phase; hops 37:10/36:0/37:14/38:45 outside their measured rows (CV_ANYHOP); Z control cv36x_27Z28 (ec23d641) FAIL 3x (0 bytes)"
+"board_other_row6o": "PASS 2026-12-11 cv36x_27R28 (6a1c4033) 3x518 bytes, entry's own code (rows [32]) at dest row 28 = rows-4, same phase; hops 37:10/36:0/37:14/38:45 outside their measured rows (CV_ANYHOP); Z control cv36x_27Z28 (ec23d641) FAIL 3x (0 bytes)",
+"board_other_row6p": [
+"PASS 2026-12-11 cv36y_27R24 (6fc177de) row 24, source row 22",
+"FAIL 2026-12-11 cv36y_27Z24 (22b53957) Z control"
+]
 },
 {
 "chain": [
@@ -2086,7 +2137,10 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_32R30 (37b7b2c9) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"PASS 2026-12-11 cv36y_32R22 (11806f0a) row 22, source row 23"
+]
 },
 {
 "chain": [
@@ -2884,7 +2938,11 @@
 "validated": true,
 "board": "PASS 2026-12-09 cv36_44R31 (a2803e0d) 3x518 bytes, 0 mismatched blocks",
 "note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_44Z31 (9ede8a15) FAIL 3x (0 bytes)",
-"board_other_row6o": "PASS 2026-12-11 cv36x_44R27 (f3786db0) 3x518 bytes, entry's own code (rows [31]) at dest row 27 = rows-4, same phase; hops 37:10/36:0/37:14/38:45 outside their measured rows (CV_ANYHOP)"
+"board_other_row6o": "PASS 2026-12-11 cv36x_44R27 (f3786db0) 3x518 bytes, entry's own code (rows [31]) at dest row 27 = rows-4, same phase; hops 37:10/36:0/37:14/38:45 outside their measured rows (CV_ANYHOP)",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_44R23 (3633edcb) row 23, source row 21",
+"FAIL 2026-12-11 cv36y_44Z23 (70e9d41a) Z control"
+]
 },
 {
 "chain": [
@@ -3609,7 +3667,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_55R30 (f3320c34) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"PASS 2026-12-11 cv36y_55R22 (226e2b41) row 22, source row 24",
+"FAIL 2026-12-11 cv36y_55Z22 (99c68d3a) Z control"
+]
 },
 {
 "chain": [
@@ -4562,7 +4624,11 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-09 cv36_69R29 (daf09072) 3x518 bytes, 0 mismatched blocks",
-"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11",
+"board_other_row6p": [
+"INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_69R21 (686e3566) row 21, source row 23",
+"FAIL 2026-12-11 cv36y_69Z21 (9bfbc541) Z control"
+]
 },
 {
 "chain": [

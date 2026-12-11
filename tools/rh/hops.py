@@ -24,14 +24,17 @@ ents = [D[f"row_horiz_{fx}.json"][ix] for fx, ix in hops]
 assert ents[0]["xs"] == 38 and ents[-1]["x"] == 38
 for a, b in zip(ents, ents[1:]): assert a["x"] == b["xs"], (a["x"], b["xs"])
 for e in ents:
-    assert row in e["rows"] and all(h[2] == 0 for h in e["chain"]), (row, e["rows"])
+    assert (row in e["rows"] or os.environ.get("ALLOWROW")) and all(h[2] == 0 for h in e["chain"]), (row, e["rows"])   # 6p ALLOWROW=1: hops of phase None outside their measured rows
     assert e["phase"] is None or row % 4 == e["phase"], (row, e["phase"])
-only = []
+only = []; zskip = []
 for i, (e, (fx, ix)) in enumerate(zip(ents, hops)):
     trip = [h[3] for h in e["chain"]]
     only.append(f"{e['xs']},{e['x']}," + ",".join(map(str, trip)))
     e["validated"] = True; e.pop("suspect", None)
-    if zi == i and len(e["chain"]) == 3: e["bits"] = []      # R4 chain: no li_struct fallback, an empty code breaks the hop
+    if zi == i and os.environ.get("ZNONE"):       # 6p: Z = no code at all (li_struct / table fallback suppressed via PNR_ZSKIP in blinky_gen)
+        if os.environ["ZNONE"] != "R": e["bits"] = []      # ZNONE=R: keep the entry code but suppress the li_struct fallback (entry code alone, R' control)
+        zskip.append(f"{e['x']}|{e['chain'][-1][3]}|LE_BUFFER@{e['chain'][0][1]},{e['chain'][0][2]}_I{e['chain'][0][3]}")
+    elif zi == i and len(e["chain"]) == 3: e["bits"] = []      # R4 chain: no li_struct fallback, an empty code breaks the hop
     elif zi == i:       # Z control: the hop's own line-select code replaced by another line's code (an empty list would fall back to li_struct's code in blinky_gen)
         lines_used = {q["chain"][-1][3] for q in ents}
         alt = next(q for q in D[f"row_horiz_{fx}.json"] if q["phase"] is None and len(q["chain"]) == 2 and q["chain"][-1][3] not in lines_used
@@ -71,7 +74,7 @@ print("LABS", labarg, "ONLY", ";".join(only), flush=True)
 if os.environ.get("DRY"): sys.exit()
 for f_, lst in D.items(): json.dump(lst, open("fuzz/" + f_, "w"), indent=1)
 try:
-    env = dict(os.environ, J="1", PNR_COLV_ONLY="-1", PNR_HORIZ_ONLY=";".join(only))
+    env = dict(os.environ, J="1", PNR_ZSKIP=";".join(zskip), PNR_COLV_ONLY="-1", PNR_HORIZ_ONLY=";".join(only))
     r = subprocess.run(["nice", "-n", "19", "python3", "tools/pnr/auto.py", v, name, "--labs", labarg,
         "--pins", "tools/rh/hop.pins", "--bundle", "gpioin2", "--place", f"work/pnr/{name}.place", "--validated"],
         env=env, capture_output=True, text=True)

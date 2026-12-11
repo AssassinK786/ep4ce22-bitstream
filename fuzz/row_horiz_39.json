@@ -1097,7 +1097,9 @@
     19
    ]
   ],
-  "method": "natiso-core-h-phase"
+  "method": "natiso-core-h-phase",
+  "board": "PASS 2026-12-11 hz39_24R28 (8528907b) row 28, 3x518 bytes byte stream D11 -> 37:10,36:0,35:0 -> this hop -> 38:36 -> C11 (36:0/35:0 outside their measured rows)",
+  "board_z": "FAIL 2026-12-11 hz39_24Z28 (8c5cc598) row 28 (R4 code removed)"
  },
  {
   "chain": [

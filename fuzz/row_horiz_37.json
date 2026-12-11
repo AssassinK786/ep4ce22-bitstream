@@ -79,7 +79,9 @@
 "method": "natiso-core-h",
 "board": "PASS 2026-12-11 ho37_1R (6992fc4c) row 31, 3x518 bytes byte stream D11 -> ladder 37:1,38:45 -> C11",
 "board_data": "PASS 2026-12-11 ho37_1R (6992fc4c) row 31, 3x518 bytes byte stream D11 -> ladder 37:1,38:45 -> C11",
-"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_entry_only6p": "PASS 2026-12-11 ho37_1Rn (6992fc4c) entry bits alone, li_struct suppressed",
+"board_z": "FAIL 2026-12-11 ho37_1Zn (92e4a4a7) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)"
 },
 {
 "chain": [
@@ -326,7 +328,9 @@
 "method": "natiso-core-h",
 "board": "PASS 2026-12-11 ho37_7R (8ef165b1) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,37:7,38:45 -> C11",
 "board_data": "PASS 2026-12-11 ho37_7R (8ef165b1) row 32, 3x518 bytes byte stream D11 -> ladder 37:10,36:0,37:7,38:45 -> C11",
-"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)"
+"note6o": "6o: byte-stream ladder through the hop (proven into/return hops, tools/rh/jobs6o.py)",
+"board_entry_only6p": "PASS 2026-12-11 ho37_7Rn (8ef165b1) entry bits alone, li_struct suppressed",
+"board_z": "FAIL 2026-12-11 ho37_7Zn (b3554a90) Z = no code at all (PNR_ZSKIP suppresses li_struct; 6p replaces the wrong 6o Z)"
 },
 {
 "chain": [

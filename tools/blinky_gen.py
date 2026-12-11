@@ -256,8 +256,11 @@ if os.environ.get("PNR_HORIZ"):
             c_ = e["chain"]
             if e.get("validated") and len(c_) == 2 and e["phase"] is None:
                 _HZ[(e["x"], f"{c_[1][3]}|LE_BUFFER@{c_[0][1]},{c_[0][2]}_I{c_[0][3]}")] = [[df, db, 1] for df, db in e["bits"]]
+_ZSKIP = set(filter(None, os.environ.get("PNR_ZSKIP", "").split(";")))     # 6p: Z controls, "x|line|LE_BUFFER@dx,dy_Ibuf" = no li_struct/table code at all for that direct link (default: unset)
 for (x, y) in used_labs:
     for k, src_ in labline[(x, y)].items():
+        if f"{x}|{k}|{src_}" in _ZSKIP:
+            continue
         for df, db, v in _HZ.get((x, f"{k}|{src_}")) or (LIS or {}).get(f"{k}|{src_}", []):   # codes may reach into the neighbouring rows
             model.pop(absbit(x, y, df, db), None)
             put(absbit(x, y, df, db), v, "LI-S")
