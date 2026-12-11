@@ -15,6 +15,6 @@ for j in jobs:
     t0 = time.time()
     while int(subprocess.run(GATE, shell=True, capture_output=True, text=True).stdout) >= 2:
         time.sleep(20)
-        if time.time() - t0 > 1200: print(j, "GATE BLOCKED > 20 min", flush=True); sys.exit(2)
+        if time.time() - t0 > 3600: print(j, "GATE BLOCKED > 60 min", flush=True); sys.exit(2)
     t = time.time(); c = cv.forced_iso(ch, yd)
     print(j, "chain", json.dumps(ch), "bits", None if c is None else len(c), "%.0fs" % (time.time() - t), json.dumps(c), flush=True)

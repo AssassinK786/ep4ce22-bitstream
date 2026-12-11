@@ -1,0 +1,5174 @@
+[
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+10
+],
+[
+"C4",
+0,
+-3,
+15
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+15,
+48
+],
+[
+19,
+-54
+],
+[
+22,
+-54
+]
+],
+"validated": true,
+"method": "natiso-core-phase",
+"board": "PASS 2026-12-09 cv36_0R29 (4daa854d) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: column-36 chain C4(0,-3,15), dest row 29 (phase 1), byte-stream ladder D11 -> 38->37 -> 37->36 -> b(36,30) -> chain -> c(36,29) -> 36->37 -> 37->38 -> C11; Z control cv36_0Z29 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+10
+],
+[
+"C4",
+0,
+-3,
+15
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+15,
+48
+],
+[
+19,
+-54
+],
+[
+22,
+-54
+]
+],
+"validated": true,
+"method": "natiso-core-phase",
+"board": "PASS 2026-12-09 cv36_1R30 (41743178) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: same chain at dest row 30 (phase 2), source row 31; Z control cv36_1Z30 FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+10
+],
+[
+"C4",
+0,
+-3,
+15
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+15,
+48
+],
+[
+19,
+-54
+],
+[
+22,
+-54
+]
+],
+"validated": true,
+"method": "natiso-core-phase",
+"board": "PASS 2026-12-09 cv36_2R31 (a6ec91fb) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: same chain at dest row 31 (phase 3), source row 32; no own Z control (0Z29/1Z30 are the same entry's Z at other rows)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+29
+]
+],
+"x": 36,
+"phase": null,
+"rows": [
+30,
+31,
+32
+],
+"bits": [
+[
+-18,
+67
+],
+[
+-17,
+66
+]
+],
+"validated": true,
+"method": "natiso-core",
+"board": "PASS 2026-12-09 cv36_3R31 (0f6f4c50) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: direct link LE(0,-1,I1) -> line 29 at dest row 31 (source row 30); 2-node chain: no valid Z control (empty bits fall back to li_struct's code, 6k), so only the path as a whole is proven; the code is the same (-18,67)(-17,66) as columns 37/38"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+2
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+15,
+61
+],
+[
+19,
+-140
+],
+[
+22,
+-140
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_4R29 (32e3e16f) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_4Z29 (73d567b4) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+21
+],
+[
+"C4",
+0,
+0,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+56
+],
+[
+14,
+56
+],
+[
+15,
+8
+],
+[
+19,
+119
+],
+[
+22,
+119
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_5R32 (c9cc2a87) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+27
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+14,
+28
+],
+[
+15,
+9
+],
+[
+19,
+-8
+],
+[
+21,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_6R31 (dcc25002) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+10
+],
+[
+"C4",
+0,
+0,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+15,
+21
+],
+[
+19,
+85
+],
+[
+22,
+85
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_7R31 (5bf10e35) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+19
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+56
+],
+[
+15,
+9
+],
+[
+15,
+56
+],
+[
+19,
+-24
+],
+[
+21,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_8R31 (3a282c35) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+23
+],
+[
+"C4",
+0,
+-3,
+20
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+12
+],
+[
+15,
+13
+],
+[
+19,
+-20
+],
+[
+21,
+-20
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_9R29 (3a1ffa15) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+14
+],
+[
+"C4",
+0,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+16
+],
+[
+14,
+16
+],
+[
+19,
+94
+],
+[
+21,
+94
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_10R30 (0e97c501) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+27
+],
+[
+"C4",
+0,
+0,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+14,
+28
+],
+[
+15,
+8
+],
+[
+19,
+129
+],
+[
+21,
+128
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_11R32 (3b72ebdc) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+29
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+48
+],
+[
+15,
+49
+],
+[
+19,
+135
+],
+[
+22,
+135
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_12R30 (9541f4df) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_12Z30 (9f142780) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+28
+],
+[
+"C4",
+-1,
+0,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+21
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+26
+],
+[
+-17,
+-5
+],
+[
+-17,
+27
+],
+[
+-16,
+128
+],
+[
+-13,
+128
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+15,
+8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_13R32 (2331052f) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+23
+],
+[
+"C4",
+0,
+0,
+9
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+15,
+45
+],
+[
+19,
+124
+],
+[
+21,
+124
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_14R31 (de8b640c) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+12
+],
+[
+"C4",
+0,
+-3,
+15
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+15,
+9
+],
+[
+15,
+48
+],
+[
+19,
+-53
+],
+[
+21,
+-54
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_15R31 (cef32db5) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+2
+],
+[
+"C4",
+0,
+0,
+0
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+9
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+15,
+40
+],
+[
+19,
+69
+],
+[
+22,
+69
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_16R30 (35da4196) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+27
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+5
+],
+[
+14,
+5
+],
+[
+19,
+-8
+],
+[
+21,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_17R29 (0c7a4810) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+12
+],
+[
+"C4",
+0,
+-3,
+16
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+9
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+41
+],
+[
+14,
+41
+],
+[
+19,
+-48
+],
+[
+21,
+-47
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_18R29 (d8c23734) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+3
+],
+[
+"C4",
+-1,
+-3,
+13
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+28
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-19,
+63
+],
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-16,
+-63
+],
+[
+-14,
+11
+],
+[
+-13,
+-63
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_19R29 (62df4794) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+27
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+12
+],
+[
+15,
+13
+],
+[
+19,
+134
+],
+[
+21,
+135
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_20R31 (9fdff2c7) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_20Z31 (9499c8fe) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+17
+],
+[
+"C4",
+0,
+-3,
+18
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+0
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+13,
+0
+],
+[
+13,
+9
+],
+[
+14,
+1
+],
+[
+15,
+9
+],
+[
+19,
+-29
+],
+[
+21,
+-29
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_21R31 (eb2f1407) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+14
+],
+[
+"C4",
+0,
+-3,
+16
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+15,
+45
+],
+[
+19,
+-47
+],
+[
+21,
+-47
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_22R30 (12bcc294) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+25
+],
+[
+"C4",
+0,
+0,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+56
+],
+[
+15,
+56
+],
+[
+19,
+128
+],
+[
+21,
+128
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_23R30 (0f312e74) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+29
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+12
+],
+[
+15,
+13
+],
+[
+19,
+135
+],
+[
+22,
+135
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_24R31 (ee7015fd) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+12
+],
+[
+"C4",
+0,
+0,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+15,
+8
+],
+[
+15,
+21
+],
+[
+19,
+89
+],
+[
+21,
+89
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_25R32 (4db1dc3d) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+14
+],
+[
+"C4",
+0,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+6
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+25
+],
+[
+15,
+25
+],
+[
+19,
+94
+],
+[
+21,
+94
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_26R31 (3968b4d0) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+0
+],
+[
+"C4",
+0,
+-1,
+0
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+9
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+40
+],
+[
+15,
+8
+],
+[
+15,
+40
+],
+[
+19,
+138
+],
+[
+21,
+139
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_27R32 (c18b1636) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+29
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+1
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+5
+],
+[
+14,
+5
+],
+[
+19,
+-7
+],
+[
+22,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_28R29 (05f860ae) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_28Z29 (5c21aab2) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+14
+],
+[
+"C4",
+0,
+0,
+5
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+0
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+14,
+1
+],
+[
+15,
+8
+],
+[
+19,
+94
+],
+[
+21,
+94
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_29R32 (01d62ab7) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+10
+],
+[
+"C4",
+0,
+0,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+15,
+8
+],
+[
+15,
+21
+],
+[
+19,
+88
+],
+[
+22,
+89
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_30R32 (3b4fb598) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+23
+],
+[
+"C4",
+0,
+0,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+56
+],
+[
+14,
+56
+],
+[
+15,
+8
+],
+[
+19,
+119
+],
+[
+21,
+119
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_31R32 (6b51b47b) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+27
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+57
+],
+[
+14,
+57
+],
+[
+19,
+-8
+],
+[
+21,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_32R30 (37b7b2c9) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+10
+],
+[
+"C4",
+0,
+0,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+0
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+14,
+1
+],
+[
+19,
+88
+],
+[
+22,
+89
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_33R30 (7107295c) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+19
+],
+[
+"C4",
+0,
+0,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+56
+],
+[
+14,
+56
+],
+[
+15,
+8
+],
+[
+19,
+118
+],
+[
+21,
+119
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_34R32 (9d271c3f) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+0
+],
+[
+"C4",
+0,
+-3,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+57
+],
+[
+14,
+57
+],
+[
+19,
+-70
+],
+[
+21,
+-70
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_35R29 (47760c10) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+2
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-17,
+0
+],
+[
+-8,
+-2
+],
+[
+13,
+40
+],
+[
+14,
+44
+],
+[
+15,
+40
+],
+[
+19,
+-140
+],
+[
+22,
+-140
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_36R30 (1f72947f) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_36Z30 (2cb15589) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+14
+],
+[
+"C4",
+0,
+-3,
+17
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+8
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+37
+],
+[
+14,
+37
+],
+[
+15,
+9
+],
+[
+19,
+-44
+],
+[
+21,
+-43
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_37R31 (c29d8104) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+19
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+61
+],
+[
+14,
+60
+],
+[
+19,
+-24
+],
+[
+21,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_38R29 (42484053) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+6
+],
+[
+"C4",
+0,
+0,
+2
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+17
+],
+[
+14,
+17
+],
+[
+15,
+8
+],
+[
+19,
+79
+],
+[
+21,
+78
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_39R32 (8b1e97da) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+8
+],
+[
+"C4",
+0,
+-3,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+8
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+37
+],
+[
+14,
+37
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_40R29 (35edd7f9) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+31
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+48
+],
+[
+15,
+49
+],
+[
+19,
+135
+],
+[
+21,
+135
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_41R30 (50634936) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+27
+],
+[
+"C4",
+0,
+0,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+56
+],
+[
+15,
+56
+],
+[
+19,
+129
+],
+[
+21,
+128
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_42R30 (4ec0d773) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+25
+],
+[
+"C4",
+0,
+0,
+10
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+14,
+28
+],
+[
+15,
+8
+],
+[
+19,
+128
+],
+[
+21,
+128
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_43R32 (482f49ea) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+0
+],
+[
+"C4",
+0,
+-1,
+0
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+15,
+56
+],
+[
+19,
+138
+],
+[
+21,
+139
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_44R31 (a2803e0d) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_44Z31 (9ede8a15) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+4
+],
+[
+"C4",
+0,
+0,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+15,
+21
+],
+[
+19,
+73
+],
+[
+21,
+73
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_45R30 (3fc9a69a) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+21
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+61
+],
+[
+14,
+60
+],
+[
+19,
+-23
+],
+[
+22,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_46R29 (9b2f3987) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+24
+],
+[
+"C4",
+-1,
+-3,
+21
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+17
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-19,
+7
+],
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-16,
+-14
+],
+[
+-15,
+-13
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+15,
+9
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_47R31 (73a54f8b) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+19
+],
+[
+"C4",
+0,
+0,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+17
+],
+[
+14,
+17
+],
+[
+19,
+118
+],
+[
+21,
+119
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_48R30 (2f1f7449) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+9
+],
+[
+"C4",
+-1,
+0,
+4
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+32
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-16,
+21
+],
+[
+-16,
+88
+],
+[
+-15,
+20
+],
+[
+-15,
+89
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+15,
+8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_49R32 (6ea6b50a) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+14
+],
+[
+"C4",
+0,
+-3,
+17
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+13,
+56
+],
+[
+15,
+56
+],
+[
+19,
+-44
+],
+[
+21,
+-43
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_50R29 (6d039355) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+23
+],
+[
+"C4",
+0,
+0,
+8
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+13,
+17
+],
+[
+14,
+17
+],
+[
+19,
+119
+],
+[
+21,
+119
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_51R30 (52c23544) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+2
+],
+[
+"C4",
+0,
+0,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+4
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+16
+],
+[
+14,
+16
+],
+[
+19,
+72
+],
+[
+22,
+73
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_52R31 (765116fa) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_52Z31 (992c3d8b) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+12
+],
+[
+"C4",
+0,
+-3,
+16
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+15,
+45
+],
+[
+19,
+-48
+],
+[
+21,
+-47
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_53R30 (0dff0f84) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+17
+],
+[
+"C4",
+0,
+0,
+7
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+61
+],
+[
+14,
+60
+],
+[
+19,
+112
+],
+[
+21,
+112
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_54R31 (ad83be3a) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+0
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-17,
+0
+],
+[
+-8,
+-2
+],
+[
+13,
+40
+],
+[
+14,
+44
+],
+[
+15,
+40
+],
+[
+19,
+-140
+],
+[
+21,
+-140
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_55R30 (f3320c34) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+29
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+14,
+28
+],
+[
+15,
+9
+],
+[
+19,
+-7
+],
+[
+22,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_56R31 (926008e1) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+8
+],
+[
+"C4",
+0,
+0,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+15,
+21
+],
+[
+19,
+85
+],
+[
+21,
+85
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_57R31 (9e4c6063) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+29
+],
+[
+"C4",
+0,
+-3,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+43
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+57
+],
+[
+14,
+57
+],
+[
+16,
+0
+],
+[
+18,
+0
+],
+[
+19,
+-7
+],
+[
+22,
+-8
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_58R30 (a0d527f9) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+6
+],
+[
+"C4",
+0,
+-3,
+13
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+14
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+-12,
+-2
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+19,
+-63
+],
+[
+21,
+-63
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_59R29 (77cacea2) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+4
+],
+[
+"C4",
+0,
+-3,
+13
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+14
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+-12,
+-2
+],
+[
+13,
+64
+],
+[
+14,
+65
+],
+[
+19,
+-64
+],
+[
+21,
+-63
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_60R29 (ca994c7c) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_60Z29 (c5aff689) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+6
+],
+[
+"C4",
+0,
+0,
+2
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+56
+],
+[
+14,
+56
+],
+[
+19,
+79
+],
+[
+21,
+78
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_61R30 (a0026767) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+19
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+12
+],
+[
+15,
+13
+],
+[
+19,
+-24
+],
+[
+21,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_62R30 (1b3d079a) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+17
+],
+[
+"C4",
+0,
+0,
+6
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+7
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+14,
+28
+],
+[
+19,
+109
+],
+[
+21,
+108
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_63R30 (98321bf4) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+25
+],
+[
+"C4",
+0,
+0,
+9
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+10
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+15,
+45
+],
+[
+19,
+125
+],
+[
+21,
+124
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_64R31 (9bdd6557) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+17
+],
+[
+"C4",
+0,
+0,
+6
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+61
+],
+[
+14,
+60
+],
+[
+15,
+8
+],
+[
+19,
+109
+],
+[
+21,
+108
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_65R32 (6020fc5d) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+8
+],
+[
+"C4",
+0,
+0,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+6
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+25
+],
+[
+15,
+25
+],
+[
+19,
+85
+],
+[
+21,
+85
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_66R30 (8c07643b) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 29), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+6
+],
+[
+"C4",
+0,
+-3,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+9
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+41
+],
+[
+14,
+41
+],
+[
+19,
+-58
+],
+[
+21,
+-58
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_67R30 (5d117971) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+19
+],
+[
+"C4",
+0,
+0,
+7
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+61
+],
+[
+14,
+60
+],
+[
+19,
+113
+],
+[
+21,
+112
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_68R31 (c5e88c24) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_68Z31 (b8f30c9b) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+2,
+0
+],
+[
+"C4",
+0,
+-2,
+12
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+13
+]
+],
+"x": 36,
+"phase": 1,
+"rows": [
+29
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-14,
+11
+],
+[
+15,
+61
+],
+[
+19,
+-140
+],
+[
+21,
+-140
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_69R29 (daf09072) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 29 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+6
+],
+[
+"C4",
+0,
+-3,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+57
+],
+[
+14,
+57
+],
+[
+15,
+9
+],
+[
+19,
+-58
+],
+[
+21,
+-58
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_70R31 (6d0596cc) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+7
+],
+[
+"C4",
+-1,
+0,
+3
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+32
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-16,
+21
+],
+[
+-16,
+84
+],
+[
+-15,
+20
+],
+[
+-15,
+85
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_71R31 (f41e43ab) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+31
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+6
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+24
+],
+[
+14,
+24
+],
+[
+15,
+8
+],
+[
+19,
+135
+],
+[
+21,
+135
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_72R32 (80b4db99) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+8
+],
+[
+"C4",
+0,
+-3,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+57
+],
+[
+14,
+57
+],
+[
+15,
+9
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_73R31 (e55f1226) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+31
+],
+[
+"C4",
+0,
+0,
+11
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-18,
+42
+],
+[
+-17,
+-5
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+12
+],
+[
+15,
+13
+],
+[
+19,
+135
+],
+[
+21,
+135
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_74R31 (abdb5b6d) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 30), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+21
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+3
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+12
+],
+[
+15,
+13
+],
+[
+19,
+-23
+],
+[
+22,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_75R30 (f8b95ff2) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+8
+],
+[
+"C4",
+0,
+-3,
+14
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+9
+]
+],
+"x": 36,
+"phase": 2,
+"rows": [
+30
+],
+"bits": [
+[
+-18,
+1
+],
+[
+-18,
+43
+],
+[
+-17,
+0
+],
+[
+-17,
+43
+],
+[
+-7,
+-2
+],
+[
+-2,
+-1
+],
+[
+13,
+41
+],
+[
+14,
+41
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_76R30 (8f159950) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 30 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11; Z control cv36_76Z30 (54e4d863) FAIL 3x (0 bytes)"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+1,
+21
+],
+[
+"C4",
+0,
+-3,
+19
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+12
+]
+],
+"x": 36,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+13,
+56
+],
+[
+15,
+9
+],
+[
+15,
+56
+],
+[
+19,
+-23
+],
+[
+22,
+-24
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_77R31 (cbecff73) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 31 (source row 32), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-1,
+2
+],
+[
+"C4",
+0,
+0,
+0
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+11
+]
+],
+"x": 36,
+"phase": 0,
+"rows": [
+32
+],
+"bits": [
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-5,
+-2
+],
+[
+13,
+9
+],
+[
+15,
+8
+],
+[
+15,
+48
+],
+[
+19,
+69
+],
+[
+22,
+69
+]
+],
+"validated": true,
+"board": "PASS 2026-12-09 cv36_78R32 (32edfaf5) 3x518 bytes, 0 mismatched blocks",
+"note6n_board": "6n: single-row cleaned natiso code of dest row 32 (source row 31), byte-stream ladder D11 -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> C11"
+}
+]

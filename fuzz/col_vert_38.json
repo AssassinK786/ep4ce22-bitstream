@@ -18440,5 +18440,210 @@
 "board": "PASS 2026-12-09 cv38_111F27 (d4b4df7f) 3x518 bytes, 0 mismatched blocks",
 "note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:27) of entry 111 at dest row 27; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 111 stays FAIL",
 "src6m": 111
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+4
+],
+[
+"C4",
+0,
+-1,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+27
+],
+"bits": [
+[
+15,
+9
+],
+[
+15,
+21
+],
+[
+19,
+-282
+],
+[
+19,
+143
+],
+[
+21,
+143
+],
+[
+22,
+-282
+]
+],
+"validated": false,
+"row": 27,
+"method": "forced_iso",
+"src6n": 198,
+"note6n": "6n: row-specific forced_iso code (fz6m cvi:27); rbf cv38_198F27_open.rbf built, board-tested 2026-12-09 (see board)",
+"board": "FAIL 2026-12-09 cv38_198F27 (bc4f4711)",
+"note6m_board": "6n: forced code at row 27 FAIL 3x (0 bytes); 198 stays FAIL"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+-2,
+4
+],
+[
+"C4",
+0,
+-1,
+1
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+5
+]
+],
+"x": 38,
+"phase": 3,
+"rows": [
+31
+],
+"bits": [
+[
+-16,
+45
+],
+[
+-15,
+44
+],
+[
+-12,
+-1
+],
+[
+-3,
+-1
+],
+[
+15,
+21
+],
+[
+19,
+143
+],
+[
+21,
+143
+]
+],
+"validated": false,
+"row": 31,
+"method": "forced_iso",
+"src6n": 198,
+"note6n": "6n: row-specific forced_iso code (fz6m cvi:31); rbf cv38_198F31_open.rbf built, board-tested 2026-12-09 (see board)",
+"board": "FAIL 2026-12-09 cv38_198F31 (7c9e602d)",
+"note6m_board": "6n: forced code at row 31 FAIL 3x; 198 stays FAIL"
+},
+{
+"chain": [
+[
+"LE_BUFFER",
+0,
+3,
+30
+],
+[
+"C4",
+-1,
+-1,
+22
+],
+[
+"LOCAL_INTERCONNECT",
+0,
+0,
+28
+]
+],
+"phase": 1,
+"x": 38,
+"bits": [
+[
+-19,
+63
+],
+[
+-18,
+-6
+],
+[
+-17,
+-5
+],
+[
+-17,
+62
+],
+[
+-16,
+-147
+],
+[
+-15,
+-148
+],
+[
+-7,
+-2
+],
+[
+12,
+-14
+],
+[
+13,
+56
+],
+[
+14,
+57
+],
+[
+15,
+-35
+]
+],
+"rows": [
+25
+],
+"validated": true,
+"suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
+"row": 25,
+"method": "forced_iso",
+"src6n": 111,
+"note6n": "6n: row-specific forced_iso code (fz6m cvi:25); rbf cv38_111F25_open.rbf built, board-tested 2026-12-09 (see board)",
+"board": "PASS 2026-12-09 cv38_111F25 (bc10e228) 3x518 bytes, 0 mismatched blocks",
+"note6m_board": "6n: row-specific forced_iso code (cvi:25) of entry 111 at dest row 25; Z control cv38_111Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
 }
 ]
