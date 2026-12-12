@@ -34,7 +34,7 @@ else:
 CACHE="work/logs/6r_cache.json"
 cache=json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 rnd=int(os.environ.get("RND","0"))
-def key(us): return base+"|"+mode+"|"+",".join(str(i) for i in sorted(us))
+def key(us): return base+"|"+mode+"|"+",".join(str(b) for b in sorted(b for u in us for b in units[u]))
 def build(us,name):
     m=Rbf.load(f"work/{base}_open.rbf")
     for u in us:
