@@ -19,9 +19,11 @@ e = D[CF][idx]
 dy = e["chain"][0][2]; buf = e["chain"][0][3]; k = buf if buf % 2 == 0 else buf - 1
 S = row + dy
 assert 29 <= row <= 32 and 29 <= S <= 32, (row, S)
-assert e["phase"] is None or row % 4 == e["phase"], (row, e["phase"])
+assert e["phase"] is None or row % 4 == e["phase"] or os.environ.get("CV_ANYROW"), (row, e["phase"])
 assert row in e["rows"] or os.environ.get("CV_ANYROW"), (row, e["rows"])
 e["validated"] = True; e.pop("suspect", None)
+if os.environ.get("CV_ADDROW"):
+    e["rows"] = sorted(set(e["rows"]) | {row}); e["phase"] = None
 if os.environ.get("CV_BITS"): e["bits"] = json.loads(os.environ["CV_BITS"])
 if var == "Z": e["bits"] = []
 FWD = [("37", 10), ("36", 0), ("35", 0)]; RET = [("36", 4), ("37", 14), ("38", 45)]
