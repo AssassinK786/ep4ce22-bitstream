@@ -344,6 +344,8 @@ if TREE:
             if e[0] == "cram" and model.get(tuple(e[1:4]), (None,))[0] != e[4]:
                 model[tuple(e[1:4])] = (e[4], "CLOCK-tree")
 # ---- check, assemble, residual
+if os.environ.get("PROV_DUMP"):      # 6r: provenance of every modelled bit (debug only)
+    json.dump({",".join(map(str,k)): [v[0], v[1]] for k, v in model.items()}, open(os.environ["PROV_DUMP"], "w"))
 score = collections.Counter()
 wrongs = collections.defaultdict(list)
 for pos, (val, src) in model.items():

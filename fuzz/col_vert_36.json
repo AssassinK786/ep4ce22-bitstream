@@ -862,6 +862,10 @@
 "board_other_row6p": [
 "INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_13R20 (58c520c5) row 20, source row 19",
 "FAIL 2026-12-11 cv36y_13Z20 (dc622549) Z control"
+],
+"board_other_row6r": [
+"PASS 2026-12-12 cv36y_13R20 (433ea4ac) 3x518 row 20, source row 19 (row-21 ports + row-20 clock gap, note6r)",
+"FAIL 2026-12-12 cv36y_13Z20 (5c4e99ec) Z control"
 ]
 },
 {
@@ -1320,6 +1324,10 @@
 "board_other_row6p": [
 "INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_20R19 (f3b9fe4b) row 19, source row 18",
 "FAIL 2026-12-11 cv36y_20Z19 (21eb4697) Z control"
+],
+"board_other_row6r": [
+"PASS 2026-12-12 cv36y_20R19 (97a61ad6) 3x518 row 19",
+"FAIL 2026-12-12 cv36y_20Z19 (d88efeb0) Z control"
 ]
 },
 {

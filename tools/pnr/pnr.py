@@ -1030,6 +1030,8 @@ def route(les, pos):
             # datac) gives a mask Quartus rejects (Error 14038) and failed on the board (lfsr2c, chD, 2026-11-30);
             # PNR_ARITH_DATAC=1 restores the old behaviour.
             pset = (["datad", "datac"] if e["lut"].get("ft") else PORTS) if not ar_ else (["dataa", "datab", "datac"] if ar_["i"] == 0 and os.environ.get("PNR_ARITH_DATAC") else ["dataa", "datab"])
+            if lab[1] <= int(os.environ.get("PNR_CDROWS", "21")) and not ar_:     # 6r: Quartus-style ports (datac/datad first) in LABs of rows <= 21 (PNR_CDROWS=0: off); dataa/datab there FAIL on the board with the full row-21 clock tree
+                pset = sorted(pset, key=lambda p_: {"datac": 0, "datad": 1}.get(p_, 2))
             for perm in itertools.permutations(pset, len(uniq)):
                 plan, added = [], []
                 ok = True
