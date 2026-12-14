@@ -18817,7 +18817,9 @@
   "src6n": 198,
   "suspect": "6o: board FAIL at row 19",
   "src6o": 198,
-  "board": "FAIL 2026-12-11 cv38_198F19 (4f47e16f) 3x0 bytes",
-  "note6o": "6o: row-specific forced_iso code (var6l cvi:19, fz of 6n) of entry 198 at dest row 19 (source row 17; built with PNR_MAXCOST=301: the 17-LAB ladder costs exactly 300 = 28 vertical links x 10 + chain 20); Z control cv38_198Z19 (d723add9) FAIL 3x as well; 198 still has no passing row"
+  "board": "FAIL 2026-12-14 cv38_198F19 (7331496e, rebuilt with 6r ladder + PNR_MAXCOST fix) 3x0 bytes",
+  "note6o": "6o: row-specific forced_iso code (var6l cvi:19, fz of 6n) of entry 198 at dest row 19 (source row 17; built with PNR_MAXCOST=301: the 17-LAB ladder costs exactly 300 = 28 vertical links x 10 + chain 20); Z control cv38_198Z19 (d723add9) FAIL 3x as well; 198 still has no passing row",
+  "board_6s": "FAIL 3x0 bytes (cv38_198F19 7331496e), Z cv38_198Z19 (6be0f5b5) FAIL 3x0 bytes; echo4 a36f70c9 3x518 before and after, valid",
+  "note6s": "6s: rebuilt in the current flow (row-21 clock tables, Quartus-style LUT ports). Old \"FAILED slot nod\" = placer cut-off PNR_CHAIN_SHUFFLE cost>=300 hit by the exact-300 ladder for every slot (nod is just the last slot tried); fixed in tools/cv38/build.py. Still FAIL, so not validated."
  }
 ]

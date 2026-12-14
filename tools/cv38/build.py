@@ -58,6 +58,10 @@ for xf in ("fuzz/col_vert_37.json", "fuzz/col_vert_39.json"):     # same-triple 
     json.dump(o, open(xf, "w"), indent=1)
 try:
     env = dict(os.environ, J="1", PNR_COLV_ONLY=",".join(str(h[3]) for h in e["chain"]))
+    # 6s: the placer rejects cost >= 300 (PNR_CHAIN_SHUFFLE); a long ladder (28 vertical links x 10 + chain 20 = 20*(hi-lo) = 300 for
+    # rows 17..32, e.g. cv38_198F19) costs exactly 300 without any violation ("FAILED slot nod" = every slot tried was cut off).
+    # Raise the cut-off just above the ladder's base cost; violations add >= 300, so they are still rejected.
+    if not os.environ.get("PNR_MAXCOST") and 20 * (hi - lo) >= 300: env["PNR_MAXCOST"] = str(20 * (hi - lo) + 1)
     r = subprocess.run(["nice", "-n", "19", "python3", "tools/pnr/auto.py", v, name, "--labs", labarg,
         "--pins", "tools/cv38/hop.pins", "--bundle", "gpioin2", "--place", f"work/pnr/{name}.place", "--validated"],
         env=env, capture_output=True, text=True)
