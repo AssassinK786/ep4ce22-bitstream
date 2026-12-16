@@ -13174,6 +13174,32 @@
   ],
   "bits": [
    [
+    15,
+    36
+   ],
+   [
+    19,
+    -117
+   ],
+   [
+    21,
+    -117
+   ]
+  ],
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_207W29 (0047a0f0) 3x518 bytes, 0 mismatched blocks; slot 6 (cv38_207W29s6) and the entry's old 8 bits (cv38_207WE29) pass too",
+  "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N14 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+  "rows_pass": [],
+  "rows_fail": [
+   29,
+   25
+  ],
+  "status6k": "FAIL: single measured row: no other row to retest",
+  "hypothesis6k": "bit decode: sibling 186 (same C4 16 / LI 8 / phase 1, source slot 12 vs 14) has (19,-118),(21,-117); this entry has (19,-117),(21,-117): the (19,.) bit looks off by one (probably (19,-118) belongs; compare 6k note)",
+  "status6l": "FAIL: entry, corrected (19,-118), raw row-29 (c slots 14/6/20) and raw row-25 code all fail",
+  "note6l": "6l: (19,-117) is what Quartus emits at rows 25 and 29 (slot 14); the sibling-bit hypothesis is refuted on the board",
+  "bits_before6t": [
+   [
     -14,
     10
    ],
@@ -13206,18 +13232,8 @@
     -282
    ]
   ],
-  "validated": false,
-  "board": "FAIL 2026-12-08 cv38_207R (0fb48e19) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-  "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N14 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
-  "rows_pass": [],
-  "rows_fail": [
-   29,
-   25
-  ],
-  "status6k": "FAIL: single measured row: no other row to retest",
-  "hypothesis6k": "bit decode: sibling 186 (same C4 16 / LI 8 / phase 1, source slot 12 vs 14) has (19,-118),(21,-117); this entry has (19,-117),(21,-117): the (19,.) bit looks off by one (probably (19,-118) belongs; compare 6k note)",
-  "status6l": "FAIL: entry, corrected (19,-118), raw row-29 (c slots 14/6/20) and raw row-25 code all fail",
-  "note6l": "6l: (19,-117) is what Quartus emits at rows 25 and 29 (slot 14); the sibling-bit hypothesis is refuted on the board"
+  "note6t": "6t: only the bits Quartus's board-passing bitstream of the same placement has set; the others were measurement artefacts",
+  "board_z": "FAIL 2026-12-16 cv38_207WZ29 (947a169a) 0 bytes x3"
  },
  {
   "chain": [

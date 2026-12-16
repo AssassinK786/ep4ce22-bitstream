@@ -1802,3 +1802,12 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - Entry 198 at rows 27 (entry 276) and 31 (entry 277) with the same three core bits: PASS 3x518 each (cv38_198L27, cv38_198L31; work/logs/6t_198_board.txt). 198 now passes at rows 19, 27 and 31. col_vert_38 entries/validated/board PASS: 281/261/209. regress_ft.sh 22/22 SAME (regress_6t5.log).
 - 207: other register slots (6, 20) and Quartus's bits of row 32 or of rows 31+32 do not fix it either (work/logs/6t_207_board.txt).
 - Direct vertical hops, real controls (PNR_ZSKIP: no code at all for the hop under test; work/logs/6t_direct_board.txt): 34:15 row 31, 36:3 rows 31 and 33, 37:24 row 31, 41:0 row 32, 38:0 and 38:59 (row-29 ladder) all PASS with the code and FAIL without it.
+
+6t part 3. Entry 207 fixed; entries that could not be built (2026-12-16; logs work/logs/6t_207_ddmin*.txt, 6t_207_bits.txt, 6t_207_board.txt, 6t_regress_part3.txt).
+- 207: delta debugging between our failing and Quartus's passing bitstream ends at one bit, (1877,109,0) = (19,-118) seen from row 29. The pin table gpioin2 sets it: the table was measured with all LEDs routed and brings the route of an LED this design does not use. The bit selects source buffer 12 (entry 186) on C4 I16 next to our buffer 14, so two sources drive one wire.
+- Rule: blinky_gen.py lists the select bits of the other sources of every wire chain in use (entries with the same wires and line, another buffer); emit.py leaves those out of the pin table (WIREOFF0=1: old behaviour).
+- Board: 207 at row 29 PASS 3x518 with the three core bits (slots 14 and 6) and with its old 8 bits; Z control FAIL. The rebuilt file differs from the failing one in exactly that bit.
+- "no routable placement found" for 18 untested column-38 entries was our placer, not the device: a chain code repeats every 4 rows, so the code under test also links another row pair of the test ladder, and the cost function then rejected the normal direct link there. pnr.py now accepts the direct link.
+- Test layouts (tools/cv38/build.py): entries whose source register is in slot 0 of row 30 or 31 step over that row with chain 38:48 or 38:152. 76, 83, 143, 187 use line 5, which input pin D11 uses at row 32: build them at row 28. 202 needs the output pin's cell at row 32: build it at row 27.
+- All 18 build now, with Z controls; board results not included here.
+- col_vert_38 entries/validated/board PASS: 281/262/212. regress_ft.sh 22/22 SAME.

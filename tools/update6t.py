@@ -29,6 +29,8 @@ rec("cv36z_3R33", 36, 3, "board_row33"); rec("dh36_Z33", 36, 3, "board_z_row33")
 Z = " Z = no code at all for this hop (PNR_ZSKIP)"
 for n, c, i in (("dh34_Z31", 34, 15), ("dh36_Z31", 36, 3), ("dh37_Z31", 37, 24), ("dh41_Z32", 41, 0), ("dh38_Zup", 38, 0), ("dh38_Zdn", 38, 59)): rec(n, c, i, "board_z", txt=Z)
 for i in (0, 59): rec("dh38_R29", 38, i, txt=" (every link of this ladder uses the hop)")
+rec("cv38_207W29", 38, 207, bits=[[15, 36], [19, -117], [21, -117]], txt="; slot 6 (cv38_207W29s6) and the entry's old 8 bits (cv38_207WE29) pass too")
+rec("cv38_207WZ29", 38, 207, "board_z")
 if "--apply" in sys.argv:
     for c, d in D.items():          # keep each file's own layout, write only what changed
         p = f"fuzz/col_vert_{c}.json"; old = open(p).read()

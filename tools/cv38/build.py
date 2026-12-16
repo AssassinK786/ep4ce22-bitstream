@@ -36,14 +36,17 @@ CS = os.environ.get("CSLOT"); NOD = CS == "nod"; CS = None if CS in (None, "", "
 add("b", 38, S, k); add("c", 38, row, CS)
 if row == 33: add("d", 38, 33, 30)
 else:
-    if not NOD: add("d", 38, row, 0 if row != 32 else None)
+    # 6t: b in slot 0 of row 30 or 31 also blocks the up ladder; step over that row with a board-proven two-row chain:
+    # 29 -> 31 (38:48, I12 -> C4 4 -> LI 1) or 30 -> 32 (38:152, I4 -> C4 1 -> LI 4)
+    OVER = {30: (12, "12,4,1"), 31: (4, "4,1,4")}.get(S) if k == 0 and row < S else None
+    if not NOD: add("d", 38, row, (OVER[0] if OVER and row == S - 1 else 0) if row != 32 else None)
     # 6t: source register b in slot 0 of a row the up ladder also crosses (dy > 0): two registers in one cell. Skip that row with the
     # proven two-row chain 38:196 (I4 -> C4 1 -> LI 6, dest row % 4 == 2).
-    DET = dy == 2 and k == 0 and S < 32 and row != 33
+    DET = dy == 2 and k == 0 and S < 32 and row != 33 and not OVER
     if DET: assert (S + 1) % 4 == 2, "detour chain 38:196 needs dest row % 4 == 2"
     for y in range(row + 1, 32):
-        if DET and y == S: continue
-        add(f"u{y}", 38, y, 4 if DET and y == S - 1 else 0)
+        if (DET or OVER) and y == S: continue
+        add(f"u{y}", 38, y, OVER[0] if OVER and y == S - 1 else 4 if DET and y == S - 1 else 0)
 add("t", 38, 32, None)
 lo, hi = min(S, row), max(32, S, row)
 labs = [(38, y) for y in ([hi] + [yy for yy in range(32, lo - 1, -1) if yy != hi] if hi > 32 else range(32, lo - 1, -1))]
@@ -63,7 +66,7 @@ for xf in ("fuzz/col_vert_37.json", "fuzz/col_vert_39.json"):     # same-triple 
         if [h[3] for h in q["chain"]] == trip: q["validated"] = False
     json.dump(o, open(xf, "w"), indent=1)
 try:
-    env = dict(os.environ, J="1", PNR_COLV_ONLY=",".join(str(h[3]) for h in e["chain"]) + (";4,1,6" if row != 33 and DET else ""))
+    env = dict(os.environ, J="1", PNR_COLV_ONLY=",".join(str(h[3]) for h in e["chain"]) + (";4,1,6" if row != 33 and DET else "") + (";" + OVER[1] if row != 33 and OVER else ""))
     # 6s: the placer rejects cost >= 300 (PNR_CHAIN_SHUFFLE); a long ladder (28 vertical links x 10 + chain 20 = 20*(hi-lo) = 300 for
     # rows 17..32, e.g. cv38_198F19) costs exactly 300 without any violation ("FAILED slot nod" = every slot tried was cut off).
     # Raise the cut-off just above the ladder's base cost; violations add >= 300, so they are still rejected.

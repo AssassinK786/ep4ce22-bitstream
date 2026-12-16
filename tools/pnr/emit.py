@@ -34,10 +34,17 @@ for _f in ("clock_tree2.json", "clock_tree3.json", "clock_tree_pnr.json"):
     for _t in json.load(open(R + "/fuzz/" + _f)).values():
         TREEPOS |= {tuple(e[:4]) for e in _t if e[0] == "cram"}
 skipped = 0
+# 6t: bits that would select a second source on a wire this design uses (blinky_gen.py): never from a pin table
+_wf = f"{R}/work/{name}_wireoff.json"
+WIREOFF = set() if os.environ.get("WIREOFF0") or not os.path.exists(_wf) else {tuple(p_) for p_ in json.load(open(_wf))}
+woff = []
 for pin in (["bundle"] if used else []):     # the pins were measured together: one table for all of them
     for e in ALL["bits"]:
         if tuple(e[:4]) in TREEPOS:
             skipped += 1
+            continue
+        if e[0] == "cram" and e[4] and tuple(e[1:4]) in WIREOFF:
+            woff.append(tuple(e[1:4]))
             continue
         if e[0] == "cram":
             key, (f, b, k, v) = ("c", e[1], e[2], e[3]), e[1:]
@@ -93,5 +100,7 @@ rb.save(out)
 print(f"emit: clock tree {env['TREE']} for LAB rows {sorted(_ys)}; bundle entries on clock-tree positions skipped: {skipped}")
 print(f"emit: {name}: pins {sorted(used)} + A15/R8 by the models; inverted {info.get('inverted_pins', [])}; {len(setbits)} table bits; "
       f"conflicts {len(conflicts)}; container {rb.check() or 'OK'} -> {out}")
+if woff:
+    print("emit: pin table bits left out (second source on a used wire):", woff)
 for c in conflicts[:10]:
     print("  ", c)

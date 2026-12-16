@@ -525,6 +525,11 @@ def place(les, labs, fixed_names, seed, init=None, noft=False):
                 if REACH.get((s, t), set()) & {n_, n_ + 1}:
                     c += 20                            # a decoded R4/C4 route exists from this LE's buffers
                     continue
+                if SHUFC and REACH.get((s, t)) and s[0] == t[0] == 38 and abs(dy) == 1 and not PROVEN and n_ == (30 if dy == -1 else 0):
+                    xcnt[(s, t)] -= 1                  # 6t: the direct vertical link fits this LE; a decoded C4 route between the same
+                    cross[(s, t)] += 1                 # LABs (codes repeat every 4 rows) is no reason to reject it
+                    c += 10
+                    continue
                 if SHUFC and REACH.get((s, t)):
                     c += 300                           # a decoded route exists, but from other LE positions
                     continue

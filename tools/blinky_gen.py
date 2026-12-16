@@ -303,6 +303,7 @@ COLV = [e for f_ in _glob.glob(R + "/fuzz/col_vert_*.json") for e in json.load(o
         if not (os.environ.get("PNR_VALIDATED_ONLY") and e.get("validated") is False)]
 if os.environ.get("PNR_HORIZ"):        # horizontal hops (tools/row_horiz.py), validated only; same chain format
     COLV += [e for f_ in _glob.glob(R + "/fuzz/row_horiz_*.json") for e in json.load(open(f_)) if e.get("validated")]
+WIREOFF, WIREOWN = set(), set()
 _into = collections.defaultdict(list)
 for a, b in pips:
     _into[b].append(a)
@@ -343,6 +344,14 @@ for b in list(_into):
             for df, db in e["bits"]:
                 model.pop(absbit(x, y, df, db), None)
                 put(absbit(x, y, df, db), 1, "COLV")
+            # 6t: select bits of other sources of the same wire (entries with the same wires and line, another buffer): the pin
+            # tables, applied later by emit.py, must not set them (207: (19,-118) = source 12 of C4 I16, set by an unused LED's route)
+            _mine = {absbit(x, y, df, db) for df, db in e["bits"]}
+            for q in COLV:
+                if q["x"] == x and q["phase"] in (None, y % 4) and q.get("row") in (None, y) and len(chain) > 2 and \
+                        q["chain"][1:] == chain[1:] and q["chain"][0] != chain[0]:
+                    WIREOFF.update(absbit(x, y, df, db) for df, db in q["bits"])
+            WIREOWN.update(_mine)
 
 # measured clock-tree tables are exact for their LAB set: they win over LAB-relative rules (e.g. FEAT (18,30) of a
 # column-37 LAB lands in the spine frames 1836..1837 between columns 37 and 38, where it does not apply)
@@ -371,6 +380,7 @@ mo = Rbf(out.d); mo.fix_crcs()
 mo_cram = sum(bin(mo.d[F0 + FLEN * f + b] ^ qrt.d[F0 + FLEN * f + b]).count("1") for f in range(NFRAMES) for b in range(1, 296))
 mo_per = sum(1 for k in range(PERIPH_LEN // 4) if mo.d[PERIPH + 4 * k] != qrt.d[PERIPH + 4 * k])
 mo_identical = bytes(mo.d) == bytes(qrt.d)
+json.dump(sorted(p_ for p_ in WIREOFF - WIREOWN if model.get(p_, (0,))[0] == 0), open(f"{R}/work/{DESIGN}_wireoff.json", "w"))
 mo.save(R + ("/work/blinky_model_only.rbf" if DESIGN == "bl_full" else f"/work/{DESIGN}_model_only.rbf"))
 
 resid = collections.Counter()
