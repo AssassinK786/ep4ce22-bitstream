@@ -1811,3 +1811,9 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - Test layouts (tools/cv38/build.py): entries whose source register is in slot 0 of row 30 or 31 step over that row with chain 38:48 or 38:152. 76, 83, 143, 187 use line 5, which input pin D11 uses at row 32: build them at row 28. 202 needs the output pin's cell at row 32: build it at row 27.
 - All 18 build now, with Z controls; board results not included here.
 - col_vert_38 entries/validated/board PASS: 281/262/212. regress_ft.sh 22/22 SAME.
+
+6t part 4. Board results for the column-38 entries that could not be built before (2026-12-16; tools/update6t.py; logs work/logs/6t_n38_board.txt, 6t_low_board.txt, 6t_regress_part4.txt).
+- PASS 3x518 with a failing Z control, echo baseline PASS before and after each design: 53, 68, 76, 83, 84, 85, 92, 99, 103, 107, 108, 143, 187, 202, 204, 242 (16 of 16). 76, 83, 143, 187 were tested at row 28 and 202 at row 27, not at the row where the code was measured (same row phase).
+- 111 and 113 hold no bits (the code differs per row), so they cannot pass; marked superseded. Their chains work with the row-specific entries: 111 at rows 23, 25, 27, 29; 113 at rows 25, 27, 29 and now 23 (new entry 281, forced_iso code, PASS, Z FAIL).
+- Open: forced_iso codes of 111 at rows 21 and 19 and of 113 at rows 21 and 19 FAIL (0 bytes). Not added to the table.
+- col_vert_38 entries/validated/board PASS: 282/279/229. Unvalidated: 111, 113, 198 (198 has row-specific entries too). regress_ft.sh 22/22 SAME.

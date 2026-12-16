@@ -31,6 +31,24 @@ for n, c, i in (("dh34_Z31", 34, 15), ("dh36_Z31", 36, 3), ("dh37_Z31", 37, 24),
 for i in (0, 59): rec("dh38_R29", 38, i, txt=" (every link of this ladder uses the hop)")
 rec("cv38_207W29", 38, 207, bits=[[15, 36], [19, -117], [21, -117]], txt="; slot 6 (cv38_207W29s6) and the entry's old 8 bits (cv38_207WE29) pass too")
 rec("cv38_207WZ29", 38, 207, "board_z")
+# 6t part 4: entries that could not be built before; moved = tested at another row of the same phase (line 5 / output cell busy at row 32)
+for i, r in ((53, 28), (68, 28), (76, 28), (83, 28), (84, 27), (85, 28), (92, 27), (99, 25), (103, 27), (107, 28), (108, 28), (143, 28),
+             (187, 28), (202, 27), (204, 29), (242, 30)):
+    mv = "" if r in D[38][i]["rows"] else f"; tested at row {r}, measured at row {D[38][i]['rows'][0]}"
+    rec(f"n38_{i}R{r}", 38, i, txt=mv); rec(f"n38_{i}Z{r}", 38, i, "board_z")
+# 111 and 113 hold no bits; their real codes are row-specific entries. Lower rows, forced_iso codes (fz6l.py, var6l.py cvi):
+for i, r in ((111, 21), (111, 19), (113, 23), (113, 21), (113, 19)):
+    n = f"cv38_{i}R{r}f"
+    if n in res and not res[n][0]: D[38][i].setdefault("rows_fail_6t", []); D[38][i]["rows_fail_6t"] = sorted(set(D[38][i]["rows_fail_6t"] + [r]))
+    if n not in res or not res[n][0] or any(e["chain"] == D[38][i]["chain"] and e.get("row") == r for e in D[38]): continue
+    bits = next(json.loads(l.split(" ", 1)[1]) for l in open("work/logs/6t_low_bits.txt") if l.startswith(n + " "))
+    D[38].append({"chain": D[38][i]["chain"], "x": 38, "phase": r % 4, "rows": [r], "bits": bits, "validated": False, "row": r,
+                  "method": "forced_iso", "src6t": i})
+    j = len(D[38]) - 1; rec(n, 38, j); rec(f"cv38_{i}Z{r}f", 38, j, "board_z")
+for i in (111, 113):
+    q = [j for j, e in enumerate(D[38]) if j != i and e["chain"] == D[38][i]["chain"] and e.get("validated")]
+    if "--apply" in sys.argv and any(n.startswith(f"cv38_{i}R") for n in res):
+        D[38][i]["superseded"] = "no bits (the code differs per row): use the row-specific entries " + ", ".join(map(str, q))
 if "--apply" in sys.argv:
     for c, d in D.items():          # keep each file's own layout, write only what changed
         p = f"fuzz/col_vert_{c}.json"; old = open(p).read()

@@ -2609,9 +2609,10 @@
     89
    ]
   ],
-  "validated": false,
+  "validated": true,
   "method": "natiso-core-phase",
-  "suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+  "board": "PASS 2026-12-16 n38_53R28 (9bc09bba) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_53Z28 (95a5c49f) 0 bytes x3"
  },
  {
   "chain": [
@@ -3332,9 +3333,10 @@
     89
    ]
   ],
-  "validated": false,
+  "validated": true,
   "method": "natiso-core-phase",
-  "suspect": "dest select is not 2 bits (row-parity bit dropped?)"
+  "board": "PASS 2026-12-16 n38_68R28 (5b899f88) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_68Z28 (163250aa) 0 bytes x3"
  },
  {
   "chain": [
@@ -3798,7 +3800,9 @@
     135
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_76R28 (b391ce97) 3x518 bytes, 0 mismatched blocks; tested at row 28, measured at row 32",
+  "board_z": "FAIL 2026-12-16 n38_76Z28 (e3e2087f) 0 bytes x3"
  },
  {
   "chain": [
@@ -4343,7 +4347,9 @@
     155
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_83R28 (321f1130) 3x518 bytes, 0 mismatched blocks; tested at row 28, measured at row 32",
+  "board_z": "FAIL 2026-12-16 n38_83Z28 (62be2756) 0 bytes x3"
  },
  {
   "chain": [
@@ -4417,7 +4423,9 @@
     69
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_84R27 (d0c97a99) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_84Z27 (916c921f) 0 bytes x3"
  },
  {
   "chain": [
@@ -4499,7 +4507,9 @@
     -282
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_85R28 (251354c8) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_85Z28 (cd7eddd6) 0 bytes x3"
  },
  {
   "chain": [
@@ -5063,7 +5073,9 @@
     -282
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_92R27 (66929d51) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_92Z27 (43b230d9) 0 bytes x3"
  },
  {
   "chain": [
@@ -5635,7 +5647,9 @@
     128
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_99R25 (51a35647) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_99Z25 (8336781e) 0 bytes x3"
  },
  {
   "chain": [
@@ -5949,7 +5963,9 @@
     -282
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_103R27 (c979455b) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_103Z27 (dca6acb4) 0 bytes x3"
  },
  {
   "chain": [
@@ -6255,7 +6271,9 @@
     -282
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_107R28 (052bc505) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_107Z28 (ca0d0d3e) 0 bytes x3"
  },
  {
   "chain": [
@@ -6329,7 +6347,9 @@
     -282
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_108R28 (7adbce62) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_108Z28 (14b08794) 0 bytes x3"
  },
  {
   "chain": [
@@ -6495,7 +6515,12 @@
   ],
   "status6k": "FAIL: FAIL at both measured rows testable in 24..33 (29, 27)",
   "note6k": "FAIL at both measured rows testable in 24..33 (29, 27)",
-  "status6l": "FAIL: unchanged"
+  "status6l": "FAIL: unchanged",
+  "rows_fail_6t": [
+   19,
+   21
+  ],
+  "superseded": "no bits (the code differs per row): use the row-specific entries 274, 275, 278, 279"
  },
  {
   "chain": [
@@ -6602,7 +6627,12 @@
   ],
   "status6k": "FAIL: FAIL at 29, 27, 25 (rows 15..29 measured; 23 and below are outside the tested 24..33 window); empty core (0 bits): Z control = R rbf (same sha aa1e6914), so nothing can differ from the negative control: the core bits are simply missing",
   "note6k": "FAIL at 29, 27, 25 (rows 15..29 measured; 23 and below are outside the tested 24..33 window); empty core (0 bits): Z control = R rbf (same sha aa1e6914), so nothing can differ from the negative control: the core bits are simply missing",
-  "status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)"
+  "status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
+  "rows_fail_6t": [
+   19,
+   21
+  ],
+  "superseded": "no bits (the code differs per row): use the row-specific entries 271, 272, 273, 281"
  },
  {
   "chain": [
@@ -8527,7 +8557,9 @@
     135
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_143R28 (4047b5eb) 3x518 bytes, 0 mismatched blocks; tested at row 28, measured at row 32",
+  "board_z": "FAIL 2026-12-16 n38_143Z28 (4e354209) 0 bytes x3"
  },
  {
   "chain": [
@@ -11683,7 +11715,9 @@
     135
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_187R28 (17b22f0b) 3x518 bytes, 0 mismatched blocks; tested at row 28, measured at row 32",
+  "board_z": "FAIL 2026-12-16 n38_187Z28 (101b28dc) 0 bytes x3"
  },
  {
   "chain": [
@@ -12846,7 +12880,9 @@
     -70
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_202R27 (f57bd744) 3x518 bytes, 0 mismatched blocks; tested at row 27, measured at row 31",
+  "board_z": "FAIL 2026-12-16 n38_202Z27 (17e03821) 0 bytes x3"
  },
  {
   "chain": [
@@ -12988,7 +13024,9 @@
     -282
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_204R29 (a46516fa) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_204Z29 (902b145e) 0 bytes x3"
  },
  {
   "chain": [
@@ -15957,7 +15995,9 @@
     -229
    ]
   ],
-  "validated": false
+  "validated": true,
+  "board": "PASS 2026-12-16 n38_242R30 (984c33af) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 n38_242Z30 (ca7f62b6) 0 bytes x3"
  },
  {
   "chain": [
@@ -18915,5 +18955,96 @@
    ]
   ],
   "note6t": "6t: only the bits Quartus's board-passing bitstream of the same placement has set; the others were measurement artefacts"
+ },
+ {
+  "chain": [
+   [
+    "LE_BUFFER",
+    0,
+    4,
+    30
+   ],
+   [
+    "C4",
+    -1,
+    0,
+    23
+   ],
+   [
+    "LOCAL_INTERCONNECT",
+    0,
+    0,
+    29
+   ]
+  ],
+  "x": 38,
+  "phase": 3,
+  "rows": [
+   23
+  ],
+  "bits": [
+   [
+    -18,
+    67
+   ],
+   [
+    -17,
+    67
+   ],
+   [
+    -16,
+    -214
+   ],
+   [
+    -16,
+    53
+   ],
+   [
+    -15,
+    -214
+   ],
+   [
+    -15,
+    52
+   ],
+   [
+    13,
+    67
+   ],
+   [
+    15,
+    67
+   ],
+   [
+    19,
+    -562
+   ],
+   [
+    19,
+    -282
+   ],
+   [
+    19,
+    -63
+   ],
+   [
+    22,
+    -562
+   ],
+   [
+    22,
+    -282
+   ],
+   [
+    22,
+    -64
+   ]
+  ],
+  "validated": true,
+  "row": 23,
+  "method": "forced_iso",
+  "src6t": 113,
+  "board": "PASS 2026-12-16 cv38_113R23f (40c87611) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 cv38_113Z23f (994a02cb) 0 bytes x3"
  }
 ]
