@@ -1799,3 +1799,5 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - Column 36 row 33: only the direct hop (entry 3) reaches it. tools/cv36/build.py handles row 33 (in by the up link, out by the down link). PASS. The plain Z build is byte-identical to R there (li_struct fallback), so it is not a control; PNR_ZSKIP now also covers direct vertical hops, real controls are being tested.
 - Still FAIL: 207 (Quartus's version passes, so it is our bits; replacing the LAB bits of row 29, 30 or 31 alone does not fix it).
 - Counts (entries / validated / board PASS): col_vert_35 54/52/52 -> 54/54/54, col_vert_38 281/255/203 -> 281/259/207, others unchanged. regress_ft.sh 22/22 SAME.
+- Entry 198 at rows 27 (entry 276) and 31 (entry 277) with the same three core bits: PASS 3x518 each (cv38_198L27, cv38_198L31; work/logs/6t_198_board.txt). 198 now passes at rows 19, 27 and 31. col_vert_38 entries/validated/board PASS: 281/261/209. regress_ft.sh 22/22 SAME (regress_6t5.log).
+- 207: other register slots (6, 20) and Quartus's bits of row 32 or of rows 31+32 do not fix it either (work/logs/6t_207_board.txt).
