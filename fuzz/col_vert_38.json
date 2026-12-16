@@ -6493,7 +6493,24 @@
   ],
   "phase": null,
   "x": 38,
-  "bits": [],
+  "bits": [
+   [
+    -19,
+    63
+   ],
+   [
+    -17,
+    62
+   ],
+   [
+    -16,
+    -147
+   ],
+   [
+    -15,
+    -148
+   ]
+  ],
   "rows": [
    3,
    5,
@@ -6504,23 +6521,26 @@
    27,
    29
   ],
-  "validated": false,
-  "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
-  "board": "FAIL 2026-12-08 cv38_111R (c6ddd26c) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) ; also FAIL at row 27 (cv38_111R27 27d027f5)",
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_111R29c (cf970f56) 3x518 bytes, 0 mismatched blocks; same code PASS at rows 19, 21, 23, 25, 27, 29",
   "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,32) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated; retried at row 27: FAIL (rc1, 0 bytes) -> stays unvalidated",
-  "rows_pass": [],
-  "rows_fail": [
-   29,
-   27
+  "rows_pass": [
+   19,
+   21,
+   23,
+   25,
+   27,
+   29
   ],
   "status6k": "FAIL: FAIL at both measured rows testable in 24..33 (29, 27)",
   "note6k": "FAIL at both measured rows testable in 24..33 (29, 27)",
   "status6l": "FAIL: unchanged",
-  "rows_fail_6t": [
-   19,
-   21
+  "board_z": "FAIL 2026-12-16 cv38_111Z29c (6494f243) 0 bytes x3",
+  "rows_fail_before6t": [
+   29,
+   27
   ],
-  "superseded": "no bits (the code differs per row): use the row-specific entries 274, 275, 278, 279"
+  "note6t": "6t: one code for all rows; forced_iso's row-relative positions were off by one across the gap between rows 20 and 21"
  },
  {
   "chain": [
@@ -6604,7 +6624,24 @@
   ],
   "phase": null,
   "x": 38,
-  "bits": [],
+  "bits": [
+   [
+    -18,
+    67
+   ],
+   [
+    -17,
+    67
+   ],
+   [
+    -16,
+    -214
+   ],
+   [
+    -15,
+    -214
+   ]
+  ],
   "rows": [
    15,
    17,
@@ -6615,24 +6652,27 @@
    27,
    29
   ],
-  "validated": false,
-  "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
-  "board": "FAIL 2026-12-08 cv38_113R (3ca10b75) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_113R29c (3f2fcec2) 3x518 bytes, 0 mismatched blocks; same code PASS at rows 19, 21, 23, 25, 27, 29",
   "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N30 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
-  "rows_pass": [],
-  "rows_fail": [
-   29,
+  "rows_pass": [
+   19,
+   21,
+   23,
+   25,
    27,
-   25
+   29
   ],
   "status6k": "FAIL: FAIL at 29, 27, 25 (rows 15..29 measured; 23 and below are outside the tested 24..33 window); empty core (0 bits): Z control = R rbf (same sha aa1e6914), so nothing can differ from the negative control: the core bits are simply missing",
   "note6k": "FAIL at 29, 27, 25 (rows 15..29 measured; 23 and below are outside the tested 24..33 window); empty core (0 bits): Z control = R rbf (same sha aa1e6914), so nothing can differ from the negative control: the core bits are simply missing",
   "status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
-  "rows_fail_6t": [
-   19,
-   21
+  "board_z": "FAIL 2026-12-16 cv38_113Z29c (3ca10b75) 0 bytes x3",
+  "rows_fail_before6t": [
+   29,
+   27,
+   25
   ],
-  "superseded": "no bits (the code differs per row): use the row-specific entries 271, 272, 273, 281"
+  "note6t": "6t: one code for all rows; forced_iso's row-relative positions were off by one across the gap between rows 20 and 21"
  },
  {
   "chain": [
@@ -18222,14 +18262,15 @@
   "rows": [
    29
   ],
-  "validated": true,
+  "validated": false,
   "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
   "status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
   "row": 29,
   "method": "forced_iso",
   "board": "PASS 2026-12-09 cv38_113F29 (c13795a1) 3x518 bytes, 0 mismatched blocks",
   "note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:29) of entry 113 at dest row 29; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 113 stays FAIL",
-  "src6m": 113
+  "src6m": 113,
+  "superseded_by": 113
  },
  {
   "chain": [
@@ -18295,14 +18336,15 @@
   "rows": [
    27
   ],
-  "validated": true,
+  "validated": false,
   "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
   "status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
   "row": 27,
   "method": "forced_iso",
   "board": "PASS 2026-12-09 cv38_113F27 (41f54b51) 3x518 bytes, 0 mismatched blocks",
   "note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:27) of entry 113 at dest row 27; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 113 stays FAIL",
-  "src6m": 113
+  "src6m": 113,
+  "superseded_by": 113
  },
  {
   "chain": [
@@ -18384,14 +18426,15 @@
   "rows": [
    25
   ],
-  "validated": true,
+  "validated": false,
   "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
   "status6l": "FAIL: bits empty because forced codes are not reproducible between same-phase rows (no common bit)",
   "row": 25,
   "method": "forced_iso",
   "board": "PASS 2026-12-09 cv38_113F25 (54c3e383) 3x518 bytes, 0 mismatched blocks",
   "note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:25) of entry 113 at dest row 25; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 113 stays FAIL",
-  "src6m": 113
+  "src6m": 113,
+  "superseded_by": 113
  },
  {
   "chain": [
@@ -18449,14 +18492,15 @@
   "rows": [
    29
   ],
-  "validated": true,
+  "validated": false,
   "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
   "status6l": "FAIL: unchanged",
   "row": 29,
   "method": "forced_iso",
   "board": "PASS 2026-12-09 cv38_111F29 (eaa14c5e) 3x518 bytes, 0 mismatched blocks",
   "note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:29) of entry 111 at dest row 29; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 111 stays FAIL",
-  "src6m": 111
+  "src6m": 111,
+  "superseded_by": 111
  },
  {
   "chain": [
@@ -18522,14 +18566,15 @@
   "rows": [
    27
   ],
-  "validated": true,
+  "validated": false,
   "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
   "status6l": "FAIL: unchanged",
   "row": 27,
   "method": "forced_iso",
   "board": "PASS 2026-12-09 cv38_111F27 (d4b4df7f) 3x518 bytes, 0 mismatched blocks",
   "note6m_board": "6m: row-specific forced_iso code (tools/cv38/var6l.py cvi:27) of entry 111 at dest row 27; Z controls cv38_113Z29, cv38_111Z29 (and 6k cv38_113Z27) FAIL 3x (0 bytes); the generic entry 111 stays FAIL",
-  "src6m": 111
+  "src6m": 111,
+  "superseded_by": 111
  },
  {
   "chain": [
@@ -18757,14 +18802,15 @@
   "rows": [
    25
   ],
-  "validated": true,
+  "validated": false,
   "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
   "row": 25,
   "method": "forced_iso",
   "src6n": 111,
   "note6n": "6n: row-specific forced_iso code (fz6m cvi:25); rbf cv38_111F25_open.rbf built, board-tested 2026-12-09 (see board)",
   "board": "PASS 2026-12-09 cv38_111F25 (bc10e228) 3x518 bytes, 0 mismatched blocks",
-  "note6m_board": "6n: row-specific forced_iso code (cvi:25) of entry 111 at dest row 25; Z control cv38_111Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after"
+  "note6m_board": "6n: row-specific forced_iso code (cvi:25) of entry 111 at dest row 25; Z control cv38_111Z25 FAIL 3x (0 bytes); echo4 baseline PASS before/after",
+  "superseded_by": 111
  },
  {
   "chain": [
@@ -18850,14 +18896,15 @@
   "rows": [
    23
   ],
-  "validated": true,
+  "validated": false,
   "suspect": "empty core: passed leave-one-out trivially; 31->30 instance failed on board 2026-11-27",
   "row": 23,
   "method": "forced_iso",
   "board": "PASS 2026-12-11 cv38_111F23 (cd10b4d0) 3x518 bytes, 0 mismatched blocks",
   "src6o": 111,
   "note6o": "6o: row-specific forced_iso code (var6l cvi:23, fz6n forced run of 6n) of entry 111 at dest row 23 (source row 26)",
-  "note6o_board": "6o: Z control cv38_111Z23 (1ab77dcf) FAIL 3x (0 bytes); echo4 baseline PASS before"
+  "note6o_board": "6o: Z control cv38_111Z23 (1ab77dcf) FAIL 3x (0 bytes); echo4 baseline PASS before",
+  "superseded_by": 111
  },
  {
   "chain": [
@@ -19040,11 +19087,12 @@
     -64
    ]
   ],
-  "validated": true,
+  "validated": false,
   "row": 23,
   "method": "forced_iso",
   "src6t": 113,
   "board": "PASS 2026-12-16 cv38_113R23f (40c87611) 3x518 bytes, 0 mismatched blocks",
-  "board_z": "FAIL 2026-12-16 cv38_113Z23f (994a02cb) 0 bytes x3"
+  "board_z": "FAIL 2026-12-16 cv38_113Z23f (994a02cb) 0 bytes x3",
+  "superseded_by": 113
  }
 ]

@@ -49,6 +49,15 @@ for i in (111, 113):
     q = [j for j, e in enumerate(D[38]) if j != i and e["chain"] == D[38][i]["chain"] and e.get("validated")]
     if "--apply" in sys.argv and any(n.startswith(f"cv38_{i}R") for n in res):
         D[38][i]["superseded"] = "no bits (the code differs per row): use the row-specific entries " + ", ".join(map(str, q))
+# 6t part 5: one code for all rows of 111 and 113 (tools/cv38/qfix.py); needs all six tested rows
+for i, b in ((111, [[-19, 63], [-17, 62], [-16, -147], [-15, -148]]), (113, [[-18, 67], [-17, 67], [-16, -214], [-15, -214]])):
+    rows = (19, 21, 23, 25, 27, 29); ns = [f"cv38_{i}R{r}c" for r in rows]
+    if not all(n in res and res[n][0] for n in ns): continue
+    e = D[38][i]; rec(ns[-1], 38, i, txt="; same code PASS at rows 19, 21, 23, 25, 27, 29"); rec(f"cv38_{i}Z29c", 38, i, "board_z")
+    e["bits"] = b; e["rows_pass"] = list(rows); e["rows_fail_before6t"] = e.pop("rows_fail", []) ; e.pop("superseded", None); e.pop("rows_fail_6t", None)
+    e["note6t"] = "6t: one code for all rows; forced_iso's row-relative positions were off by one across the gap between rows 20 and 21"
+    for j, q in enumerate(D[38]):
+        if j != i and q["chain"] == e["chain"]: q["validated"] = False; q["superseded_by"] = i; print(38, j, "superseded by", i)
 if "--apply" in sys.argv:
     for c, d in D.items():          # keep each file's own layout, write only what changed
         p = f"fuzz/col_vert_{c}.json"; old = open(p).read()

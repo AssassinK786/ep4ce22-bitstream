@@ -1817,3 +1817,11 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - 111 and 113 hold no bits (the code differs per row), so they cannot pass; marked superseded. Their chains work with the row-specific entries: 111 at rows 23, 25, 27, 29; 113 at rows 25, 27, 29 and now 23 (new entry 281, forced_iso code, PASS, Z FAIL).
 - Open: forced_iso codes of 111 at rows 21 and 19 and of 113 at rows 21 and 19 FAIL (0 bytes). Not added to the table.
 - col_vert_38 entries/validated/board PASS: 282/279/229. Unvalidated: 111, 113, 198 (198 has row-specific entries too). regress_ft.sh 22/22 SAME.
+
+6t part 5. 111 and 113: one code for all rows (2026-12-16; tools/cv38/qfix.py; logs work/logs/6t_low_bits2.txt, 6t_core_board.txt, 6t_regress_part5.txt).
+- Quartus routes the failing row-21 and row-19 designs over exactly the same chain, but has several code bits one position away from ours: forced_iso converts positions to row-relative ones without the irregular gap between rows 20 and 21. That is also why 6l found "no common bit" between rows.
+- qfix.py moves or drops code bits by comparing with Quartus's bitstream of the same placement. All four codes end at the same four bits per chain (plus one chance neighbour, (-17,-4), at row 21), and these four are in every row-specific code that passed:
+  111: (-19,63)(-17,62)(-16,-147)(-15,-148); 113: (-18,67)(-17,67)(-16,-214)(-15,-214).
+- Board: these four bits PASS 3x518 at rows 19, 21, 23, 25, 27 and 29 for both chains, Z controls at row 29 FAIL. Entries 111 and 113 carry the code for all rows; the eight row-specific entries (271-275, 278, 279, 281) are superseded (validated = false, board results kept).
+- col_vert_38 entries/validated/board PASS: 282/273/231 (validated went down only because of the eight superseded entries). regress_ft.sh 22/22 SAME.
+- To check: other codes measured across the gap between rows 20 and 21.
