@@ -24,14 +24,21 @@ def relbyte(hb, lane, db):
     period, dl = WRAP
     b = hb - db
     while b < LO:
-        b += period
         lane += dl
+        b += period - gap(lane)
     while b >= LO + period:
-        b -= period
+        b -= period - gap(lane)
         lane -= dl
     return b, lane
+
+
+def gap(lane):
+    """Lanes 3 and up start one byte later: in lab_grid.json the row steps 21->20, 17->16, 13->12, 8->7 and 4->3 are 71 bytes, all
+    others 70. Found with the column-36 bisect (2026-12-16): the LEs of row 21 past byte 1 sat one byte off. WRAPGAP=0 = old rule."""
+    return 1 if GAP and lane >= 3 else 0
 
 
 import os as _os
 WRAP = tuple(int(v) for v in _os.environ.get("WRAP", "295,1").split(","))
 LO = int(_os.environ.get("WRAPLO", "1"))
+GAP = int(_os.environ.get("WRAPGAP", "1"))
