@@ -37,7 +37,13 @@ add("b", 38, S, k); add("c", 38, row, CS)
 if row == 33: add("d", 38, 33, 30)
 else:
     if not NOD: add("d", 38, row, 0 if row != 32 else None)
-    for y in range(row + 1, 32): add(f"u{y}", 38, y, 0)
+    # 6t: source register b in slot 0 of a row the up ladder also crosses (dy > 0): two registers in one cell. Skip that row with the
+    # proven two-row chain 38:196 (I4 -> C4 1 -> LI 6, dest row % 4 == 2).
+    DET = dy == 2 and k == 0 and S < 32 and row != 33
+    if DET: assert (S + 1) % 4 == 2, "detour chain 38:196 needs dest row % 4 == 2"
+    for y in range(row + 1, 32):
+        if DET and y == S: continue
+        add(f"u{y}", 38, y, 4 if DET and y == S - 1 else 0)
 add("t", 38, 32, None)
 lo, hi = min(S, row), max(32, S, row)
 labs = [(38, y) for y in ([hi] + [yy for yy in range(32, lo - 1, -1) if yy != hi] if hi > 32 else range(32, lo - 1, -1))]
@@ -57,7 +63,7 @@ for xf in ("fuzz/col_vert_37.json", "fuzz/col_vert_39.json"):     # same-triple 
         if [h[3] for h in q["chain"]] == trip: q["validated"] = False
     json.dump(o, open(xf, "w"), indent=1)
 try:
-    env = dict(os.environ, J="1", PNR_COLV_ONLY=",".join(str(h[3]) for h in e["chain"]))
+    env = dict(os.environ, J="1", PNR_COLV_ONLY=",".join(str(h[3]) for h in e["chain"]) + (";4,1,6" if row != 33 and DET else ""))
     # 6s: the placer rejects cost >= 300 (PNR_CHAIN_SHUFFLE); a long ladder (28 vertical links x 10 + chain 20 = 20*(hi-lo) = 300 for
     # rows 17..32, e.g. cv38_198F19) costs exactly 300 without any violation ("FAILED slot nod" = every slot tried was cut off).
     # Raise the cut-off just above the ladder's base cost; violations add >= 300, so they are still rejected.

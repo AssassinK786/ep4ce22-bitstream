@@ -48,12 +48,13 @@ def add(n, x, y, slot):
     if slot is not None: pl.append(f"{n} {x},{y},{slot}")
     if (x, y) not in labs: labs.append((x, y))
 labs.append((38, 32))
-if S < 32:
+if S == 33: add("p32", 38, 32, 0)          # 6t: row 33 is entered by the up link from (38,32) N0
+elif S < 32:
     add("p32", 38, 32, 30)
     for y in range(31, S, -1): add(f"p{y}", 38, y, 30)
 add("a", 38, S, 14); add("x", 37, S, 20); add("b", 36, S, k)
 add("c", 36, row, None if os.environ.get("CFREE") else 16)
-add("y", 37, row, 12); add("d", 38, row, 0 if row != 32 else None)
+add("y", 37, row, 12); add("d", 38, row, 30 if row == 33 else 0 if row != 32 else None)      # 6t: from row 33 the way back is the down link (N30)
 for yy in range(row + 1, 32): add(f"u{yy}", 38, yy, 0)
 add("t", 38, 32, None)
 v = f"work/pnr/{name}.v"

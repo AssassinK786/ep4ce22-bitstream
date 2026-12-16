@@ -1789,3 +1789,13 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - Fix: gap(lane) in tools/rlabel.py (WRAPGAP=0 = old rule). Against Quartus's bitstream of the same placement the wrong bits go LUT 8 -> 0, LIM 5 -> 0, FFUSED 2 -> 0, LEUSED 2 -> 0, LABCLKSEL 3 -> 0; all differing bits 173 -> 131.
 - Board (3x518 bytes, echo4 PASS before and after): new version (b05712ea) PASS, old version (741c6454) FAIL. regress_ft.sh 22/22 SAME.
 - Entry 198 at row 19 rebuilt with the fix (cv38_198H19): still FAIL. 87, 91, 207 at row 29, where the fix has no effect: still FAIL. All with a passing baseline after each design.
+
+6t part 2. Second fault: select bits of the old joint rules stayed set next to a measured chain code (2026-12-16; tools/update6t.py; old files in work/bak6t; logs work/logs/6t_quartus_board.txt, 6t_fix2_board.txt, regress_6t4.log).
+- Lead: qcheck2 of cv38_87H29, 91H29, 207H29 and 198H19 shows that Quartus routes exactly the chain under test for our placement, and Quartus's own bitstreams PASS on the board (3x518). So the hardware path is good and our bits are wrong.
+- Cause: tools/blinky_gen.py clears the li_joint select bits of a line that has a measured chain code, but only for rules of one line. Rules shared by two lines were skipped: (13,56) of lines 12+1 stayed set next to (14,56) (entries 87, 91), (13,20) of lines 4+5 next to (15,21) (198, 35:44), (13,16)(14,16) next to (14,17) (35:31). Now such a bit is cleared too, unless the source of the other line alone needs it. LICLR1=1 = old rule.
+- Codes of 87, 91 and 198 (row 19, entry 280) reduced to the bits Quartus's passing bitstream has set (bits_before6t = old code). 87 also passes with its old code, so for 87 the rule fix alone is sufficient.
+- Board (3x518 bytes, echo4 PASS before and after every design): 87 and 91 at row 29, 198 at row 19, 35:31 at row 30, 35:44 at row 31: all PASS, all FAILed in every earlier test.
+- Entry 17 at row 27: the old test put two registers in cell (38,29) slot 0. tools/cv38/build.py now skips that row on the way up with chain 38:196. PASS, Z FAIL.
+- Column 36 row 33: only the direct hop (entry 3) reaches it. tools/cv36/build.py handles row 33 (in by the up link, out by the down link). PASS. The plain Z build is byte-identical to R there (li_struct fallback), so it is not a control; PNR_ZSKIP now also covers direct vertical hops, real controls are being tested.
+- Still FAIL: 207 (Quartus's version passes, so it is our bits; replacing the LAB bits of row 29, 30 or 31 alone does not fix it).
+- Counts (entries / validated / board PASS): col_vert_35 54/52/52 -> 54/54/54, col_vert_38 281/255/203 -> 281/259/207, others unchanged. regress_ft.sh 22/22 SAME.

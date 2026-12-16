@@ -2067,8 +2067,8 @@
     73
    ]
   ],
-  "validated": false,
-  "board": "FAIL 2026-12-12 cv35_31R30 (6843ccde) 0 bytes, third test (3x in 6q; also 2 runs in 6p)",
+  "validated": true,
+  "board": "PASS 2026-12-16 cv35_31L30 (e50b9196) 3x518 bytes, 0 mismatched blocks",
   "note6p_board": "6p: column-35 byte-stream ladder (tools/cv35/build.py), dest row 30",
   "note6q_board": "6q: FAIL again; both failing entries are the only ones whose source register is slot 4 at source row 29 (b at (35,29) N4); the same code moved to other rows (24@31, 44@32, 31@31, row-specific single-row codes) also FAIL; cause not isolated"
  },
@@ -2890,8 +2890,8 @@
     143
    ]
   ],
-  "validated": false,
-  "board": "FAIL 2026-12-12 cv35_44R31 (ab8af3ca) 0 bytes, third test (3x in 6q; also 2 runs in 6p)",
+  "validated": true,
+  "board": "PASS 2026-12-16 cv35_44L31 (73ea0073) 3x518 bytes, 0 mismatched blocks",
   "note6p_board": "6p: column-35 byte-stream ladder (tools/cv35/build.py), dest row 31",
   "note6q_board": "6q: FAIL again; both failing entries are the only ones whose source register is slot 4 at source row 29 (b at (35,29) N4); the same code moved to other rows (24@31, 44@32, 31@31, row-specific single-row codes) also FAIL; cause not isolated"
  },

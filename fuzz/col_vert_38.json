@@ -859,10 +859,9 @@
     -140
    ]
   ],
-  "validated": false,
+  "validated": true,
   "method": "natiso-core-parity",
-  "suspect": "dest select is not 2 bits (row-parity bit dropped?)",
-  "board": "FAIL 2026-12-08 cv38_17R (666cf7a0) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
+  "board": "PASS 2026-12-16 cv38_17Rd27 (b672a11a) 3x518 bytes, 0 mismatched blocks (row 27 crossed with the two-row chain 38:196)",
   "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,33) slot N0 -> chain under test -> c (38,31) -> d -> proven I1 up links -> C11 pin reg; dest row 31; board FAIL, entry stays unvalidated",
   "rows_pass": [],
   "rows_fail": [
@@ -871,7 +870,8 @@
   "status6k": "FAIL: FAIL at 31; row 27 not buildable (source slot N0 at row 29 collides with the I1 up-link register of the return path; simcheck 10007 mismatches), not board-tested",
   "note6k": "FAIL at 31; row 27 not buildable (source slot N0 at row 29 collides with the I1 up-link register of the return path; simcheck 10007 mismatches), not board-tested",
   "row": 27,
-  "note6l": "6l: row-27 code (same core as 25/56), not buildable/untested at row 27"
+  "note6l": "6l: row-27 code (same core as 25/56), not buildable/untested at row 27",
+  "board_z": "FAIL 2026-12-16 cv38_17Zd27 (e395379b) 0 bytes x3"
  },
  {
   "chain": [
@@ -4609,6 +4609,29 @@
   ],
   "bits": [
    [
+    14,
+    56
+   ],
+   [
+    19,
+    -77
+   ],
+   [
+    22,
+    -78
+   ]
+  ],
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_87L29 (ee5823a5) 3x518 bytes, 0 mismatched blocks",
+  "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+  "rows_pass": [],
+  "rows_fail": [
+   29
+  ],
+  "status6k": "FAIL: single measured row: no other row to retest",
+  "status6l": "FAIL: raw row-29 code and entry code fail, c slots 14/6/20 all fail; chain not forcible at row 25 (Quartus refuses)",
+  "bits_before6t": [
+   [
     -14,
     10
    ],
@@ -4641,15 +4664,7 @@
     -78
    ]
   ],
-  "validated": false,
-  "board": "FAIL 2026-12-08 cv38_87R (1d1d6618) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-  "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N28 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
-  "rows_pass": [],
-  "rows_fail": [
-   29
-  ],
-  "status6k": "FAIL: single measured row: no other row to retest",
-  "status6l": "FAIL: raw row-29 code and entry code fail, c slots 14/6/20 all fail; chain not forcible at row 25 (Quartus refuses)"
+  "note6t": "6t: only the bits Quartus's board-passing bitstream of the same placement has set; the others were measurement artefacts"
  },
  {
   "chain": [
@@ -4915,6 +4930,29 @@
   ],
   "bits": [
    [
+    14,
+    56
+   ],
+   [
+    19,
+    -78
+   ],
+   [
+    21,
+    -78
+   ]
+  ],
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_91L29 (2cfade18) 3x518 bytes, 0 mismatched blocks",
+  "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
+  "rows_pass": [],
+  "rows_fail": [
+   29
+  ],
+  "status6k": "FAIL: single measured row: no other row to retest",
+  "status6l": "FAIL: raw row-29 code and entry code fail, c slots 14/6/20 all fail; chain not forcible at row 25",
+  "bits_before6t": [
+   [
     -14,
     10
    ],
@@ -4947,15 +4985,7 @@
     -282
    ]
   ],
-  "validated": false,
-  "board": "FAIL 2026-12-08 cv38_91R (c0318e36) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1) rc1(received 0 mismatched-blocks 1)",
-  "note6j": "6j: byte-stream: D11 pin reg (38,32) -> proven I30 down / I1 up links -> source b (38,31) slot N26 -> chain under test -> c (38,29) -> d -> proven I1 up links -> C11 pin reg; dest row 29; board FAIL, entry stays unvalidated",
-  "rows_pass": [],
-  "rows_fail": [
-   29
-  ],
-  "status6k": "FAIL: single measured row: no other row to retest",
-  "status6l": "FAIL: raw row-29 code and entry code fail, c slots 14/6/20 all fail; chain not forcible at row 25"
+  "note6t": "6t: only the bits Quartus's board-passing bitstream of the same placement has set; the others were measurement artefacts"
  },
  {
   "chain": [
@@ -18767,6 +18797,29 @@
   ],
   "bits": [
    [
+    15,
+    21
+   ],
+   [
+    19,
+    143
+   ],
+   [
+    21,
+    143
+   ]
+  ],
+  "validated": true,
+  "row": 19,
+  "method": "forced_iso",
+  "src6n": 198,
+  "src6o": 198,
+  "board": "PASS 2026-12-16 cv38_198L19 (5f2a8cbd) 3x518 bytes, 0 mismatched blocks",
+  "note6o": "6o: row-specific forced_iso code (var6l cvi:19, fz of 6n) of entry 198 at dest row 19 (source row 17; built with PNR_MAXCOST=301: the 17-LAB ladder costs exactly 300 = 28 vertical links x 10 + chain 20); Z control cv38_198Z19 (d723add9) FAIL 3x as well; 198 still has no passing row",
+  "board_6s": "FAIL 3x0 bytes (cv38_198F19 7331496e), Z cv38_198Z19 (6be0f5b5) FAIL 3x0 bytes; echo4 a36f70c9 3x518 before and after, valid",
+  "note6s": "6s: rebuilt in the current flow (row-21 clock tables, Quartus-style LUT ports). Old \"FAILED slot nod\" = placer cut-off PNR_CHAIN_SHUFFLE cost>=300 hit by the exact-300 ladder for every slot (nod is just the last slot tried); fixed in tools/cv38/build.py. Still FAIL, so not validated.",
+  "bits_before6t": [
+   [
     13,
     49
    ],
@@ -18811,15 +18864,6 @@
     -283
    ]
   ],
-  "validated": false,
-  "row": 19,
-  "method": "forced_iso",
-  "src6n": 198,
-  "suspect": "6o: board FAIL at row 19",
-  "src6o": 198,
-  "board": "FAIL 2026-12-14 cv38_198F19 (7331496e, rebuilt with 6r ladder + PNR_MAXCOST fix) 3x0 bytes",
-  "note6o": "6o: row-specific forced_iso code (var6l cvi:19, fz of 6n) of entry 198 at dest row 19 (source row 17; built with PNR_MAXCOST=301: the 17-LAB ladder costs exactly 300 = 28 vertical links x 10 + chain 20); Z control cv38_198Z19 (d723add9) FAIL 3x as well; 198 still has no passing row",
-  "board_6s": "FAIL 3x0 bytes (cv38_198F19 7331496e), Z cv38_198Z19 (6be0f5b5) FAIL 3x0 bytes; echo4 a36f70c9 3x518 before and after, valid",
-  "note6s": "6s: rebuilt in the current flow (row-21 clock tables, Quartus-style LUT ports). Old \"FAILED slot nod\" = placer cut-off PNR_CHAIN_SHUFFLE cost>=300 hit by the exact-300 ladder for every slot (nod is just the last slot tried); fixed in tools/cv38/build.py. Still FAIL, so not validated."
+  "note6t": "6t: only the bits Quartus's board-passing bitstream of the same placement has set; the others were measurement artefacts"
  }
 ]

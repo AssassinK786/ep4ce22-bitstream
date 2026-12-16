@@ -178,7 +178,8 @@
 "INCONCLUSIVE (ladder fails at rows <= 21: plain 37:10/38:45 ladders ho_lb19/20/21 and ho_lad19..21 FAIL, ho_lad22/23 PASS) 2026-12-11 cv36y_3R21 (7e81a5e7) row 21, source row 20",
 "PASS 2026-12-11 cv36y_3R24 (9864aae3) row 24, source row 23",
 "FAIL 2026-12-11 cv36y_3Z21 (7e81a5e7) Z control"
-]
+],
+"board_row33": "PASS 2026-12-16 cv36z_3R33 (0cf430a1) 3x518 bytes, 0 mismatched blocks"
 },
 {
 "chain": [

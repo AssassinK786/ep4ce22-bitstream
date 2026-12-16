@@ -323,6 +323,8 @@ for b in list(_into):
             break
     for e in COLV:
         if e["x"] == x and e["phase"] in (None, y % 4) and e.get("row") in (None, y) and e["chain"] == chain:
+            if len(chain) == 2 and f"{x}|{chain[1][3]}|{chain[0][0]}@{chain[0][1]},{chain[0][2]}_I{chain[0][3]}" in _ZSKIP:
+                continue                             # 6t: PNR_ZSKIP also covers the measured code of a direct vertical hop (Z controls)
             # a measured chain code owns its line's select bits: clear 1s that the LAB-relative li_joint rule
             # put for this line alone (2026-12-03, pnr_r4_39 board FAIL: li_joint "19|R4@-2,0_I5" -> (-19,19)=1,
             # learned elsewhere; Quartus at (39,31) uses (-18,18)(-17,19) and leaves (-19,19)=0)
@@ -330,7 +332,13 @@ for b in list(_into):
             for _k, _e in (LIJ or {}).items():
                 _df, _db = map(int, _k.split(","))
                 _p = absbit(x, y, _df, _db)
-                if _e["lines"] == [chain[-1][3]] and (_df, _db) not in _own and model.get(_p) == (1, "LI"):
+                # 6t: rules shared by several lines count too, unless the other lines' sources alone still need the bit
+                # (87/91: (13,56) of lines 12+1, 198: (13,20) of lines 4+5 stayed set next to the measured (14,56) / (15,21))
+                _k3 = chain[-1][3]
+                if _k3 not in _e["lines"] or (len(_e["lines"]) > 1 and (os.environ.get("LICLR1") or _e["table"].get(
+                        "|".join("-" if _l == _k3 else labline[(x, y)].get(_l, "-") for _l in _e["lines"]), 0))):
+                    continue
+                if (_df, _db) not in _own and model.get(_p) == (1, "LI"):
                     model.pop(_p); put(_p, 0, "COLV-LICLR")
             for df, db in e["bits"]:
                 model.pop(absbit(x, y, df, db), None)
