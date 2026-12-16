@@ -20,7 +20,8 @@ sys.argv = sys.argv_save
 from rlabel import relbyte
 LEG = {tuple(map(int, l.split())) for l in open(R + "/work/grid/legal.txt")}
 REGION = [(x, y) for x in range(30, 42) for y in range(24, 34) if (x, y) in LEG]
-LIN = lambda b, l: l * 295 + (295 - b)
+# lanes 3 and up start one byte later (rlabel.gap; without it codes measured across the gap between rows 20 and 21 were off by one)
+LIN = lambda b, l: l * 295 + (295 - b) - max(0, l - 2)
 ELEM = {(SLOT[k][0], LEOFF[n] + ((1 - SLOT[k][1]) if (n // 2) % 2 else SLOT[k][1])) for n in LEOFF for k in SLOT}
 ELEM |= {tuple(b) for e in LIM.values() for b in e["bits"]}
 

@@ -88,7 +88,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_1T28 (1ea8899e) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -136,7 +137,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_2T30 (553ef974) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -184,7 +186,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_3T29 (a077c922) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -468,7 +471,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_9T28 (8aad7dd2) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -517,7 +521,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_10T29 (03236243) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -565,7 +570,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_11T30 (4d5d13e3) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -613,7 +619,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_12T30 (92c0ad06) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -661,7 +668,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_13T27 (9372b671) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -709,7 +717,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_14T30 (d83fbe49) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -815,7 +824,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_16T30 (97fcd1b0) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -922,7 +932,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_18T29 (228ba8dd) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -970,7 +981,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_19T30 (1e7af4c9) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1018,7 +1030,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_20T32 (ce74be4f) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1066,7 +1079,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_21T29 (3e3471b0) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1114,7 +1128,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_22T30 (33bc6432) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1162,7 +1177,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_23T27 (31e756ac) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1218,7 +1234,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_24T26 (4d6cf590) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1324,7 +1341,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_26T28 (d726b029) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1372,7 +1390,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_27T29 (fc3a1168) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1470,7 +1489,14 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "off": [
+   [
+    20,
+    -54
+   ]
+  ],
+  "board": "PASS 2026-12-16 cv38_29T29 (7cc225d1) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1518,7 +1544,14 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "off": [
+   [
+    20,
+    -54
+   ]
+  ],
+  "board": "PASS 2026-12-16 cv38_30T30 (f04e364b) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1566,7 +1599,16 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "off": [
+   [
+    20,
+    -54
+   ]
+  ],
+  "board": "PASS 2026-12-16 cv38_31U27 (a0083df1) 3x518 bytes, 0 mismatched blocks",
+  "board_z": "FAIL 2026-12-16 cv38_31UZ27 (90a282f0) 0 bytes x3",
+  "note6t": "6t: FAIL before, because an unused pin's route in the pin table set (20,-54), another select bit between this code's (19,-54) and (22,-54); \"off\" keeps it 0, as Quartus does. Row 31: no fair test, Quartus's own bitstream of that placement FAILs too"
  },
  {
   "chain": [
@@ -1706,7 +1748,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_34T29 (7e785077) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1753,7 +1796,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_35T26 (ec8e82c2) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1850,7 +1894,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_37T29 (3eecb167) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -1898,7 +1943,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_38T30 (4804197a) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -2084,7 +2130,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_42T29 (786c66ce) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -2132,7 +2179,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_43T30 (46a46f10) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -2230,7 +2278,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_45T28 (4452fd4b) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -2278,7 +2327,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_46T30 (f8f153b7) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -2418,7 +2468,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_49T28 (0e685c7c) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -2516,7 +2567,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_51T29 (f2343eb3) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -2715,7 +2767,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_55T30 (af55704b) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -3056,7 +3109,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-parity"
+  "method": "natiso-core-parity",
+  "board": "PASS 2026-12-16 cv38_62T28 (f0c4622e) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -3150,7 +3204,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_64T30 (8d767319) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -3198,7 +3253,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_65T27 (cc4fb591) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -3430,7 +3486,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_70T28 (3bc9d9b8) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -3478,7 +3535,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_71T30 (4355a7c6) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -3526,7 +3584,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_72T28 (0fc17d67) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -3574,7 +3633,8 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core-phase"
+  "method": "natiso-core-phase",
+  "board": "PASS 2026-12-16 cv38_73T29 (3cf5ce1b) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -6406,7 +6466,8 @@
    28,
    29
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_109T29 (a942bf32) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -6729,7 +6790,8 @@
    28,
    29
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_114T28 (87ea430a) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -6762,6 +6824,14 @@
    [
     14,
     5
+   ],
+   [
+    19,
+    212
+   ],
+   [
+    22,
+    213
    ]
   ],
   "rows": [
@@ -6774,7 +6844,26 @@
    31,
    33
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_115Q31 (2789854c) 3x518 bytes, 0 mismatched blocks; same code PASS at rows 23, 25, 29, 31",
+  "bits_before6t": [
+   [
+    13,
+    4
+   ],
+   [
+    14,
+    5
+   ]
+  ],
+  "note6t": "6t: the two C4 driver bits were missing: their row-relative positions differ by one across the gap between rows 20 and 21, so the common bits of rows on both sides lost them",
+  "board_z": "FAIL 2026-12-16 cv38_115Z29 (7a47b2c5) 0 bytes x3",
+  "rows_pass": [
+   23,
+   25,
+   29,
+   31
+  ]
  },
  {
   "chain": [
@@ -6823,7 +6912,8 @@
    26,
    30
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_116T30 (36912c0b) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -6856,6 +6946,14 @@
    [
     -17,
     62
+   ],
+   [
+    -16,
+    -217
+   ],
+   [
+    -15,
+    -218
    ]
   ],
   "rows": [
@@ -6868,7 +6966,24 @@
    24,
    26
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_117P26 (47923ddf) 3x518 bytes, 0 mismatched blocks; same code PASS at rows 22, 26",
+  "bits_before6t": [
+   [
+    -18,
+    62
+   ],
+   [
+    -17,
+    62
+   ]
+  ],
+  "note6t": "6t: the two C4 driver bits were missing: their row-relative positions differ by one across the gap between rows 20 and 21, so the common bits of rows on both sides lost them",
+  "board_z": "FAIL 2026-12-16 cv38_117Z26 (5fd0d600) 0 bytes x3",
+  "rows_pass": [
+   22,
+   26
+  ]
  },
  {
   "chain": [
@@ -6917,7 +7032,8 @@
    32,
    33
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_118T27 (e625c72d) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -6970,7 +7086,8 @@
    27,
    31
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_119T27 (5fa4a5b0) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [
@@ -7019,7 +7136,8 @@
    32,
    33
   ],
-  "validated": true
+  "validated": true,
+  "board": "PASS 2026-12-16 cv38_120T31 (9e5e9705) 3x518 bytes, 0 mismatched blocks"
  },
  {
   "chain": [

@@ -14,6 +14,6 @@ import col_vert as cv
 GATE = r"ps -eo comm= | grep -cxE 'ngspice|quartus_map|quartus_fit|quartus_asm|quartus_sta|quartus_sh|quartus_cdb|openroad|vivado|nextpnr-xilinx|ld-linux-x86-64|klayout'"
 for j in jobs:
     i, yd = map(int, j.split(":")); ch = d[i]["chain"]
-    while int(subprocess.run(GATE, shell=True, capture_output=True, text=True).stdout) >= 2: time.sleep(20)
+    while int(subprocess.run(GATE, shell=True, capture_output=True, text=True).stdout) >= int(os.environ.get("GATEMAX", "2")): time.sleep(20)
     t = time.time(); c = cv.forced_iso(ch, yd)
     print(j, "entry", i, "row", yd, "bits", None if c is None else len(c), "%.0fs" % (time.time() - t), json.dumps(c), flush=True)

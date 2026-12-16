@@ -1825,3 +1825,12 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - Board: these four bits PASS 3x518 at rows 19, 21, 23, 25, 27 and 29 for both chains, Z controls at row 29 FAIL. Entries 111 and 113 carry the code for all rows; the eight row-specific entries (271-275, 278, 279, 281) are superseded (validated = false, board results kept).
 - col_vert_38 entries/validated/board PASS: 282/273/231 (validated went down only because of the eight superseded entries). regress_ft.sh 22/22 SAME.
 - To check: other codes measured across the gap between rows 20 and 21.
+
+6t part 6. Off-by-one search, the 48 untested column-38 codes, code 31 (2026-12-16; logs work/logs/6t_part6_board.txt, 6t_31u_board.txt, 6t_31uz_board.txt, 6t_31_ddmin.txt, 6t_regress_part6.txt).
+- Cause of the off-by-one: wire_harvest.LIN, the linear bit position used to make codes row-relative, left out the irregular gap between rows 20 and 21. Fixed: LIN = l*295 + (295-b) - max(0, l-2); checked on 34,849 positions (old rule wrong at 18,700, new at 0).
+- Search of all 598 column codes: 110, 111, 113, 119 have a bit that crosses the gap (110 and 119 PASS on the board, 111 and 113 fixed in part 5); only 115 and 117 had lost bits. None of the 175 row_horiz codes crosses it.
+- 115 and 117 lacked their two C4 driver bits. 115 = (13,4)(14,5)(19,212)(22,213): PASS at rows 23, 25, 29, 31, Z29 FAIL. 117 = (-18,62)(-17,62)(-16,-217)(-15,-218): PASS at rows 22, 26, Z26 FAIL. The old codes FAIL.
+- 45 other codes that had never been on the board PASS 3x518 unchanged (one row each, see the table; no Z controls for these).
+- 31 FAILed at row 27 although its bits are right. Bit search on the board against Quartus's bitstream of the same placement (275 differing bits) ends at one bit: frame 1878, byte 200, bit 1 = (20,-54), between the code's own (19,-54) and (22,-54). The gpioin2 pin table sets it for an unused pin's route. Same kind of fault as 207. New optional field "off" in a code: bits the pin tables must not set (blinky_gen.py -> wireoff -> emit.py). Set for 29, 30, 31 (same wires). 31 PASS at row 27, Z FAIL.
+- Row 31 is no fair test for 31: Quartus's own bitstream of that placement FAILs too. Not explained.
+- col_vert_38 entries/validated/board PASS: 282/273/279. Validated without a full PASS: 25 and 56 (PASS at row 27, FAIL at row 31). regress_ft.sh 22/22 SAME.

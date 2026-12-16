@@ -351,6 +351,8 @@ for b in list(_into):
                 if q["x"] == x and q["phase"] in (None, y % 4) and q.get("row") in (None, y) and len(chain) > 2 and \
                         q["chain"][1:] == chain[1:] and q["chain"][0] != chain[0]:
                     WIREOFF.update(absbit(x, y, df, db) for df, db in q["bits"])
+            # 6t: "off" = select bits measured 0 next to this code that a pin table sets (38:31: (20,-54), an unused pin's route)
+            WIREOFF.update(absbit(x, y, df, db) for df, db in e.get("off", []))
             WIREOWN.update(_mine)
 
 # measured clock-tree tables are exact for their LAB set: they win over LAB-relative rules (e.g. FEAT (18,30) of a

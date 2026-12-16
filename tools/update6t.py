@@ -58,6 +58,19 @@ for i, b in ((111, [[-19, 63], [-17, 62], [-16, -147], [-15, -148]]), (113, [[-1
     e["note6t"] = "6t: one code for all rows; forced_iso's row-relative positions were off by one across the gap between rows 20 and 21"
     for j, q in enumerate(D[38]):
         if j != i and q["chain"] == e["chain"]: q["validated"] = False; q["superseded_by"] = i; print(38, j, "superseded by", i)
+# 6t part 6: entries never board-tested before (designs cv38_<idx>T<row>); 115 and 117 lacked the two C4 driver bits, lost in the gap
+for n in sorted(res):
+    m = re.match(r"cv38_(\d+)T(\d+)$", n)
+    if m and int(m[1]) not in (31, 115, 117): rec(n, 38, int(m[1]))
+for i, b, rows, z in ((115, [[13, 4], [14, 5], [19, 212], [22, 213]], (23, 25, 29, 31), 29), (117, [[-18, 62], [-17, 62], [-16, -217], [-15, -218]], (22, 26), 26)):
+    ns = [f"cv38_{i}{'Q' if i == 115 else 'P'}{r}" for r in rows]
+    if not all(n in res and res[n][0] for n in ns): continue
+    rec(ns[-1], 38, i, bits=b, txt="; same code PASS at rows " + ", ".join(map(str, rows))); rec(f"cv38_{i}Z{z}", 38, i, "board_z")
+    D[38][i]["rows_pass"] = list(rows)
+    D[38][i]["note6t"] = "6t: the two C4 driver bits were missing: their row-relative positions differ by one across the gap between rows 20 and 21, so the common bits of rows on both sides lost them"
+if res.get("cv38_31U27", (0,))[0]:
+    rec("cv38_31U27", 38, 31); rec("cv38_31UZ27", 38, 31, "board_z"); D[38][31]["off"] = [[20, -54]]
+    D[38][31]["note6t"] = "6t: FAIL before, because an unused pin's route in the pin table set (20,-54), another select bit between this code's (19,-54) and (22,-54); \"off\" keeps it 0, as Quartus does. Row 31: no fair test, Quartus's own bitstream of that placement FAILs too"
 if "--apply" in sys.argv:
     for c, d in D.items():          # keep each file's own layout, write only what changed
         p = f"fuzz/col_vert_{c}.json"; old = open(p).read()
