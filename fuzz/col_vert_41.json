@@ -34,7 +34,8 @@
 "validated": true,
 "method": "natiso-core",
 "board": "PASS 2026-12-11 cv41_0R32 (2df80d19) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"board_z": "FAIL 2026-12-16 dh41_Z32 (9f571234) 0 bytes x3 Z = no code at all for this hop (PNR_ZSKIP)"
 },
 {
 "chain": [

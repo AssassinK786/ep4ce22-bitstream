@@ -38,7 +38,9 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core"
+  "method": "natiso-core",
+  "board_z": "FAIL 2026-12-16 dh38_Zup (f9243454) 0 bytes x3 Z = no code at all for this hop (PNR_ZSKIP)",
+  "board": "PASS 2026-12-16 dh38_R29 (48255aaf) 3x518 bytes, 0 mismatched blocks (every link of this ladder uses the hop)"
  },
  {
   "chain": [
@@ -2903,7 +2905,9 @@
    ]
   ],
   "validated": true,
-  "method": "natiso-core"
+  "method": "natiso-core",
+  "board_z": "FAIL 2026-12-16 dh38_Zdn (ea2f25e8) 0 bytes x3 Z = no code at all for this hop (PNR_ZSKIP)",
+  "board": "PASS 2026-12-16 dh38_R29 (48255aaf) 3x518 bytes, 0 mismatched blocks (every link of this ladder uses the hop)"
  },
  {
   "chain": [

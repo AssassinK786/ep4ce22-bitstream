@@ -179,7 +179,9 @@
 "PASS 2026-12-11 cv36y_3R24 (9864aae3) row 24, source row 23",
 "FAIL 2026-12-11 cv36y_3Z21 (7e81a5e7) Z control"
 ],
-"board_row33": "PASS 2026-12-16 cv36z_3R33 (0cf430a1) 3x518 bytes, 0 mismatched blocks"
+"board_row33": "PASS 2026-12-16 cv36z_3R33 (0cf430a1) 3x518 bytes, 0 mismatched blocks",
+"board_z_row33": "FAIL 2026-12-16 dh36_Z33 (951d72c0) 0 bytes x3",
+"board_z": "FAIL 2026-12-16 dh36_Z31 (23802783) 0 bytes x3 Z = no code at all for this hop (PNR_ZSKIP)"
 },
 {
 "chain": [

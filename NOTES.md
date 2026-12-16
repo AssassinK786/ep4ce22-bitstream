@@ -1801,3 +1801,4 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - Counts (entries / validated / board PASS): col_vert_35 54/52/52 -> 54/54/54, col_vert_38 281/255/203 -> 281/259/207, others unchanged. regress_ft.sh 22/22 SAME.
 - Entry 198 at rows 27 (entry 276) and 31 (entry 277) with the same three core bits: PASS 3x518 each (cv38_198L27, cv38_198L31; work/logs/6t_198_board.txt). 198 now passes at rows 19, 27 and 31. col_vert_38 entries/validated/board PASS: 281/261/209. regress_ft.sh 22/22 SAME (regress_6t5.log).
 - 207: other register slots (6, 20) and Quartus's bits of row 32 or of rows 31+32 do not fix it either (work/logs/6t_207_board.txt).
+- Direct vertical hops, real controls (PNR_ZSKIP: no code at all for the hop under test; work/logs/6t_direct_board.txt): 34:15 row 31, 36:3 rows 31 and 33, 37:24 row 31, 41:0 row 32, 38:0 and 38:59 (row-29 ladder) all PASS with the code and FAIL without it.

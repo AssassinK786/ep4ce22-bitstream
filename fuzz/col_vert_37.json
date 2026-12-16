@@ -1223,7 +1223,8 @@
 "validated": true,
 "method": "natiso-core",
 "board": "PASS 2026-12-11 cv37_24R (5f988335) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: byte-stream path (tools/cv37/build.py), dest row per design name table in NOTES 6o"
+"note6o_board": "6o: byte-stream path (tools/cv37/build.py), dest row per design name table in NOTES 6o",
+"board_z": "FAIL 2026-12-16 dh37_Z31 (5cb92a78) 0 bytes x3 Z = no code at all for this hop (PNR_ZSKIP)"
 },
 {
 "chain": [

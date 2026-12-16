@@ -987,7 +987,8 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_15R31 (85aa1069) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"board_z": "FAIL 2026-12-16 dh34_Z31 (9f2691df) 0 bytes x3 Z = no code at all for this hop (PNR_ZSKIP)"
 },
 {
 "chain": [
