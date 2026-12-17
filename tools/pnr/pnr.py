@@ -16,7 +16,7 @@ Reach of this prototype (what is decoded today):
     a hop is used only if both its line code (li_struct) and its LUT-input code (lim_codes_ll) exist.
 usage: python3 tools/pnr/pnr.py design.v NAME [--labs 38,30:38,31:38,32] [--seed N]
 """
-import os, re, sys, json, math, random, shutil, subprocess, collections, itertools
+import os, re, sys, json, math, random, shutil, subprocess, collections, itertools, tempfile, time
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, R + "/tools")
@@ -60,6 +60,15 @@ for _f, _kind in _files:
             _ph = _e.get("board_phase", _e["phase"]) if PROVEN else _e["phase"]
             if (_ph is not None and _yd % 4 != _ph) or _e.get("row", _yd) != _yd or (_e["x"], _yd) not in _LEGAL or (PROVEN and not 25 <= _yd <= 33):
                 continue
+            if os.environ.get("PNR_CORE") and _kind == "v" and not _e.get("core") and \
+                    (len(_e["bits"]) > 5 or any(abs(b_[1]) > 300 for b_ in _e["bits"])):
+                continue                       # long code without a clean core: holds bits of the measuring design
+            # 6t: PNR_ROWS_ONLY: only dest rows where the code was measured or passed on the board (a code from few rows can hold
+            # row-specific bits: 38:99 at row 29 gives bits outside the frame)
+            if os.environ.get("PNR_ROWS_ONLY") and _yd not in _e.get("rows_pass", _e.get("rows", [_yd])) and _e.get("row") != _yd and \
+                    not (os.environ.get("PNR_CORE") and _e.get("core")) and \
+                    not ("rows_pass" not in _e and "row" not in _e and len(_e["bits"]) <= 5 and all(abs(b_[1]) <= 300 for b_ in _e["bits"])):
+                continue                       # short codes close to the LAB do repeat every 4 rows
             _r = [[h[0], _e["x"] + h[1], _yd + h[2], h[3]] for h in _e["chain"]]
             if (_r[0][1], _r[0][2]) in _LEGAL:
                 CHAINS[(_r[0][1], _r[0][2], _r[0][3])].append(_r)
@@ -491,6 +500,14 @@ def place(les, labs, fixed_names, seed, init=None, noft=False):
             BAD[0] += 1
             return 300                         # 2-hop exists, but not from this LE's buffers
         return None
+    SATP = bool(os.environ.get("PNR_SATPLACE")); SATIN = int(os.environ.get("PNR_SATIN", "8"))
+    LCAP = {}                                  # (source LAB, dest LAB) -> number of different destination lines of the decoded chains
+    if SATP:
+        ln_ = collections.defaultdict(set)
+        for rts in CHAINS.values():
+            for rt in rts:
+                ln_[((rt[0][1], rt[0][2]), (rt[-1][1], rt[-1][2]))].add(rt[-1][3])
+        LCAP = {k: len(v) for k, v in ln_.items()}
     def cost():
         c = 0
         BAD[0] = 0
@@ -531,21 +548,29 @@ def place(les, labs, fixed_names, seed, init=None, noft=False):
                     c += 10
                     continue
                 if SHUFC and REACH.get((s, t)):
-                    c += 300                           # a decoded route exists, but from other LE positions
+                    c += 300; BAD[0] += 1              # a decoded route exists, but from other LE positions
                     continue
                 if t[0] != s[0] or abs(dy) != 1 or (PROVEN and s[0] != 38):
-                    c += 1000                          # no decoded path at all
+                    c += 1000; BAD[0] += 1             # no decoded path at all
                 else:
                     cross[(s, t)] += 1
                     c += 10
                     # decoded vertical links: down via buffer I30 (LE N30), up via buffer I1 (LE N0)
                     need = 30 if dy == -1 else 0
                     if pos[drv[net][0]][2] != need and ST[0] == 2:
-                        c += 500
+                        c += 500; BAD[0] += 1
         if FT:                                 # one net per buffer (column-38 vertical links included)
             ov = sum(v - len(EREACH[k]) for k, v in xcnt.items() if v > len(EREACH[k]))
             BAD[0] += ov
             return c + 1000 * ov
+        ov = sum(v - 1 for v in cross.values() if v > 1) + sum(v - len(REACH[k]) for k, v in xcnt.items() if v > len(REACH[k]))
+        BAD[0] += ov
+        if SATP:                               # 6t: prefer LAB pairs with many chains, keep the number of foreign nets per LAB low
+            inn = collections.Counter()
+            for k, v in list(xcnt.items()) + list(cross.items()):
+                cap = LCAP.get(k, 1); inn[k[1]] += v
+                c += v * (0 if cap >= 7 else 60) + 30 * max(0, v - cap // 2) ** 2
+            c += sum(15 * max(0, v - SATIN) ** 2 for v in inn.values())
         c += sum(1000 * (v - 1) for v in cross.values() if v > 1)   # one link per direction
         c += sum(1000 * (v - len(REACH[k])) for k, v in xcnt.items() if v > len(REACH[k]))   # one net per buffer
         return c
@@ -612,6 +637,8 @@ def place(les, labs, fixed_names, seed, init=None, noft=False):
         ST[0] = 2
         cur = cost(); T = 300.0
         n2 = int(os.environ.get('PNR_ITERS', '40000')) // 2
+        if os.environ.get("PNR_SATPLACE"):       # 6t: LAB assignment only, the rest is solved by SAT
+            ST[0] = 1; cost(); LASTBAD[0] = BAD[0]; PCOST[:] = [cost, BAD, movable]; return pos, cost()
         for it in range(n2 if movable else 0):
             if mchains and rnd.random() < 0.1:   # chains may still shift (their N decides buffer indices)
                 C = rnd.choice(mchains)
@@ -813,10 +840,13 @@ def place(les, labs, fixed_names, seed, init=None, noft=False):
                             print("pnr: FT unresolved net", net, "from", pos[drv[net][0]], "to", t, "direct", sorted(REACH.get((s_, t), [])),
                                   "via", [(m_, sorted(REACH[(s_, m_)])) for m_ in VIA.get((s_, t), [])], file=sys.stderr)
             cost()
+    if not FT:
+        ST[0] = 2; cur = cost(); LASTBAD[0] = BAD[0]
     return pos, cur
 
 
 LASTBAD = [0]
+PCOST = []                                      # 6t: cost function, violation counter and movable LEs of the last placement
 
 
 def crossings(les, pos):
@@ -947,6 +977,243 @@ INV_OUT = {}                                   # output net of a power-up-high r
 INVERTED_PINS = set()                          # output pins inverted in the I/O cell (fuzz/io_out_invert.json)
 
 
+def route_sat(lab_les, pos, options, owner):
+    """6t: input ports and paths of every LE as one SAT problem (yices-sat). Returns ([(LE id, net, port, option)], None) or
+    (None, LABs that are unroutable on their own; [] = only together)."""
+    def solve_(labs_):
+        V, cl, own, pick = [0], [], collections.defaultdict(dict), []
+        def new():
+            V[0] += 1; return V[0]
+        def R_(k, v):
+            if v not in own[k]:
+                x = new()
+                cl.extend([-x, -y] for y in own[k].values())
+                own[k][v] = x
+            return own[k][v]
+        for k, v in owner.items():
+            cl.append([R_(k, v)])
+        for lab in labs_:
+            for e in lab_les[lab]:
+                n = pos[e["id"]][2]; ar_ = e["lut"].get("arith")
+                pset = (["datad", "datac"] if e["lut"].get("ft") else PORTS) if not ar_ else ["dataa", "datab"]
+                used = collections.defaultdict(list)
+                for net in dict.fromkeys(e["lut"]["ins"]):
+                    ch = []
+                    for port in pset:
+                        pv = new(); ch.append(pv); used[port].append(pv); ov = []
+                        for o in options(lab, n, port, net):
+                            x = new(); ov.append(x); pick.append((x, e["id"], net, port, o, pv))
+                            cl.extend([-x, R_(k, v)] for k, v in o[1])
+                        cl.append([-pv] + ov)
+                    cl.append(ch)
+                    cl.extend([-a_, -b_] for a_, b_ in itertools.combinations(ch, 2))
+                for vs in used.values():
+                    cl.extend([-a_, -b_] for a_, b_ in itertools.combinations(vs, 2))
+        txt = f"p cnf {V[0]} {len(cl)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in cl)
+        with tempfile.NamedTemporaryFile("w", suffix=".cnf") as f:
+            f.write(txt); f.flush()
+            out = subprocess.run([shutil.which("yices-sat") or YSAT, "--model", f.name], capture_output=True, text=True, timeout=600).stdout
+        if "unsat" in out.lower() or "sat" not in out.lower():
+            return None
+        T = {int(t) for l in out.splitlines() for t in l.replace("v ", " ").split() if re.fullmatch(r"-?\d+", t)}
+        got, done = [], set()
+        for x, eid, net, port, o, pv in pick:
+            if x in T and pv in T and (eid, net) not in done:
+                done.add((eid, net)); got.append((eid, net, port, o))
+        assert len(done) == len({(q[1], q[2]) for q in pick}), "incomplete SAT model"
+        return got
+    r = solve_(list(lab_les))
+    return (r, None) if r is not None else (None, [l for l in lab_les if solve_([l]) is None])
+
+
+def sat_repair(les, pos, labs, fixed_names, tmax, rnd):
+    """6t: move / swap LEs between LABs until every LAB, then the whole design, is routable (pos is the annealer's own dict)."""
+    cost, BAD, movable = PCOST; t0 = time.time(); T_ = float(os.environ.get("PNR_SATTMO", "120"))
+    fails = lambda: {tuple(l) for l in labs if not sat_place_route(les, pos, fixed_names, 20, {tuple(l)})}
+    bad = fails(); mv = set(movable); last = len(bad); n = 0
+    while time.time() - t0 < tmax:
+        if not bad:
+            r_ = sat_place_route(les, pos, fixed_names, T_)
+            if r_:
+                return r_
+        pool = [i for i in movable if not bad or tuple(pos[i][:2]) in bad]
+        occ = {tuple(v): k for k, v in pos.items()}; cand = []
+        for _ in range(150):
+            i = rnd.choice(pool); l = rnd.choice(labs); sb = (*l, 2 * rnd.randrange(16)); j = occ.get(sb)
+            if tuple(l) == tuple(pos[i][:2]) or j in (i,) or (j is not None and j not in mv):
+                continue
+            sa = pos[i]; pos[i] = sb
+            if j is not None: pos[j] = sa
+            c = cost()
+            if not BAD[0]: cand.append((c + rnd.random() * 60, i, sa, j, sb))
+            pos[i] = sa
+            if j is not None: pos[j] = sb
+        if not cand:
+            continue
+        _, i, sa, j, sb = min(cand); pos[i] = sb
+        if j is not None: pos[j] = sa
+        nb = fails(); n += 1
+        if len(nb) <= len(bad) or rnd.random() < 0.05:
+            bad = nb
+            if len(bad) != last:
+                last = len(bad); print(f"pnr:   repair step {n}: {last} LABs fail alone, {time.time() - t0:.0f} s", flush=True)
+        else:
+            pos[i] = sa
+            if j is not None: pos[j] = sb
+    print(f"pnr:   repair gave up after {n} steps, {len(bad)} LABs fail alone", flush=True)
+
+
+def sat_place_route(les, pos, fixed_names, tmo=120, only=None):
+    """6t: PNR_SATPLACE: the annealer only chooses the LAB of every LE; slot inside the LAB, input ports, buffers, local lines and
+    inter-LAB chains are solved together (yices-sat). Carry chains and user/pin placed LEs stay where they are.
+    Returns (new pos, port maps, hops) or None (UNSAT or time-out)."""
+    drv = drivers(les); byid = {e["id"]: e for e in les}; nv = [0]; cl = []
+    def new():
+        nv[0] += 1; return nv[0]
+    def amo(v):
+        if len(v) <= 6:
+            cl.extend([-a_, -b_] for a_, b_ in itertools.combinations(v, 2)); return
+        c_ = None                                 # sequential at-most-one
+        for x in v:
+            if c_ is None:
+                c_ = new(); cl.append([-x, c_]); continue
+            n_ = new(); cl.extend(([-x, -c_], [-c_, n_], [-x, n_])); c_ = n_
+    lab_of = {i: tuple(p_[:2]) for i, p_ in pos.items()}
+    labs = sorted(set(lab_of.values()))
+    stay = {e["id"] for e in les if e["lut"].get("arith") or e["lut"]["name"] in fixed_names or (e["ff"] and e["ff"]["name"] in fixed_names)}
+    taken = {tuple(pos[i]) for i in stay}
+    S = {}                                        # (LE, slot) -> var
+    for e in les:
+        i = e["id"]
+        if i in stay:
+            S[(i, pos[i][2])] = new(); cl.append([S[(i, pos[i][2])]]); continue
+        v = []
+        for n in range(0, 32, 2):
+            if (*lab_of[i], n) not in taken:
+                S[(i, n)] = new(); v.append(S[(i, n)])
+        cl.append(v); amo(v)
+    at = collections.defaultdict(list)
+    for (i, n), x in S.items():
+        at[(*lab_of[i], n)].append(x)
+    for v in at.values():
+        amo(v)
+    sinks = collections.defaultdict(list)
+    for e in les:
+        for net in dict.fromkeys(e["lut"]["ins"]):
+            sinks[net].append(e["id"])
+    own = collections.defaultdict(dict)           # resource -> net -> var
+    def res(k, v):
+        if v not in own[k]:
+            own[k][v] = new()
+        return own[k][v]
+    if EXT:
+        for p_, r_ in IOALL["routes"].items():
+            x_, y_, _n = IOALL["inputs"][p_]
+            for j in r_["lines"]:
+                cl.append([res(((x_, y_), "line", j), ("pin", p_))])
+    node = lambda h: f"{h[0]}_X{h[1]}_Y{h[2]}_N0_I{h[3]}"
+    SRC = collections.defaultdict(list)           # (LAB, line, net) -> [(var, hops of this source)]
+    for net, rd in sinks.items():
+        if net not in drv or net in EXT:
+            continue
+        d, kind = drv[net]; sl = lab_of[d]; sx, sy = sl
+        ms = [n for n in range(0, 32, 2) if (d, n) in S]
+        for m in ms:
+            for b in (m, m + 1):
+                B = res((sl, "buf", b), net); cl.append([-B, S[(d, m)]])
+                src = f"FF_X{sx}_Y{sy}_N{m+1}" if kind == "reg" else f"LCCOMB_X{sx}_Y{sy}_N{m}"
+                bn = f"LE_BUFFER_X{sx}_Y{sy}_N0_I{b}"
+                for t in {lab_of[i] for i in rd}:
+                    rel = "" if t == sl else f"@{sx-t[0]},{sy-t[1]}"
+                    if not (HORIZ and rel and sy == t[1]) and not (PROVEN and rel and t[0] != 38):
+                        for j in range(38):
+                            if f"{j}|LE_BUFFER{rel}_I{b}" in LIS:
+                                x = new(); cl.append([-x, B])
+                                SRC[(t, j, net)].append((x, [(src, bn), (bn, f"LOCAL_INTERCONNECT_X{t[0]}_Y{t[1]}_N0_I{j}")]))
+                    for rt in CHAINS.get((sx, sy, b), []):
+                        if (rt[-1][1], rt[-1][2]) != t:
+                            continue
+                        x = new(); cl.append([-x, B])
+                        cl.extend([-x, res(("wire", tuple(w)), net)] for w in rt[1:-1])
+                        SRC[(t, rt[-1][3], net)].append((x, [(src, node(rt[0]))] + [(node(a_), node(b_)) for a_, b_ in zip(rt, rt[1:])]))
+            res((sl, "ll", m), net); cl.append([-own[(sl, "ll", m)][net], S[(d, m)]])
+    for (t, j, net), v in SRC.items():
+        cl.append([-res((t, "line", j), net)] + [x for x, _ in v])
+    P, USE = {}, []
+    for e in les:
+        i = e["id"]; t = lab_of[i]; uniq = list(dict.fromkeys(e["lut"]["ins"]))
+        if only is not None and t not in only:
+            continue
+        pset = ["dataa", "datab"] if e["lut"].get("arith") else PORTS
+        ns = [n for n in range(0, 32, 2) if (i, n) in S]
+        for net in uniq:
+            pv = {q: new() for q in pset}; P[(i, net)] = pv
+            cl.append(list(pv.values())); amo(list(pv.values()))
+            alt = []
+            if net in EXT:
+                pin, slot, pport, lines = EXT[net]
+                if (*t, ns[0]) == tuple(slot) and len(ns) == 1 and pport in pv:
+                    cl.append([pv[pport]]); USE.append((None, i, net, None)); continue
+                return None
+            if net not in drv:
+                return None
+            d, kind = drv[net]
+            if d == i and kind == "reg" and "datac" in pv:
+                x = new(); alt.append(x); cl.append([-x, pv["datac"]]); USE.append((x, i, net, "own"))
+                cl.extend([-x, -S[(i, n)]] for n in ns if f"FF_N{n+1}" not in LIM.get(f"N{n}.datac", {}).get("codes", {}))
+            if lab_of[d] == t:
+                for m in [m_ for m_ in range(0, 32, 2) if (d, m_) in S]:
+                    x = new(); alt.append(x); cl.append([-x, res((t, "ll", m), net)]); USE.append((x, i, net, ("ll", m)))
+                    for n in ns:
+                        for q in pset:
+                            if f"LOCAL_LINE_I{m//2}_N0" not in LIM.get(f"N{n}.{q}", {}).get("codes", {}):
+                                cl.append([-x, -S[(i, n)], -pv[q]])
+            for j in range(38):
+                if (t, j, net) in SRC:
+                    x = new(); alt.append(x); cl.append([-x, res((t, "line", j), net)]); USE.append((x, i, net, ("line", j)))
+                    for n in ns:
+                        for q in pset:
+                            if f"LOCAL_INTERCONNECT_I{j}" not in LIM.get(f"N{n}.{q}", {}).get("codes", {}):
+                                cl.append([-x, -S[(i, n)], -pv[q]])
+            cl.append(alt)
+        for q in pset:
+            amo([P[(i, net)][q] for net in uniq])
+    for k, v in own.items():
+        amo(list(v.values()))
+    with tempfile.NamedTemporaryFile("w", suffix=".cnf") as f:
+        f.write(f"p cnf {nv[0]} {len(cl)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in cl)); f.flush()
+        try:
+            out = subprocess.run([YSAT, "--model", f.name], capture_output=True, text=True, timeout=tmo).stdout
+        except subprocess.TimeoutExpired:
+            print("pnr: SAT time-out", nv[0], "vars", len(cl), "clauses", flush=True); return None
+    if not out.startswith("sat"):
+        return None
+    T = {int(t) for t in out.split() if re.fullmatch(r"\d+", t)} - {0}
+    npos = dict(pos)
+    for (i, n), x in S.items():
+        if x in T:
+            npos[i] = (*lab_of[i], n)
+    pm, hops = {e["id"]: {} for e in les}, []
+    for (i, net), pv in P.items():
+        pm[i][net] = next(q for q, x in pv.items() if x in T)
+    done = set()
+    for x, i, net, how in USE:
+        if x is None or x not in T or (i, net) in done:
+            continue
+        done.add((i, net)); X, Y, n = npos[i]; dst = f"LCCOMB_X{X}_Y{Y}_N{n}.{pm[i][net]}"
+        d, kind = drv[net]; sx, sy, m = npos[d]; src = f"FF_X{sx}_Y{sy}_N{m+1}" if kind == "reg" else f"LCCOMB_X{sx}_Y{sy}_N{m}"
+        if how == "own":
+            hops.append((src, dst))
+        elif how[0] == "ll":
+            hops += [(src, f"LOCAL_LINE_X{X}_Y{Y}_N0_I{m//2}"), (f"LOCAL_LINE_X{X}_Y{Y}_N0_I{m//2}", dst)]
+        else:
+            hops += next(h for y, h in SRC[((X, Y), how[1], net)] if y in T) + [(f"LOCAL_INTERCONNECT_X{X}_Y{Y}_N0_I{how[1]}", dst)]
+    return npos, pm, sorted(set(hops))
+
+
+YSAT = os.path.expanduser("~/tools/oss-cad-suite-20261104/oss-cad-suite/bin/yices-sat")
+
+
 def route(les, pos):
     """Per LAB: give every LUT input a path with decoded codes. Returns (port maps, hops, problems)."""
     drv = drivers(les)
@@ -1012,6 +1279,17 @@ def route(les, pos):
 
     def fits(res):
         return all(owner.get(k, v) == v for k, v in res)
+
+    if os.environ.get("PNR_SAT"):                # 6t: all LABs at once with a SAT solver instead of the backtracking below
+        res, bad = route_sat(lab_les, pos, options, owner)
+        if res is None:
+            return portmap, [], [f"SAT: LABs without a complete routing: {bad}"]
+        for eid, net, port, o in res:
+            portmap.setdefault(eid, {})[net] = port
+            hops.extend(o[2])
+        for e in les:
+            portmap.setdefault(e["id"], {})
+        return portmap, sorted(set(hops)), []
 
     # the LE local line: also its own output select (comb or reg) -> stored as ("ll", m) owner
     for lab, group in lab_les.items():
@@ -1187,9 +1465,23 @@ def try_place_route(les, labs, fixed_names, seed, attempts=int(os.environ.get("P
                 return True
             print(f"pnr: seed {seed + attempt}: placement cost {c}, {len(fts)} feed-throughs, routing failed: {probs[0][:200]}")
             continue
-        if c >= int(os.environ.get("PNR_MAXCOST") or (300 if os.environ.get("PNR_CHAIN_SHUFFLE") else 500)):   # 6o: PNR_MAXCOST for long ladders (28 vertical links x 10 + chain 20 = 300 is not a violation)   # 300: hop source at the wrong LE; 500: vertical link from the wrong LE; 1000: no decoded path
+        if os.environ.get("PNR_SATPLACE"):
+            r_ = sat_place_route(les, pos, fixed_names, float(os.environ.get("PNR_SATTMO", "120"))) if not LASTBAD[0] else None
+            print(f"pnr: seed {seed + attempt}: placement cost {c}, {LASTBAD[0]} violations", "" if LASTBAD[0] else "SAT " + ("ok" if r_ else "no"), flush=True)
+            if not r_ and not LASTBAD[0] and os.environ.get("PNR_REPAIR"):
+                r_ = sat_repair(les, pos, labs, fixed_names, float(os.environ["PNR_REPAIR"]), random.Random(seed + attempt))
+            if not r_ and not LASTBAD[0]:
+                bad = [l for l in labs if not sat_place_route(les, pos, fixed_names, 20, {tuple(l)})]
+                inn = collections.Counter(t for _, _, _, t in crossings(les, pos)); n_ = collections.Counter(tuple(p_[:2]) for p_ in pos.values())
+                print("pnr:   LAB: LEs/foreign nets", " ".join(f"{l[0]},{l[1]}:{n_[tuple(l)]}/{inn[tuple(l)]}{'*' if l in bad else ''}" for l in labs), "(* = fails alone)", flush=True)
+            if r_:
+                RESULT = (r_[0], c, r_[1], r_[2], les)
+                return True
+            continue
+        # 6t: PNR_BADCHK: judge by real violations; legal hops cost 20 each, so a design with 15 or more exceeds the cost limit
+        if LASTBAD[0] if os.environ.get("PNR_BADCHK") else c >= int(os.environ.get("PNR_MAXCOST") or (300 if os.environ.get("PNR_CHAIN_SHUFFLE") else 500)):   # 6o: PNR_MAXCOST for long ladders (28 vertical links x 10 + chain 20 = 300 is not a violation)   # 300: hop source at the wrong LE; 500: vertical link from the wrong LE; 1000: no decoded path
             if os.environ.get("PNR_VERBOSE"):
-                print(f"pnr: seed {seed + attempt}: placement cost {c}")
+                print(f"pnr: seed {seed + attempt}: placement cost {c}, {LASTBAD[0]} violations", flush=True)
             continue
         pm, hops, probs = route(les, pos)
         if not probs:

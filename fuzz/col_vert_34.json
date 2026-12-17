@@ -66,7 +66,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_0R31 (d1d68d62) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
-"board_z": "FAIL 2026-12-11 cv34_0Z31 (57220634) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_0Z31 (57220634) 3x, chain code removed",
+"core": [
+[
+15,
+20
+],
+[
+19,
+85
+],
+[
+21,
+85
+]
+]
 },
 {
 "chain": [
@@ -127,7 +141,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_1R31 (942c36aa) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
-"board_z": "FAIL 2026-12-11 cv34_1Z31 (c0a8f568) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_1Z31 (c0a8f568) 3x, chain code removed",
+"core": [
+[
+15,
+56
+],
+[
+19,
+138
+],
+[
+21,
+139
+]
+]
 },
 {
 "chain": [
@@ -187,7 +215,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_2R31 (b1d049c1) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+14,
+12
+],
+[
+19,
+135
+],
+[
+22,
+135
+]
+]
 },
 {
 "chain": [
@@ -244,7 +286,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_3R29 (efe9ce26) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
-"board_z": "FAIL 2026-12-11 cv34_3Z29 (3537694d) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_3Z29 (3537694d) 3x, chain code removed",
+"core": [
+[
+15,
+9
+],
+[
+19,
+-29
+],
+[
+21,
+-29
+]
+]
 },
 {
 "chain": [
@@ -305,7 +361,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_4R29 (4b7c53cf) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
-"board_z": "FAIL 2026-12-11 cv34_4Z29 (010c3469) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_4Z29 (010c3469) 3x, chain code removed",
+"core": [
+[
+13,
+41
+],
+[
+14,
+41
+],
+[
+19,
+-48
+],
+[
+21,
+-47
+]
+]
 },
 {
 "chain": [
@@ -365,7 +439,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_5R31 (40c48fd4) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+15,
+4
+],
+[
+19,
+159
+],
+[
+21,
+159
+]
+]
 },
 {
 "chain": [
@@ -434,7 +522,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_6R31 (8ebddab9) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
-"board_z": "FAIL 2026-12-11 cv34_6Z31 (1c1557e6) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_6Z31 (1c1557e6) 3x, chain code removed",
+"core": [
+[
+13,
+28
+],
+[
+14,
+29
+],
+[
+19,
+-7
+],
+[
+22,
+-8
+]
+]
 },
 {
 "chain": [
@@ -498,7 +604,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_7R31 (478ed041) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+-16,
+198
+],
+[
+-14,
+5
+],
+[
+-13,
+198
+]
+]
 },
 {
 "chain": [
@@ -567,7 +687,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_8R31 (97927498) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
-"board_z": "FAIL 2026-12-11 cv34_8Z31 (fdb2e00f) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_8Z31 (fdb2e00f) 3x, chain code removed",
+"core": [
+[
+15,
+45
+],
+[
+19,
+125
+],
+[
+21,
+124
+]
+]
 },
 {
 "chain": [
@@ -627,7 +761,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_9R31 (a6974950) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+-19,
+14
+],
+[
+-16,
+73
+],
+[
+-15,
+73
+]
+]
 },
 {
 "chain": [
@@ -684,7 +832,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_10R29 (a11dfc94) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
-"board_z": "FAIL 2026-12-11 cv34_10Z29 (8e6f01fd) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_10Z29 (8e6f01fd) 3x, chain code removed",
+"core": [
+[
+15,
+61
+],
+[
+19,
+-140
+],
+[
+21,
+-140
+]
+]
 },
 {
 "chain": [
@@ -752,7 +914,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_11R31 (79aaa78c) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+13,
+25
+],
+[
+14,
+25
+],
+[
+19,
+155
+],
+[
+21,
+155
+]
+]
 },
 {
 "chain": [
@@ -813,7 +993,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_12R31 (d6c4a870) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
-"board_z": "FAIL 2026-12-11 cv34_12Z31 (87bd082b) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_12Z31 (87bd082b) 3x, chain code removed",
+"core": [
+[
+15,
+60
+],
+[
+19,
+112
+],
+[
+21,
+112
+]
+]
 },
 {
 "chain": [
@@ -937,7 +1131,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_14R29 (dfc8e96c) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+15,
+60
+],
+[
+19,
+-23
+],
+[
+22,
+-24
+]
+]
 },
 {
 "chain": [
@@ -1049,7 +1257,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_16R29 (dea26dff) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
-"board_z": "FAIL 2026-12-11 cv34_16Z29 (fdc6d52f) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_16Z29 (fdc6d52f) 3x, chain code removed",
+"core": [
+[
+13,
+37
+],
+[
+14,
+36
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+]
 },
 {
 "chain": [
@@ -1113,7 +1339,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_17R31 (e832fe90) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+13,
+60
+],
+[
+14,
+60
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+]
 },
 {
 "chain": [
@@ -1173,7 +1417,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_18R29 (ec78ccd2) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+15,
+64
+],
+[
+19,
+-64
+],
+[
+21,
+-63
+]
+]
 },
 {
 "chain": [
@@ -1233,7 +1491,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_19R31 (47e399f9) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+14,
+56
+],
+[
+19,
+-23
+],
+[
+22,
+-24
+]
+]
 },
 {
 "chain": [
@@ -1294,7 +1566,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_20R29 (08645b73) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
-"board_z": "FAIL 2026-12-11 cv34_20Z29 (dcf3b9c8) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_20Z29 (dcf3b9c8) 3x, chain code removed",
+"core": [
+[
+13,
+57
+],
+[
+14,
+57
+],
+[
+19,
+-127
+],
+[
+21,
+-128
+]
+]
 },
 {
 "chain": [
@@ -1358,7 +1648,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_21R31 (e77ca8a0) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+13,
+48
+],
+[
+15,
+48
+],
+[
+19,
+-53
+],
+[
+21,
+-54
+]
+]
 },
 {
 "chain": [
@@ -1418,7 +1726,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_22R29 (b94e93dd) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+13,
+60
+],
+[
+14,
+60
+],
+[
+19,
+-70
+],
+[
+21,
+-70
+]
+]
 },
 {
 "chain": [
@@ -1478,7 +1804,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_23R29 (953054a9) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+13,
+5
+],
+[
+15,
+5
+],
+[
+19,
+-93
+],
+[
+22,
+-94
+]
+]
 },
 {
 "chain": [
@@ -1543,7 +1887,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_24R31 (4b23a24e) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
-"board_z": "FAIL 2026-12-11 cv34_24Z31 (250291d7) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_24Z31 (250291d7) 3x, chain code removed",
+"core": [
+[
+13,
+4
+],
+[
+14,
+5
+],
+[
+19,
+89
+],
+[
+21,
+89
+]
+]
 },
 {
 "chain": [
@@ -1603,7 +1965,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_25R29 (401d9815) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+13,
+5
+],
+[
+14,
+5
+],
+[
+19,
+-7
+],
+[
+22,
+-8
+]
+]
 },
 {
 "chain": [
@@ -1663,7 +2043,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_26R29 (af0fdb07) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+13,
+9
+],
+[
+15,
+8
+],
+[
+19,
+-99
+],
+[
+21,
+-99
+]
+]
 },
 {
 "chain": [
@@ -1723,7 +2121,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_27R31 (a1d6f20f) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+-19,
+67
+],
+[
+-16,
+-63
+],
+[
+-15,
+-63
+]
+]
 },
 {
 "chain": [
@@ -1792,7 +2204,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_28R31 (966a3ddf) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
-"board_z": "FAIL 2026-12-11 cv34_28Z31 (2ad3b141) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_28Z31 (2ad3b141) 3x, chain code removed",
+"core": [
+[
+13,
+28
+],
+[
+14,
+28
+],
+[
+19,
+179
+],
+[
+21,
+178
+]
+]
 },
 {
 "chain": [
@@ -1852,7 +2282,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_29R31 (0c89997f) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+15,
+9
+],
+[
+19,
+-14
+],
+[
+21,
+-13
+]
+]
 },
 {
 "chain": [
@@ -1916,7 +2360,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_30R31 (0694c536) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+15,
+0
+],
+[
+19,
+-29
+],
+[
+21,
+-29
+]
+]
 },
 {
 "chain": [
@@ -1980,7 +2438,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_31R31 (5299bdc7) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+14,
+17
+],
+[
+19,
+143
+],
+[
+21,
+143
+]
+]
 },
 {
 "chain": [
@@ -2041,7 +2513,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_32R29 (229632f4) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
-"board_z": "FAIL 2026-12-11 cv34_32Z29 (7d74f0be) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_32Z29 (7d74f0be) 3x, chain code removed",
+"core": [
+[
+13,
+37
+],
+[
+14,
+37
+],
+[
+19,
+-118
+],
+[
+21,
+-117
+]
+]
 },
 {
 "chain": [
@@ -2109,7 +2599,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_33R31 (2ce09a65) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+13,
+17
+],
+[
+15,
+17
+],
+[
+19,
+119
+],
+[
+22,
+119
+]
+]
 },
 {
 "chain": [
@@ -2173,7 +2681,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_34R29 (bc9b3aa8) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+14,
+65
+],
+[
+19,
+-74
+],
+[
+22,
+-74
+]
+]
 },
 {
 "chain": [
@@ -2241,7 +2763,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_35R31 (becce109) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+13,
+17
+],
+[
+14,
+17
+],
+[
+19,
+189
+],
+[
+22,
+189
+]
+]
 },
 {
 "chain": [
@@ -2302,7 +2842,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv34_36R29 (4f81af4c) 3x518 bytes, 0 mismatched blocks",
 "note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
-"board_z": "FAIL 2026-12-11 cv34_36Z29 (bad1d1d1) 3x, chain code removed"
+"board_z": "FAIL 2026-12-11 cv34_36Z29 (bad1d1d1) 3x, chain code removed",
+"core": [
+[
+15,
+0
+],
+[
+19,
+-14
+],
+[
+21,
+-13
+]
+]
 },
 {
 "chain": [
@@ -2358,7 +2912,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_37R29 (15aa8abb) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 29",
+"core": [
+[
+15,
+61
+],
+[
+19,
+-139
+],
+[
+21,
+-140
+]
+]
 },
 {
 "chain": [
@@ -2418,7 +2986,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_38R31 (60c407f9) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+15,
+49
+],
+[
+19,
+195
+],
+[
+21,
+194
+]
+]
 },
 {
 "chain": [
@@ -2478,6 +3060,20 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv34_39R31 (dd28fd64) 3x518 bytes, 0 mismatched blocks",
-"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31"
+"note6p_board": "6p: column-34 byte-stream ladder (tools/cv34/build.py), dest row 31",
+"core": [
+[
+-19,
+63
+],
+[
+-16,
+-70
+],
+[
+-15,
+-70
+]
+]
 }
 ]

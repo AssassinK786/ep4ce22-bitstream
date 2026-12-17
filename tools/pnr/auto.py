@@ -24,7 +24,7 @@ opt = lambda f, d=None: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else d
 vfile, name = args[0], args[1]
 extra = [a for a in sys.argv[1:] if a in ("--pins", "--bundle")]
 pnr_args = []
-for f in ("--pins", "--bundle", "--place"):   # --place: optional pinning of single registers (e.g. hop sources)
+for f in ("--pins", "--bundle", "--place", "--seed"):   # --place: optional pinning of single registers (e.g. hop sources)
     if flag(f):
         pnr_args += [f, opt(f)]
 MODE = {"PNR_VALIDATED_ONLY": "1"} if flag("--validated") else {"PNR_PROVEN_ONLY": "1", "PNR_VALIDATED_ONLY": "1"}
@@ -235,7 +235,7 @@ def main():
         if flag("--qcheck"):
             _, qc = run(["python3", R + "/tools/pnr/qcheck2.py", name], env)
             print("auto: qcheck2", qc.strip().splitlines()[-1] if qc.strip() else "no output")
-        json.dump({"labs": labs, "tree": tree, "env": {k: env[k] for k in ("TREE", "PNR_CLKLINE", *MODE, "PNR_HORIZ", *(["PNR_FEEDTHRU"] if "PNR_FEEDTHRU" in env else []))}},
+        json.dump({"labs": labs, "tree": tree, "env": {k: env[k] for k in ("TREE", "PNR_CLKLINE", *MODE, "PNR_HORIZ", *(["PNR_CORE"] if "PNR_CORE" in env else []), *(["PNR_FEEDTHRU"] if "PNR_FEEDTHRU" in env else []))}},
                   open(f"{R}/work/{name}/auto.json", "w"))
         return
     sys.exit("auto: no LAB set worked")

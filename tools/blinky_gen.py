@@ -322,8 +322,17 @@ for b in list(_into):
         chain.insert(0, [mm[1], int(mm[2]) - x, int(mm[3]) - y, int(mm[4])])
         if mm[1] == "LE_BUFFER":
             break
+    # 6t: PNR_CORE: use a chain's "core" bits (tools/cv38/core_codes.py) instead of the full
+    # code, which also holds bits of the measuring design at its own row
+    _here = lambda e_: y in e_.get("rows_pass", e_.get("rows", [y])) or e_.get("row") == y
+    _m = [e_ for e_ in COLV if os.environ.get("PNR_CORE") and e_["x"] == x and e_["phase"] in (None, y % 4) and e_.get("row") in (None, y) and e_["chain"] == chain]
+    _meas = any(_here(e_) for e_ in _m)
     for e in COLV:
         if e["x"] == x and e["phase"] in (None, y % 4) and e.get("row") in (None, y) and e["chain"] == chain:
+            if _m and _meas and not _here(e):
+                continue
+            if _m and e.get("core"):               # also at its own row: the measuring design's bits would switch on other wires
+                e = dict(e, bits=e["core"])
             if len(chain) == 2 and f"{x}|{chain[1][3]}|{chain[0][0]}@{chain[0][1]},{chain[0][2]}_I{chain[0][3]}" in _ZSKIP:
                 continue                             # 6t: PNR_ZSKIP also covers the measured code of a direct vertical hop (Z controls)
             # a measured chain code owns its line's select bits: clear 1s that the LAB-relative li_joint rule

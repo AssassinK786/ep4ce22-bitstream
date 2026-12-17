@@ -91,7 +91,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_1R32 (f682f853) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+14,
+28
+],
+[
+19,
+128
+],
+[
+21,
+128
+]
+]
 },
 {
 "chain": [
@@ -143,7 +157,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_2R32 (a2704bd7) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+-18,
+66
+],
+[
+-17,
+67
+],
+[
+-16,
+195
+],
+[
+-15,
+194
+]
+]
 },
 {
 "chain": [
@@ -315,7 +347,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_5R31 (98116d7e) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+49
+],
+[
+14,
+49
+],
+[
+19,
+195
+],
+[
+21,
+194
+]
+]
 },
 {
 "chain": [
@@ -372,7 +422,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv41_6R31 (efc81fe4) 3x518 bytes, 0 mismatched blocks",
 "note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
-"board_z": "FAIL 2026-12-11 cv41_6Z31 (a7fad6ac) 3x, 0 bytes"
+"board_z": "FAIL 2026-12-11 cv41_6Z31 (a7fad6ac) 3x, 0 bytes",
+"core": [
+[
+15,
+64
+],
+[
+19,
+-70
+],
+[
+21,
+-70
+]
+]
 },
 {
 "chain": [
@@ -428,7 +492,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_7R30 (5b6b0b86) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+14,
+28
+],
+[
+19,
+109
+],
+[
+21,
+108
+]
+]
 },
 {
 "chain": [
@@ -488,7 +566,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_8R29 (89521508) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+-18,
+63
+],
+[
+-16,
+-89
+],
+[
+-15,
+-90
+]
+]
 },
 {
 "chain": [
@@ -536,7 +628,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_9R32 (dd24a9e2) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+40
+],
+[
+19,
+138
+],
+[
+21,
+139
+]
+]
 },
 {
 "chain": [
@@ -600,7 +706,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_10R30 (840f172d) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+44
+],
+[
+15,
+44
+],
+[
+19,
+-140
+],
+[
+21,
+-140
+]
+]
 },
 {
 "chain": [
@@ -656,7 +780,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_11R32 (92641684) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+60
+],
+[
+19,
+109
+],
+[
+21,
+108
+]
+]
 },
 {
 "chain": [
@@ -717,7 +855,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv41_12R32 (c7d8357c) 3x518 bytes, 0 mismatched blocks",
 "note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
-"board_z": "FAIL 2026-12-11 cv41_12Z32 (bfa9210f) 3x, 0 bytes"
+"board_z": "FAIL 2026-12-11 cv41_12Z32 (bfa9210f) 3x, 0 bytes",
+"core": [
+[
+13,
+20
+],
+[
+14,
+21
+],
+[
+19,
+155
+],
+[
+21,
+155
+]
+]
 },
 {
 "chain": [
@@ -773,7 +929,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_13R31 (dae2c8b1) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+60
+],
+[
+19,
+112
+],
+[
+21,
+112
+]
+]
 },
 {
 "chain": [
@@ -897,7 +1067,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_15R31 (43161467) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+45
+],
+[
+14,
+44
+],
+[
+19,
+125
+],
+[
+21,
+124
+]
+]
 },
 {
 "chain": [
@@ -949,7 +1137,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_16R31 (2d1f2ca3) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+48
+],
+[
+19,
+-54
+],
+[
+21,
+-54
+]
+]
 },
 {
 "chain": [
@@ -1013,7 +1215,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_17R29 (8cb6dbbf) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+60
+],
+[
+15,
+60
+],
+[
+19,
+-70
+],
+[
+21,
+-70
+]
+]
 },
 {
 "chain": [
@@ -1074,7 +1294,21 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv41_18R29 (7ad13df7) 3x518 bytes, 0 mismatched blocks",
 "note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
-"board_z": "FAIL 2026-12-11 cv41_18Z29 (9bd6d0fd) 3x, 0 bytes"
+"board_z": "FAIL 2026-12-11 cv41_18Z29 (9bd6d0fd) 3x, 0 bytes",
+"core": [
+[
+15,
+37
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+]
 },
 {
 "chain": [
@@ -1130,7 +1364,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_19R30 (7f5a0e7c) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+48
+],
+[
+15,
+48
+],
+[
+19,
+-124
+],
+[
+21,
+-124
+]
+]
 },
 {
 "chain": [
@@ -1194,7 +1446,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_20R30 (1cca47b9) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+1
+],
+[
+14,
+0
+],
+[
+19,
+125
+],
+[
+21,
+124
+]
+]
 },
 {
 "chain": [
@@ -1254,7 +1524,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_21R31 (f6e20440) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+28
+],
+[
+14,
+29
+],
+[
+19,
+179
+],
+[
+21,
+178
+]
+]
 },
 {
 "chain": [
@@ -1318,7 +1606,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_22R29 (6adda1bd) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+61
+],
+[
+14,
+61
+],
+[
+19,
+-140
+],
+[
+21,
+-140
+]
+]
 },
 {
 "chain": [
@@ -1370,7 +1676,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_23R31 (55c3384e) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+9
+],
+[
+19,
+-14
+],
+[
+21,
+-13
+]
+]
 },
 {
 "chain": [
@@ -1431,7 +1751,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv41_24R31 (d9489158) 3x518 bytes, 0 mismatched blocks",
 "note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
-"board_z": "FAIL 2026-12-11 cv41_24Z31 (3049090e) 3x, 0 bytes"
+"board_z": "FAIL 2026-12-11 cv41_24Z31 (3049090e) 3x, 0 bytes",
+"core": [
+[
+13,
+25
+],
+[
+15,
+25
+],
+[
+19,
+155
+],
+[
+21,
+155
+]
+]
 },
 {
 "chain": [
@@ -1483,7 +1821,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_25R30 (a3372d9c) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+-19,
+67
+],
+[
+-16,
+-70
+],
+[
+-15,
+-70
+]
+]
 },
 {
 "chain": [
@@ -1535,7 +1887,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_26R32 (269f1750) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+1
+],
+[
+19,
+182
+],
+[
+21,
+182
+]
+]
 },
 {
 "chain": [
@@ -1599,7 +1965,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_27R29 (83b865e5) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+60
+],
+[
+14,
+60
+],
+[
+19,
+-127
+],
+[
+21,
+-128
+]
+]
 },
 {
 "chain": [
@@ -1655,7 +2039,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_28R31 (de2ffac3) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+20
+],
+[
+19,
+85
+],
+[
+21,
+85
+]
+]
 },
 {
 "chain": [
@@ -1772,7 +2170,25 @@
 "validated": true,
 "board": "PASS 2026-12-11 cv41_30R30 (8925dfb6) 3x518 bytes, 0 mismatched blocks",
 "note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
-"board_z": "FAIL 2026-12-11 cv41_30Z30 (2aabc6c9) 3x, 0 bytes"
+"board_z": "FAIL 2026-12-11 cv41_30Z30 (2aabc6c9) 3x, 0 bytes",
+"core": [
+[
+13,
+40
+],
+[
+15,
+41
+],
+[
+19,
+-57
+],
+[
+21,
+-58
+]
+]
 },
 {
 "chain": [
@@ -1832,7 +2248,25 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_31R31 (f7e8391b) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+56
+],
+[
+14,
+57
+],
+[
+19,
+138
+],
+[
+21,
+139
+]
+]
 },
 {
 "chain": [
@@ -1888,7 +2322,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_32R30 (362a726d) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+1
+],
+[
+19,
+-134
+],
+[
+21,
+-133
+]
+]
 },
 {
 "chain": [
@@ -1948,7 +2396,21 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_33R30 (bb9cd4c9) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+15,
+20
+],
+[
+19,
+73
+],
+[
+21,
+73
+]
+]
 },
 {
 "chain": [
@@ -2012,6 +2474,24 @@
 ],
 "validated": true,
 "board": "PASS 2026-12-11 cv41_34R29 (03995cbe) 3x518 bytes, 0 mismatched blocks",
-"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11"
+"note6o_board": "6o: column-41 byte-stream ladder D11 -> 38->39 -> 39->40 -> 40->41 -> b(41,S) -> chain -> c(41,ROW) -> 41->40 -> 40->39 -> 39->38 -> I1 up links -> C11",
+"core": [
+[
+13,
+61
+],
+[
+14,
+61
+],
+[
+19,
+-139
+],
+[
+21,
+-140
+]
+]
 }
 ]

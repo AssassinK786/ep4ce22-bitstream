@@ -370,7 +370,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_6R/6N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N20->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    -16,
+    -24
+   ],
+   [
+    -16,
+    53
+   ],
+   [
+    -13,
+    -24
+   ],
+   [
+    -13,
+    52
+   ]
+  ]
  },
  {
   "chain": [
@@ -434,7 +452,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_7R/7N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N2->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    64
+   ],
+   [
+    14,
+    64
+   ],
+   [
+    19,
+    -70
+   ],
+   [
+    22,
+    -70
+   ]
+  ]
  },
  {
   "chain": [
@@ -704,7 +740,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_12R/12N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N22->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    -16,
+    -23
+   ],
+   [
+    -16,
+    53
+   ],
+   [
+    -15,
+    -24
+   ],
+   [
+    -13,
+    52
+   ]
+  ]
  },
  {
   "chain": [
@@ -768,7 +822,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_13R/13N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N26->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    28
+   ],
+   [
+    14,
+    29
+   ],
+   [
+    19,
+    -8
+   ],
+   [
+    21,
+    -8
+   ]
+  ]
  },
  {
   "chain": [
@@ -859,7 +931,21 @@
   "validated": true,
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_15R (dest (39,30) phase 2, source (39,31); 3x518 bytes, 0 mismatched blocks)",
-  "note6g": "board 6g: UART mirror a(38,31)->b(39,31)->chain->c(39,30)->d(38,30)->tx through column-38 I30/I1 links; recorded bits; negative control (chain bits omitted) FAIL"
+  "note6g": "board 6g: UART mirror a(38,31)->b(39,31)->chain->c(39,30)->d(38,30)->tx through column-38 I30/I1 links; recorded bits; negative control (chain bits omitted) FAIL",
+  "core": [
+   [
+    15,
+    48
+   ],
+   [
+    19,
+    -53
+   ],
+   [
+    21,
+    -54
+   ]
+  ]
  },
  {
   "chain": [
@@ -1209,7 +1295,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_22R/22N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N0->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    64
+   ],
+   [
+    14,
+    64
+   ],
+   [
+    19,
+    -70
+   ],
+   [
+    21,
+    -70
+   ]
+  ]
  },
  {
   "chain": [
@@ -1333,7 +1437,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_24R/24N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N18->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    -16,
+    -24
+   ],
+   [
+    -16,
+    53
+   ],
+   [
+    -15,
+    -24
+   ],
+   [
+    -13,
+    52
+   ]
+  ]
  },
  {
   "chain": [
@@ -1684,7 +1806,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_31R/31N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N4->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    64
+   ],
+   [
+    14,
+    64
+   ],
+   [
+    19,
+    -69
+   ],
+   [
+    21,
+    -70
+   ]
+  ]
  },
  {
   "chain": [
@@ -1744,7 +1884,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_32R/32N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N6->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    57
+   ],
+   [
+    14,
+    57
+   ],
+   [
+    19,
+    -58
+   ],
+   [
+    21,
+    -58
+   ]
+  ]
  },
  {
   "chain": [
@@ -1912,7 +2070,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_35R/35N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N16->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    0
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    19,
+    -29
+   ],
+   [
+    21,
+    -29
+   ]
+  ]
  },
  {
   "chain": [
@@ -1976,7 +2152,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_36R/36N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N28->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    28
+   ],
+   [
+    14,
+    29
+   ],
+   [
+    19,
+    -7
+   ],
+   [
+    22,
+    -8
+   ]
+  ]
  },
  {
   "chain": [
@@ -2036,7 +2230,25 @@
   "method": "natiso-core-phase",
   "board": "PASS 2026-12-08 cv39_37R/37N (dest (39,31) phase 3; rows 27 and 23 also PASS 6g; 3x518 bytes each, recorded bits and without (-16,10)(-15,10) both pass)",
   "note6f": "board 6f: UART mirror a(38,32)->b(39,32) N14->chain->c(39,31)->d(38,31)->tx; negative control (chain bits omitted) FAIL; select bits (-16,10)/(-15,10) not required at dest row 31 (N variant passes); rows 23/27 not board-tested",
-  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31"
+  "note6g": "board 6g: also PASS at dest rows 27 and 23, R and N variants (3x518 bytes each, 0 mismatched blocks): the select bits (-16,10)/(-15,10) are neither needed nor harmful at any of rows 23/27/31; negative controls (chain bits omitted) FAIL at rows 23, 27, 31",
+  "core": [
+   [
+    13,
+    37
+   ],
+   [
+    14,
+    36
+   ],
+   [
+    19,
+    -44
+   ],
+   [
+    21,
+    -43
+   ]
+  ]
  },
  {
   "x": 39,
@@ -2081,6 +2293,20 @@
   "rows": [
    31
   ],
-  "board": "PASS 2026-12-01 pnr_v39c_open (3b7f2d9c), dest (39,31)"
+  "board": "PASS 2026-12-01 pnr_v39c_open (3b7f2d9c), dest (39,31)",
+  "core": [
+   [
+    -19,
+    67
+   ],
+   [
+    -16,
+    -63
+   ],
+   [
+    -13,
+    -63
+   ]
+  ]
  }
 ]

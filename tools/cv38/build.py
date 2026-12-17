@@ -29,6 +29,7 @@ def add(n, x, y, slot):
     regs.append(n); lines.append(f"{n} <= {prev};"); prev = n
     if slot is not None: pl.append(f"{n} {x},{y},{slot}")
 if S == 33:   add("p32", 38, 32, 0)
+elif S == 32 and os.environ.get("PRE32"): add("p32", 38, 32, 30)   # 6t: pin D11 -> its proven slot first, not straight into b's slot
 elif S < 32:
     add("p32", 38, 32, 30)
     for y in range(31, S, -1): add(f"p{y}", 38, y, 30)
