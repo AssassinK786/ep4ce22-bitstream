@@ -20,7 +20,7 @@ The EP4CE22 is a different die, so the constants here are new; no code is shared
 | LUT input order (fitter permutation) | done, via post-fit `.vo` |
 | FF and LAB control bits | first pass, consistent across three LABs |
 | LUT-input muxes (local line -> LUT input) | done; one code table per port for all 16 LEs, 99.8 % on held-out specimens |
-| Routing between LABs (R4/C4/R24/C16 -> local lines) | in progress; random and single-net specimens, wire names and delays from `report_timing -show_routing` |
+| Routing between LABs (R4/C4/R24/C16 -> local lines) | in progress; chip-wide code tables learned from finished Quartus designs. R24/C16 long wires decoded (driver muxes incl. a second R24 block), links checked with position keys, and register chains rerouted entirely by our router pass on the board (one chain 21/21 hops). See [docs/long_wires.md](docs/long_wires.md) |
 | Local-line drivers (LE buffer / R4 / C4 / neighbour -> local line) | structural 2-bit codes per (line, source), read by forcing routes through Quartus `.rcf` files at 3 LABs (60 codes, identical across LABs); statistical model for the rest |
 | FF / LE output select, LE used, comb -> LE buffer | decoded (votes at 3+ LABs) |
 | Clock chain pin R8 -> global -> LAB clock | decoded for the LABs used by the blinky |
