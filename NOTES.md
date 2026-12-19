@@ -1869,3 +1869,417 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
   - **C16 PASS:** C16(15,15,0) from C4 alone PASS, same with the C16 code dropped FAIL; chain 3 hop 20 with C16(23,13,1) and C16(27,2,1) PASS.
   - **R24 FAIL:** every file with an R24 fails: chain 2 hop 11 alone (one R24, finest key), chain 3 hop 9 alone, chain 3 (17 hops, coarse keys allowed) and all four of its quarters. The R24 codes agree with Quartus (659/671 right), and nothing else in the bitstream follows R24 use, so what is still missing is in how an R24 is driven or tapped (the R4/C4/C16 codes that read an R24, or the R24 driver position). Not resolved after the D22 time box; R24 codes must not be used for routing yet.
 - Tools: tools/bulk_predict.py (canon, key ladder, R24/C16 places; the 6u `key`/`group` stay for work/bulk/all.json and tools/bulk_vs_board.py), tools/bulk_board.py (new), tools/bulk_refit.sh (new), designs work/bulk_board/chain{,2,3}. regress_ft.sh: 22 SAME (work/logs/6v_regress.txt).
+
+## 6w. R24 long wires: first hand-routed R24 hop board-PASS (2026-12-17, 15:55-16:35)
+
+- 16:0x Driver side confirmed: in Quartus chain3, clearing only the 2 set bits of its R24(31,26,0) ((-23,59),(-20,30) at place (31,26)) -> FAIL; unmodified -> PASS (work/d24/zq.py, d24_q / d24_q0). The 6v R24 driver model (frame -23 x 16 positions + bit 30 of frame -22/-21/-20) is right.
+- 16:10 Why the 6v R24 reroutes failed: not the R24 bits. Quartus itself is a legality oracle: write the new path into a copy of the project's top.rcf and run quartus_fit; "Error on line number N in Routing Constraints File" names the first illegal link (lines N-1 -> N). For the failing c3h9 route the illegal link was C16(19,7,0) -> R4(16,14,24); forcing all 17 b6v_c3 routes: every net had an illegal link (C16 taps, C4 -> R24, R24 -> C16/R4 taps, some C4/R4 links).
+  Cause: the table keys fold x and y (x%8..16, y%4), but long-wire links (C16, R24 taps) are not periodic near the array edges and the hard columns (13, 22, 33, 42), so a key that is unique in training still maps to a link that does not exist at another position.
+  (NB: in NAME_paths.json, entry[1] = Quartus path, entry[2] = new path with codes.)
+- Direction rule check: 1050 R24 positions in the 16 training designs, majority direction from driver dx agrees with r24dir at all of them.
+- 16:17 tools/bulk_board.py, two opt-in env flags (default behaviour unchanged): BAN=file (links "T,x,y,i T,x,y,i" to skip), EXACT=1 (R24/C16 links only as exact name pairs seen in training; too strict for chain3, finds no paths). work/d24/loop.sh NAME ROUNDS: route chain3 -> force all new routes into Quartus (work/d24/qforce_all.py) -> append illegal links to work/d24/ban_NAME.txt -> repeat. d24_c3b: round 1 banned C16(19,7,0)->R4(16,14,24), round 2 legal.
+- 16:25 Board (UART = FT232R by-id; ttyUSB0 is now the ESP32-C3), 3 runs each:
+  | design | content | result |
+  |---|---|---|
+  | t6_echo | baseline | PASS |
+  | d24_c3b | chain3, r[9] rerouted: C4(44,11,9) R4(41,13,33) R24(19,13,0) C4(18,14,3) R4(15,16,20) C4(16,12,14) LI(17,14,33) | PASS |
+  | d24_c3bZ | d24_c3b with R24(19,13,0) driver bits (-23,55),(-20,30) at place (43,13) cleared | FAIL (received 0) |
+  | t6_echo | baseline | PASS |
+  First table-coded R24 hop on the board; the Z-control shows the R24 carries the signal (L-type R24, driver column x+24 = 43).
+- regress_ft.sh: 22 SAME (work/logs/6w_regress.txt).
+- Open: the reader-side taps (C4/R4/C16 <- R24) still need a per-position model instead of folded keys; the Quartus check makes that safe to collect (bans = negative training data). Next: loop.sh on all chain3 hops with default LEVELS, board-test the legal set.
+- Files: tools/bulk_board.py (BAN, EXACT), work/d24/{zq.py, probe.py, unexpl.py, r24dir.py, qforce.sh, qforce_all.py, loop.sh, ban_d24_c3b.txt}, rbf work/d24_c3b_open.rbf, work/d24_c3bZ_open.rbf.
+
+## 6x. Full chain3 legal reroute board-PASS; second R24 mux block (2026-12-17, 16:34-18:25)
+
+- 16:34-17:35 loop.sh (route -> Quartus forced-route check -> ban) on all chain3 hops, default LEVELS, MAXLEN 7: 15 rounds, 178 bans, converges about 1 net per round (only r[9] legal at the end). Ban breakdown: 103 on links INTO a long wire (R4->R24 40, C4->R24 24, R4->C16 25, C4->C16 14), 33 out of a long wire, 40 C4->R4, 2 C4->C4.
+- 17:36 Per-position model, work/d24/linkmodel.py. A link touching R24/C16 is legal if its key (src type,idx, dst type,idx, dx, dy, dst x, dst y%4) occurs in a training route. Built from the 16 training designs only, with no bans:
+  | key | banned long-wire links still accepted | held-out training links covered |
+  |---|---|---|
+  | rel (dx,dy only) | 136/136 | 94% |
+  | rel + dst x | 22/136 | 78% |
+  | rel + dst y%4 | 83/136 | 93% |
+  | **rel + dst x + y%4** | **0/136** | 76% |
+  | rel + dst x + y | 0/136 | 51% |
+  So long-wire links depend on the absolute column (not periodic); the y%4 period holds. tools/bulk_board.py POSKEY=1 applies this key.
+- 17:40 POSKEY + 179 bans + MAXLEN 10 (loop.sh ML=10): 19 nets rerouted, illegal 9 -> 5 -> 2 -> 1 -> 1 -> 1 over 6 rounds (remaining non-long bans: C4->R4 / C4->C4). r[13] still illegal (C4(43,4,3) -> C4(43,9,1)), left out. 17-net set d24_c3L: Quartus forced fit 0 illegal, routes kept verbatim.
+- 18:05 Board d24_c3L: FAIL. Quartus's own assembly of the same forced routes (work/d24/q_c3T -> d24_c3T): PASS. work/d24/bitdiff.py: all bits inside the new paths' mux regions equal Quartus's; 22 bits differ elsewhere. Board bisection (copy Quartus's values for 6 frame groups; all-but-one, work/logs/6x_bisect.txt): only group 4 (frames 1831-1837 = column 38, rows 4 and 27) matters.
+- Finding: the **R24 mux has a second block, frame -27 at the 16 R24P positions + bit 30 of frames -26/-25/-24**, for inputs from long wires:
+  - old r[0] chained R24(14,4) -> R24(38,4); its code (-27,43),(-24,30) was outside the 6v region, so it was never cleared;
+  - new C16(37,14) -> R24(14,27) (L-type, driver column 38) needs (-27,14),(-25,30) besides the 6v code;
+  - a freed R24 gets (-22,30),(-21,30) from Quartus.
+  bulk_predict.place: R24W=1 adds the block (env-gated; relearning with it changes table uniqueness and therefore the paths, so it is not yet the default).
+- 18:21 Board (3 runs each, work/logs/6x_board2.txt): d24_c3G = d24_c3L + the 6 column-38 bits of the second R24 block.
+  | design | change | result |
+  |---|---|---|
+  | t6_echo | baseline | PASS |
+  | d24_c3G | 17 of 21 chain3 hops rerouted (16 use an R24, 11 a C16) | **PASS** |
+  | d24_c3GZ1 | R24(23,6,0) code dropped (r[0]) | FAIL |
+  | d24_c3GZ2 | C16(23,7,0) code dropped (r[6]) | FAIL |
+  | d24_c3GZ3 | C4(45,6,16) code dropped (r[12]) | FAIL |
+  | d24_c3GZ4 | R4(46,19,32) code dropped (r[19]) | FAIL |
+  | t6_echo | baseline | PASS |
+- Newly board-confirmed (new links of the 17 paths, not on the old Quartus routes): 145 links, 127 distinct codes: C4 42/39, R4 54/48, R24 20/16, C16 12/9, LOCAL_INTERCONNECT 17/15 (links/codes).
+- regress_ft.sh: 22 SAME (work/logs/6x_regress.txt).
+- Not done: chain2 (no time). Open: make R24W the default and refit the table (paths change); per-position key for C4->R4 (40 bans); r[13].
+- Files: tools/bulk_board.py (POSKEY), tools/bulk_predict.py (R24W), work/d24/{linkmodel.py, bitdiff.py, loop.sh (LV, SRC, ML env), ban_d24_c3a.txt, ban_d24_c3m.txt}, rbf work/d24_c3{L,T,G}_open.rbf, work/d24_c3GZ{1..4}_open.rbf, work/d24_fx*_open.rbf.
+
+## 6y. Short-link position model, r[13], wide R24 block default, chain2 (2026-12-18, 09:14-09:56)
+
+- 09:14 C4->R4 per-position model (work/d24/linkmodel2.py, LINK="C4|R4"; 197 bans total in work/d24/ban_all.txt, 55 of them C4->R4). Trained on the 16 designs, held out by design:
+  | key | C4->R4 bans accepted | held-out covered |
+  |---|---|---|
+  | rel | 55/55 | 99% |
+  | rel + x | 10/55 | 86% |
+  | rel + y%4 | 7/55 | 99% |
+  | **rel + x%4 + y%4** | **0/55** | **99%** |
+  | rel + x + y%4 | 0/55 | 83% |
+  Long-wire links need the exact column (x%4 leaves 29/136 long bans accepted); short links only need x%4, y%4. All link types with the mixed key: 0/197 bans accepted. tools/bulk_board.py POSKEY=2 = exact-x key for R24/C16 links, (x%4, y%4) key for all others.
+- 09:17 chain3, POSKEY=2, 197 bans, MAXLEN 10: 16 nets, **0 illegal in round 1**.
+- 09:2x FT232 B003A5UC stalled (USB -32 on every control request; t6_echo baseline also rc1). Replugged and re-attached by the user at 09:35 (now ttyUSB0 under the same by-id path).
+- R24W default (bulk_predict): now on by default (R24W=0 disables), but frame -27 removed from the learning region. Training codes there are noisy, varying per design for the same link (other config in frame -27?). Learning region = 6v block + bit 30 of frames -26/-25/-24. R24W=27 adds frame -27 back. bulk_board also strips second-block bits from codes whose source is not R24/C16, and when an old R24 fed by R24/C16 is freed it clears the old R24's frame -27 bits at the 16 R24P positions (the 6x board case).
+- r[13]: no path at MAXLEN 10; a path at MAXLEN 12 when routed alone. bulk_board FIRST=13 (route listed hops first) + MAXLEN 12 -> chain3 **19/21 hops** (r[2], r[7]: no path), round 1 **0 illegal**.
+- chain2 loop (SRC=work/bulk_board/chain2): 21/21 nets, illegal 2 in round 1, 0 in round 2.
+- Quartus forced-route assembly + work/d24/bitdiff.py: all bits inside the new paths' mux regions equal Quartus's for chain3 (d26f, 19 nets) and chain2 (d26c2, 21 nets). Outside the paths: 22 / 7 bits.
+- Board (3 runs each; work/logs/6y_board_c2.txt, 6y_board_c3.txt, 6y_board_c3b.txt):
+  | design | content | result |
+  |---|---|---|
+  | t6_echo (each batch, before + after) | baseline | PASS |
+  | d26c2 | chain2, 21/21 hops ours | **PASS** |
+  | d26c2T | Quartus assembly of the same routes | PASS |
+  | d26c2Z1-Z4 | one code dropped: R24(20,28) / C16(15,15) / C4(43,29,2) / R4(16,28,0) | FAIL x4 |
+  | d26f | chain3, 19/21 hops ours | FAIL |
+  | d26eT | Quartus assembly of the same routes | PASS |
+  | d26fA | d26f + (-27,14) at column 38 row 27 (C16(37,14) -> R24(14,27)) | **PASS** |
+  | d26fI | d26f + freed-R24 idle pattern (-22,30),(-21,30) only | FAIL |
+  | d26fG | d26f + both | **PASS** |
+  | d26fGZ1-Z4 | one code dropped: R24(20,18) (r[13]) / C16(23,7) / C4(43,11,4) / R4(46,19,32) | FAIL x4 |
+  So the idle pattern is not needed. The frame -27 bit IS part of the C16 -> R24 code, but training cannot learn it (noisy) -> open item for D28: model frame -27 for long-wire sources by position.
+- regress_ft.sh: 22 SAME (work/logs/6y_regress.txt).
+- Files: tools/bulk_board.py (POSKEY=2, FIRST, second-block strip / old-R24 clear), tools/bulk_predict.py (R24W default, R24W=27), work/d24/linkmodel2.py, loop.sh (ML), ban_all/ban_d26*.txt; rbf work/d26c2*, d26f*, d26eT, d26fA/I/G*.
+
+## 6z. D28 per-position link models for all wire types; D27 whole-design route of echo4 (2026-12-18, 16:27-16:47)
+
+- D28 (work/d24/d28_eval.py, log work/logs/6z_d28_eval.txt). Training: 22 large Quartus designs (work/d24/train_all.txt = the 16 of 6v + bulk/m20_s2..s7; the ~8900 other routing files are tiny probes, not used). For every (src type -> dst type) pair and key, recall = leave-one-design-out held-out links covered; bans = known Quartus-illegal links still accepted (work/d24/ban_all.txt, 197). Selected rows (recall % / bans accepted):
+  | pair | n | bans | rel | rel+y4 | rel+x4y4 | rel+x8y4 | rel+x,y4 |
+  |---|---|---|---|---|---|---|---|
+  | C4->LI | 187413 | 0 | 99.8 | 99.7 | 99.4 | 99.2 | 94.6 |
+  | R4->LI | 177233 | 0 | 99.9 | 99.6 | 99.2 | 99.1 | 95.0 |
+  | R4->C4 | 107245 | 0 | 99.2 | 98.9 | 98.7 | 98.0 | 85.0 |
+  | C4->R4 | 106652 | 55 | 99.2/55 | 99.1/8 | **99.0/0** | 98.6/0 | 89.9/0 |
+  | LE_BUFFER->R4 / ->C4 / ->LI | 77614 / 72930 / 40045 | 0 | 99.7 / 99.7 / 100 | | 99.7 / 99.5 / 100 | | |
+  | R4->R4 | 76389 | 0 | 99.7 | 99.7 | 99.6 | 99.6 | 96.3 |
+  | C4->C4 | 47708 | 6 | 99.6/6 | **99.6/0** | 99.1/0 | 98.2/0 | 90.8/0 |
+  | R24->C4 | 9610 | 14 | 97.6/14 | 96.5/13 | 96.4/3 | **96.4/0** | 89.4/0 |
+  | C16->R4 | 7744 | 6 | 98.3/6 | 98.1/5 | 97.9/4 | **97.9/0** | 84.8/0 |
+  | R24->R4 | 5706 | 2 | 96.8/2 | 96.4/1 | 96.3/1 | **96.3/0** | 84.6/0 |
+  | R4->R24 | 5042 | 40 | 97.8/40 | 97.5/24 | 97.5/7 | **97.5/0** | 93.5/0 |
+  | C16->C4 | 4560 | 7 | 96.5/7 | 96.4/7 | 96.0/5 | **95.9/0** | 74.7/0 |
+  | R4->C16 | 3962 | 25 | 95.8/25 | 95.8/9 | 95.8/3 | **95.8/0** | 86.8/0 |
+  | R24->C16 | 2264 | 4 | 91.1/4 | 90.6/4 | **90.5/0** | 90.3/0 | 78.7/0 |
+  | C16->R24 | 1852 | 0 | 92.7 | 92.7 | 92.6 | 92.4 | 79.6 |
+  | C4->R24 | 1667 | 24 | 96.0/24 | 95.7/12 | 95.7/4 | **95.6/0** | 92.0/0 |
+  | C4->C16 | 1539 | 14 | 95.9/14 | 95.8/9 | 95.5/2 | **95.4/0** | 81.1/0 |
+  | LI->LAB_CONTROL_MUX | 16334 | 0 | 100 | 100 | 100 | 99.5 | 69.9 |
+  | LAB_CLK->BLK_CLK_BUF | 14609 | 0 | 100 | 99.7 | 98.9 | 98.9 | 98.8 |
+  | SCLK_TO_ROWCLK_BUF->LAB_CLK | 2517 | 0 | 89.5 | 88.6 | 88.3 | 88.3 | 88.3 |
+  | GLOBAL_CLK_V->SCLK_TO_ROWCLK_BUF | 1691 | 0 | 87.8 | 86.9 | 85.6 | 85.6 | 85.6 |
+  | M4K_BUFFER->R4 / DSP_BUFFER->R4 | 2456 / 1383 | 0 | 96.8 / 95.3 | 91.4 / 82.1 | 90.8 / 79.5 | | |
+  Result: the long-wire links repeat with period 8 in x (rel+x8y4 rejects all known bans, 90-97% recall; the exact-x key of 6x only reached 76%); short links repeat with period 4 (x4y4; C4->C4 only y4). Clock-tree links: 86-100% with any key (few samples, no bans). Choice per pair written to work/d24/d28_keys.json (ban-free key with highest recall; x4y4 for pairs without bans). tools/bulk_board.py POSKEY=3 uses it (training for the filter = the 22 designs). Not covered: the R24 frame -27 code bit for long-wire sources (6y open item; it is a code, not a link legality question).
+- D27 (echo4 = the Quartus project work/echo4_q of the t6_echo design; Quartus placement, clock and I/O routing kept):
+  - work/d24/rcf_conns.py: splits each rcf net into connections (fanout trees via label/branch_point) and writes them back as trees (shared prefixes once, branch_point + labels; reproduces Quartus's own blocks). A first version that listed the source again per connection was rejected by Quartus at each segment start.
+  - tools/bulk_board.py CONNS=1: every connection LE_BUFFER -> {R4,C4,R24,C16} -> a LAB's LOCAL_INTERCONNECT is a routing task (echo4: 12 of 135 connections; the rest are 55 LOCAL_LINE, 38 clock, 9 to output pins via BLOCK_INPUT_MUX, 1 input pin, 16 empty/direct). Connections of one net that end on the same LI line share one route (Quartus: "multiple usages of a single routing resource" otherwise; this produced 8 bogus bans before the fix) -> 5 routes. Wires of kept connections are never cleared. work/d24/qforce_conns.py, work/d24/banlines.py (ban = previous node of the same segment; loop.sh uses it and stops if the router fails).
+  - 16:45 loop (QF=qforce_conns CONNS=1 POSKEY=3 ML=12): round 1 **5/5 routes, 0 illegal**.
+    r14#0 C4(37,28,23) R4(38,29,15) C4(38,30,11) LI(38,32,14); r19#0 R4(39,32,7) C4(40,28,17) R4(37,31,25) LI(38,31,8); r23#2 C4(38,27,12) R4(39,30,14) C4(38,31,10) LI(38,32,11); r36#0 R4(39,32,11) C4(41,28,19) R4(38,29,26) C4(40,30,7) R4(37,31,20) LI(38,31,2); r37#1 R4(35,32,23) C4(37,28,16) R4(34,31,33) R4(37,31,11) LI(38,31,11).
+  - Quartus assembly of the same forced routes (work/d24/qa_d27 -> work/d27T_open.rbf) vs ours (work/d27_open.rbf): **3 differing bits, none in a path mux region** ((1210,3,7) also differs in every earlier design that passed; (2306/2309,295,0)).
+  - Z-controls built (one code dropped each): d27Z1 C4(37,28,23) in r14, d27Z2 R4(37,31,25) in r19, d27Z3 LI(38,32,11) in r23, d27Z4 R4(34,31,33) in r37. No R24/C16 in this design (all in the 4-LAB corner around x37-41, y27-32).
+  - 16:50-16:54 Board (3 runs each, work/logs/6z_board.txt): t6_echo PASS (before + after); d27Q (Quartus echo4) PASS; **d27 (all 12 inter-LAB connections routed and written by us) PASS**; d27T (Quartus assembly of our routes) PASS; d27Z1 (C4) FAIL (566 received, 11 bad blocks), d27Z2 (R4) FAIL, d27Z3 (LI) FAIL, d27Z4 (R4) FAIL (518 received, 2 bad blocks each: the echo runs but data bits are wrong). The batch log cut lines at 90 characters (only runs 1-2 visible), so d27 and d27Z2 were rerun untruncated at 16:55: d27 PASS 3/3, d27Z2 FAIL 3/3 (work/logs/6z_board_full.txt). Gate met.
+- regress_ft.sh: 22 SAME (work/logs/6z_regress.txt).
+- Files: tools/bulk_board.py (CONNS, POSKEY=3, R0), work/d24/{d28_eval.py, d28_keys.json, d28_eval.json, train_all.txt, rcf_conns.py, qforce_conns.py, banlines.py, loop.sh}, work/d27/q (echo4_q copy + rcf), rbf work/d27{,T,Q,Z1..Z4}_open.rbf.
+
+## 6z2. D27b: whole design with R24/C16 long wires routed by us, board PASS (2026-12-18, 17:02-17:16)
+
+- Design: echo4 with its 3 LABs moved far apart by location assignments (work/d27b/q, copy of work/echo4_q; top.qsf + extra.qsf: X37_Y32 -> X10_Y6, X38_Y31 -> X46_Y8, X38_Y32 -> X20_Y24; pins, clock and I/O as before; Quartus fit). Quartus routing then uses 16 R24, 16 C16, 39 R4, 35 C4; 16 LE_BUFFER -> LAB LI connections.
+  - First try edited only extra.qsf: Quartus kept the old placement (the assignments are in top.qsf too), giving d27's routes again.
+  - The re-appended ROUTING_BACK_ANNOTATION lines then ran into the last line (no trailing newline): Quartus could not open the project, and the loop counted "0 illegal" from a fit that never ran. Fixed the qsf, and loop.sh now stops unless the log says "Fitter was successful".
+- 17:08 loop (QF=qforce_conns CONNS=1 POSKEY=3 ML=12): round 1 one illegal link, C4(44,2,14) -> C4(44,8,7); round 2 **5/5 routes legal** (16 connections, shared LI lines -> 5 routes):
+  r14#0 C4(10,7,11) R4(11,10,11) R4(15,10,9) C4(15,11,7) R4(16,12,2) C16(19,13,0) C4(19,22,12) LI(20,24,33)
+  r19#0 C4(20,20,17) R4(21,23,7) R24(25,23,0) C16(46,7,1) R4(43,10,18) C4(45,6,12) LI(46,8,33)
+  r23#1 R4(42,8,17) R24(21,8,0) C4(23,9,11) C16(23,13,0) C4(23,22,14) R4(20,24,33) LI(20,24,25)
+  r36#0 C4(20,25,9) R4(17,25,28) R24(20,25,0) C16(43,9,1) R4(44,12,6) C4(45,8,16) LI(46,8,20)
+  r37#1 R4(21,24,1) R4(24,24,2) R4(28,24,0) C4(28,20,12) C16(28,4,1) R24(29,6,0) C4(45,7,6) LI(46,8,31)
+  = 4 R24 and 6 C16 on our routes, including R4->R24, C4->R24, C16->R24, R24->C16, R24->C4, C16->C4, C16->R4.
+- Quartus assembly of the same forced routes (work/d24/qa_d27b; routes kept verbatim) vs ours: **7 differing bits, none in a path mux region**, all "ours only" (old-route leftovers outside the modelled regions). No Quartus-only bit, so the C16(28,4,1) -> R24(29,6,0) link needed no frame -27 bit here.
+- 17:10-17:14 Board (3 runs each, full lines in work/logs/6z2_board.txt):
+  | design | content | result |
+  |---|---|---|
+  | t6_echo (before, after) | baseline | PASS 3/3 |
+  | d27bQ | Quartus's own routing of the moved design | PASS 3/3 |
+  | **d27b** | all LAB-to-LAB connections routed and written by us | **PASS 3/3** |
+  | d27bT | Quartus assembly of our routes | PASS 3/3 |
+  | d27bF | d27b with the 7 leftover bits taken from Quartus | PASS 3/3 (leftovers harmless) |
+  | d27bZ1 | R24(25,23,0) code dropped (r19) | FAIL 3/3 (518 received, 2 bad blocks) |
+  | d27bZ2 | C16(23,13,0) code dropped (r23) | FAIL 3/3 (518, 2 bad) |
+  | d27bZ3 | R4(44,12,6) code dropped (r36) | FAIL 3/3 (518, 5 bad) |
+  | d27bZ4 | C4(19,22,12) code dropped (r14) | FAIL 3/3 (256-261 received, 7-11 bad) |
+- Files: work/d27b/q, work/d24/loop.sh (fit-success check), ban_d27b.txt; rbf work/d27b{,Q,T,F,Z1..Z4}_open.rbf.
+
+## 6z3. nextpnr-routed echo4: Quartus check + board PASS (2026-12-18, 17:17-17:21)
+
+- Source: ~/fpga-projects/cyc4re_mistral (read-only here) results/echo4_router1.pips, 31 pips over the same 5 echo4 connections D27 rerouted, from stock nextpnr-generic router1 (D31b). No RBF had been kept, so it was rebuilt as flow.sh does, into scratch: cyclone4-tool unroute work/d27/q/top.rbf (old Quartus paths of the 5 connections, from work/d27_paths.json) -> recomp with the 31 pips -> work/d27n_open.rbf (pips 31, not applied 0; legal by D28 keys 31).
+- Pips -> paths (chains from each LE_BUFFER, matched to the d27 connection names by source and dest LI): r37#1 8 hops, r36#0 6, r23#2 2, r19#0 8, r14#0 7 (work/d27n_paths.json). These routes are long R4 detours: r37#1 LE(38,32,10) R4(35,32,20) R4(38,32,3) R4(41,32,4) R4(44,32,3) R4(41,32,20) R4(38,32,22) C4(38,28,15) LI(38,31,11).
+- Quartus check (qforce_conns -> quartus_fit, fit successful): **0 illegal links**; Quartus kept all 5 routes verbatim (back-annotated rcf = forced).
+- Bit diff vs Quartus assembly of the same routes (work/d27nT_open.rbf): **3 bits, none in a path region**, the same 3 as D27 ((1210,3,7), (2306/2309,295,0)).
+- 17:18-17:21 Board (3 runs each, full lines in work/logs/6z3_board.txt):
+  | design | result |
+  |---|---|
+  | t6_echo (before, after) | PASS 3/3 |
+  | **d27n (nextpnr routes, cyclone4-tool bit writer)** | **PASS 3/3** |
+  | d27nT (Quartus assembly of the nextpnr routes) | PASS 3/3 |
+  | d27nZ1: R4(41,32,4) code dropped (r37) | FAIL 3/3 (518 received, 2 bad blocks) |
+  | d27nZ2: C4(38,28,21) code dropped (r36) | FAIL 3/3 (518, 5 bad) |
+- Files: work/d27n_paths.json, work/d24/qa_d27n, rbf work/d27n{,T,Z1,Z2}_open.rbf.
+
+## 6z4. D27c: chain3 21/21 ours, R24 half-B rule learned, no hand-copied bits; board PASS (2026-12-18, 18:06-18:47)
+
+- R24 mux = two halves (work/d24/f27.py over the 22 training designs, 6,715 links into R24; rows in work/d24/f27_rows.json):
+  - half A: one frame -23 bit at R24P + bit 30 of one of -22/-21/-20 (as 6v);
+  - half B: selector (-22,30)+(-21,30), then exactly one (-27,p) with p in R24P + bit 30 of one of -26/-25/-24 (260/262 links).
+  Half B is used by R4 and C16 sources alike (not "long-wire sources" as assumed in 6x/6y). In half-A codes, frame -27 holds 0-5 unrelated bits (the "noise" of 6y).
+  The half-B bits are a function of (src type, idx, dx, dy, dst y%4): 100% consistent, leave-one-design-out 231/231. tools/bulk_board.py table B27: a code with the selector gets its half-B bits from B27; links with an unknown key are not used; all other R24 codes have second-block bits stripped. A freed R24 whose old code used half B gets its predicted half-B bits cleared (replaces the 6y frame -27 clear). codebits places bits outside the learned region directly.
+  Result: C16(37,14,0) -> R24(14,27,0) now gets (-22,30),(-21,30),(-27,14),(-25,30) from the table. That is the bit that was hand-copied in 6x/6y.
+- r[2], r[7] (TRACE= diagnostic in bulk_board: per link of Quartus's own path, why it is not offered): both span 35-40 columns. r[7] needs wires at x < 10 (R24(2,26), R4(7,26), LI(10,26)), excluded by ok_node's fixed 10 <= x bound. r[2]'s Quartus path enters through R4(13,9,4) in the column-13 memory column (no column base, not writable). New XMIN env (default 10): with XMIN=1 both find paths at MAXLEN 12.
+- chain3 with XMIN=1 FIRST=2,7,13 ML=12 POSKEY=3: **21/21 hops, 0 illegal** in round 1 (d27d). Board: d27d FAIL, Quartus assembly of the same routes PASS. Board bisection (work/logs/6z4_bisect.txt): two R24 codes were wrong, and both were needed: R24(14,25)->R24(38,25) (Quartus uses half B, training majority says half A (39,-20)) and C16(38,13,1)->R24(15,13,0) (frame -23 position). Fixing both PASSES; either alone FAILS; the 7 Quartus-only bits elsewhere alone FAIL. Training cannot predict these two (column-mod-8 key: 3 and 2 samples, both say the half-A code) -> open.
+- Code oracle instead of copying: work/d24/codecheck.sh assembles Quartus's version of the forced routes and bans every link whose destination code differs from ours; work/d24/ccloop.sh repeats legality loop + code oracle until clean. Bans added: the two links above plus R4(15,25,1)->R24(16,25,0), R24(16,25,0)->R24(40,25,0) (same row-25 R24 chain pattern). d27f: **21/21 hops, 0 illegal, 0 code mismatches** in any path mux region; 28 bits differ elsewhere (21 ours-only leftovers, 7 Quartus-only: (545,12,5),(545,57,5),(545,294,6),(546,33,5),(547,33,5) and the freed-R24 idle pair (1836/1837,271,7)).
+- 18:43-18:46 Board (3 runs each, full lines in work/logs/6z4_board2.txt):
+  | design | content | result |
+  |---|---|---|
+  | t6_echo (before, after) | baseline | PASS 3/3 |
+  | **d27f** | chain3 21/21 hops ours, no hand-copied bit | **PASS 3/3** |
+  | d27fT | Quartus assembly of the same routes | PASS 3/3 |
+  | d27fQ | d27f + the 7 Quartus-only bits (control only) | PASS 3/3 (not needed) |
+  | d27fZ1 | only the learned (-27,14) bit of C16(37,14)->R24(14,27) dropped | FAIL 3/3 |
+  | d27fZ2 | R24(37,10,0) code dropped (r[2]) | FAIL 3/3 |
+  | d27fZ3 | R24(2,30,0) code dropped (r[7]) | FAIL 3/3 |
+  | d27fZ4 | C16(45,10,1) code dropped (r[8]) | FAIL 3/3 |
+- Open: predicting the R24 codes for R24->R24 / C16->R24 at row 25 / row 13 positions where training and Quartus disagree. Probably more than one valid mux input per link, with only Quartus's one working, or a position factor not in the key; needs targeted small Quartus designs. Until then the code oracle bans such links.
+- regress_ft.sh: 22 SAME (work/logs/6z4_regress.txt).
+- Files: tools/bulk_board.py (B27 half-B table, codebits, freed-R24 half-B clear, TRACE, XMIN), work/d24/{f27.py, f27_rows.json, codecheck.sh, ccloop.sh, ban_d27c..f.txt}; rbf work/d27d*, d27f{,T,Q,Z1..Z4}_open.rbf.
+
+## 6z5. D27d: R24 codes Quartus picks differently (2026-12-18, from 19:01)
+- 19:01 Training: 0 of 1,505 repeated exact links have more than one code, so the chain3 mismatches are links never seen in training.
+- Key search (work/d24/r24key.py, 4,656 distinct links into R24): src type+idx+dx+dy + **exact dst column** + dst y%2 (equivalently src column + y%4) -> consistency 99.96 %, leave-one-out 99.93 % of 3,977 covered links. Column mod 2/4/8 keys reach only 99.0-99.4 %: the code depends on the exact column, not a column class.
+- Neither chain3 mismatch link is covered by the 22 training designs under this key. Added the Quartus assemblies of the forced-route projects (work/d24/forced_dirs.txt: qa_d26c2, qa_d26e, qa_d27, qa_d27b, qa_d27d, qa_d27n, cc_d27e, cc_d27f) as training rows (work/d24/f27b.py -> f27_rows2.json, 6,715 -> 6,865 rows). Key still 99.93 % LOO. The two links are then known: R24(14,25)->R24(38,25) = B(39,-24); C16(38,13,1)->R24(15,13,0) = A(18,-21). Caveat: these come from Quartus oracle data (chain3's own forced assemblies), not from a generalisation.
+- tools/bulk_board.py: R24C table (key above, full R24 code; unknown key -> link not used; R24C=0 restores the B27 path). DE0 held by D31e from ~19:20; board waits.
+- 19:24-19:28 chain3 rebuilt as **d27g with no ban file** (XMIN=1 FIRST=2,7,13 ML=12 POSKEY=3, ccloop round 1): 21/21 hops, 0 illegal. Code oracle: 1 link still differs. R24(14,25)->R24(38,25) now gets the half-B code (39,-24) like Quartus, but Quartus also sets 3 extra bits (1835,238/250/295,2) that our model never sets.
+- 19:29-19:31 Board (DE0 SRAM, work/logs/6z5_board.txt): **d27g PASS 3/3** (3 board.sh calls, 9/9 rc0), and d27gT (Quartus twin) PASS. So those 3 extra bits are not needed. **d27gZ1** (R24(38,25) code cleared: (-22,30),(-21,30),(-24,30)) **FAIL 3/3** (rc1, received 0).
+- 19:32 regress_ft.sh 22 SAME (work/logs/6z5_regress.txt).
+- 19:33-19:35 chain2 rebuilt as d27h without codecheck bans (2 legality bans in round 1, 0 illegal in round 2), 0 code mismatches in path mux regions, 7 bits differ elsewhere; board below.
+- 19:36 **d27h PASS 3/3**. Open: the 3 Quartus-only frame-1835 bits on the half-B R24 code (they look harmless, since the board passes without them). The two former mismatch codes are known from Quartus assemblies of forced routes, not predicted from the 22 designs. Targeted designs across columns are still to do, to show the exact-column key generalises. Files: tools/bulk_board.py (R24C), work/d24/{r24key.py, f27b.py, forced_dirs.txt, f27_rows2.json}; rbf work/d27g{,T,Z1}_open.rbf, d27h_open.rbf.
+
+## 6z6. D27e: R24C rule on unseen links + the 3 extra frame-1835 bits (2026-12-19, 09:16-09:30)
+- 09:17 Extra bits: (1835,238/250/295,2) = column 38 frame -23 (CB[38]-23), row 25, db 63/51/6 = R24 mux half-A positions 6, 51, 63 (the "triple"). work/d24/x3.py, x3b.py, x3c.py: the triple is set at columns 16 and 38, rows 8, 9, 24 and 25, in **every** Quartus design, including t6_echo with no route there. It is static idle state, not part of a link code. The half-B selector pair (-22,30)+(-21,30) is likewise set at every row of columns 16/38 by default (1,428 tiles with no -27 bit). Our rewrite cleared it at (38,25) and (16,9) in d27g. work/d24/keep3.py restores it (post-process; off unless used) -> work/d27gK_open.rbf for a board check.
+- 09:18-09:22 Held-out data: tools/bulk_refit.sh m10/m10b with seeds 11, 12 -> work/bulk/h_* (not in train_all or forced_dirs).
+- 09:23 work/d24/heldout.py on the 4 held-out refits (h_m10{,b}_s11/s12), R24C built from f27_rows2 only: 1,514 links exactly seen; **669 links with an unseen exact pair but a known key -> 668 hits (99.85 %)**. By kind: long wire -> R24 half B 28/28, C16 -> R24 half A 134/135, others 506/506. The one miss: C16(8,8,1)->R24(9,10,0), Quartus A(39,-20) vs predicted A(10,-21). 138 links have an unknown key (73 C16 half A, 1 long half B, 64 other); for these the router skips the link, there is no prediction.
+- 09:23-09:26 chain3 rebuilt as d27i with chain3's own Quartus data held out (work/d24/f27_rows3.json = rows2 minus qa_d27d, cc_d27e, cc_d27f; ccloop3.sh; no bans): 21/21 hops, 0 illegal. 7 R24 links with unseen exact pairs, e.g. R4(12,5,0)->R24(16,5), R24(16,5)->R24(40,5), R24(16,25)->R24(40,25), C4(46,12,0)->R24(23,13). **All 7 codes match Quartus.** The one codecheck "mismatch" is the idle triple at (16,25) (frame 545), not a code bit.
+- 09:26-09:28 Board (work/logs/6z6_board.txt): **d27i PASS 3/3**; d27iK (triple restored) PASS 3/3; d27gK PASS 3/3; **d27iZ1** (code of unseen link R24(16,25)->R24(40,25) cleared: (-23,22),(-21,30)) **FAIL 3/3** (received 0). Restoring the triple makes no board difference; keep3.py stays opt-in (cosmetic: it matches Quartus bit for bit at those tiles).
+- 09:29 regress_ft.sh 22 SAME.
+- Open: codecheck.sh should ignore the triple; one C16 half-A miss; 138 unknown-key links (more refits would cover them).
+
+## 6z7. D29: global clock and I/O from our own models (2026-12-19, from 09:32)
+- 09:32-09:50 Inventory. t6_echo/echo4 today take from measured tables: fuzz/pins.json (R8 clk, A15 out), fuzz/clock.json "chain" (7 CRAM + 5 periphery bits, R8 -> CLKCTRL), fuzz/clock_tree*.json (11-13 bits for exactly the measured LAB set), and the pin bundle fuzz/gpioin2.json (122 CRAM + 100 periphery bits: C11 out, D11 in, LED1-7, IO->LAB routes). The per-LAB clock rules (LABCLK select, (-17/-18,30+i), (-21,64), (11,b)) are already models in blinky_gen.py.
+- 09:50 Clock probes: tools/d29_clk.py (one FF at (x,y) N1, clk PIN_R8 forced to CLKCTRL_G<g>, d M1, q A15); work/d29/gate.sh = DAY heavy-job gate. Quartus's own choice for R8: CLKCTRL_G18. Sweep g = 0..19 at (38,31) running.
+- 09:35-09:41 g sweep at (38,31) (work/logs/6z7_gsweep.txt): R8 can reach only **CLKCTRL_G15 and G18** (all other g: illegal for clk~input at IOIBUF_X27_Y0_N22). Quartus's own pick and the forced G18 differ in one bit, (1210,3,7) (1 when unforced).
+- 09:45-09:58 Position sweep: 19 LABs x {G15, G18} (33,4 is not a LAB). work/d29/rdiff.py (CRC bytes 296/297 excluded), ckan.py: G18 vs G15 differ in exactly 4 + 4 bits at every position:
+  - CLKCTRL select: (1212,2,7) and (1216,2,7) = 1 for G15; (1252,2,7) and (1256,2,7) = 1 for G18.
+  - Quadrant: spine column S = 15 for LAB x <= 26, 37 for x >= 27; frame CB[S]+16; line RW[8] (y <= 16) or RW[24] (y >= 17); db 6 = G18, db 23 = G15. The 6z6 "triple" (db 6/51/63 at rows 8, 9, 24, 25 of columns 16/38) is this quadrant block in its idle state.
+  - Row: frame CB[S]+17 for x <= S, CB[S]+18 for x > S; line RW[y]+56 = G18, +61 = G15 (left spine frame 17: +45/+50). Also, independent of g: idle bit +8 -> 0, +7 -> 1 when the row has a clocked LAB (unused rows keep +8 = 1).
+- tools/clockmodel.py (entries(g, labs)): **38/38 probes match** at every model position; Quartus echo4 builds (work/echo4_q, work/d27/q) match at all 18 positions. They enable 3 rows (37-side row 32, 38-side rows 31 and 32), and the model gives the same 3.
+- 10:00 echo4 re-emitted with the clock tree from the model (fuzz/clock_tree_model.json, TREE=clock_tree_model.json) -> work/d29e_open.rbf. Against the same tools with the measured tree (work/d29o_open.rbf): 3 bits differ, the row enable of (37,32) (1836,137/138/145), which Quartus also sets. (Dec-16 work/echo4_open.rbf differs from today's tools by 14 bits: tool drift since 6t.)
+- 10:01 I/O probes (tools/d29_io.py): the first run used FF N10 (illegal; FFs are odd N); rerun with N11.
+- 10:05 I/O probes (work/logs/6z7_io2.txt, tools/d29_io.py, D11 -> FF (38,32) N11 -> C11, R8 on G18): built base, out_cur4, in/out pull-up, in/out bus-hold, in/out fast register, in/out 2.5 V, out_tri (OE from M1), in_none. Refused by Quartus: 16 mA (not allowed for LVTTL here), SLEW_RATE 0/1 (not on this pin/standard). work/d29/iodiff.py: every pin setting is in the periphery block (no CRAM bits), except fast registers, which move the FF into the I/O cell (CRAM only). C11 owns bit 6 of logical bytes 949-968; D11 owns bit 6 of 1392-1396. Logical bytes 1190/1191 and 1488/1489 (and 594/595 near R8) change with every setting: they are **periphery block CRC words**. They are linear over GF(2) (combination probes = XOR of single deltas, 3/3), and Rbf.fix_crcs() recomputes them (writing them directly has no effect on the saved file). Input-buffer off (in_none): 1392, 1393, 1395 bit 6 -> 1 (1396 bit 6 -> 0). Pull-up: D11 1395.6 / C11 950.6; bus-hold: 1394.6 / 949.6; out 4 mA: 955/956/957/959/965/967 bit 6; out 2.5 V: 954/955/958/959/960/963/965/968 bit 6.
+- work/d29/iomodel.py: writes the D11/C11 cell bits from the model (io_base = LVTTL defaults + XOR deltas per named setting). On t6_echo it changes 0 bits: the model reproduces the echo pins exactly. Quartus echo4 (work/echo4_q) has the same non-CRC bits.
+- work/d29/applyclk.py: writes the clock-model bits (G18, LABs (37,32) (38,31) (38,32)) into t6_echo, after clearing the measured clock_tree2 positions -> d29c (6 bits changed: the (37,32) row enable that Quartus also sets); + iomodel -> d29cm (identical file).
+- 10:10-10:16 Board (work/logs/6z7_board.txt): t6_echo PASS; **d29c PASS 3/3, d29cm PASS 3/3**; d29o / d29e (today's emit.py from work/echo4) FAIL (received 0): emit.py output drifted from the Dec-16 t6_echo by 14 bits (not clock/I/O; open). Z-controls: Z1c (G18 row selects of all 3 LABs dropped) FAIL; **Z1e (one bit: the G18 row select of (38,31)) FAIL** (518 received, 5 bad blocks); Z1d (row select (38,32) only) PASS, Z1f ((37,32) only) PASS; Z1/Z1b (CLKCTRL select (1256,2,7), or 1252+1256) PASS (not needed with 1212/1216 = 0). Z2/Z2b-d: D11 input cell set to in_none: all of 1392-1396 FAIL (received 0); 1392.6 alone PASS; CRC words alone = no file change.
+- 10:17 regress_ft.sh 22 SAME. R8 pin chain (fuzz/clock.json chain): constant in all 38 clock probes apart from the periphery CRC word (594/595). The LED pin cells and the IO->LAB routes still come from the gpioin2 bundle (not modelled in D29).
+
+## 6z8. D29b: emit drift fixed, R8 pin rule, LED cells, D11 input enable, echo4 from models (2026-12-19, from 10:25)
+- 10:25-10:46 Drift: emit.py is unchanged in effect. echo4 was built (Dec 9, NOTES 6c) with the env PNR_HORIZ=1 PNR_VALIDATED_ONLY=1 PNR_CLKLINE="37,32:3;38,32:3" TREE=clock_tree_echo4_gap.json, recorded in work/echo4/auto.json "env" but not applied by a plain `emit.py echo4`. Bisect over commits 1167319 / 4b7b0f2 / aa81651 / 80f29e2 (scratch worktrees) gave the same 14 (plain) or 4 (TREE only) bits at every commit, so it is not a code change. With the recorded env, today's emit.py reproduces t6_echo bit-exactly (sha256 a36f70c9...). Fix: emit.py now takes auto.json "env" as defaults (the caller's env still wins). New regression check work/aux/regress_emit.sh -> "echo4 emit SAME a36f70c9b952bf7b". (d27/d27b are bulk_board builds from Quartus projects, not emit; not part of this check.)
+- 10:46-10:49 D11 input enable, board bisect (work/logs/6z8_board.txt): any single bit of the in_none pattern (1392.6, 1393.6, 1395.6 set; 1396.6 cleared) PASS. **1392.6 + 1393.6 together FAIL** (received 0), the other pairs PASS. The input-buffer enable is a 2-bit field (1392/1393 bit 6; 00 = on, 11 = off), and a single flipped bit is still a working mode. There is no one-bit input-enable control; the 2-bit Z (d29cmZ2h) is the I/O control.
+- 10:52 tools/clockmodel.py R8_PIN: the R8 clock-input rule (7 CRAM idle bits -> 0, periphery 325/326 = 0, 329 = 68), the same in all 38 clock probes. 594/595 = that block's CRC word.
+- 10:50 LED probes (tools/d29_led.py: D11 -> FF -> LED pin) running.
+- 10:51 LED probes (work/logs/6z8_led.txt) all 8 built. work/d29/ledcells.py: every LED output cell is one template, offsets (0,8,9,11,16,18,21,26,27,28) with values (1,0,0,0,1,1,1,1,1,1), on one bit lane of a periphery byte run. Pin locations (base byte, lane): A15 905/6, A11 1007/6, D1 1099/0, L3 1099/1, F3 1175/0 (offsets shifted +3 from 16 up around the 1190/1191 CRC word), B13 1282/6, B1 1292/0, A13 1316/6. The one extra bit per pin is in a CRC word. work/d29/ledmodel.py writes them: on echo4 0 bytes changed (= the bundle values).
+- 10:53-10:57 echo4 through emit.py with TREE = model (fuzz/clock_tree_model.json = clockmodel G18 entries + R8_PIN + (1210,3,7)), then ledmodel (8 LEDs) + iomodel (C11, D11). First build FAIL: the model only knew LAB clock line I5, while echo4's pnr uses line I3 for (37,32) and (38,32) (PNR_CLKLINE). Board bisect: the row bits 158/159/166 decide (d29xmB PASS). clockmodel LINE table: I5 = (select 0, enable +7, idle +8), **I3 = (select -14, enable -21, idle -13)** (from the board-proven echo4 tree; mirrored pattern); entries(..., lines=). Rebuilt d29xm: **1 bit from t6_echo** ((1837,171,0) FEAT rule = 0, the old tree forced 1).
+- 10:55-10:57 Board: **d29xm PASS 3/3**; **d29xmZ1** (one bit: G18 row select of (38,31)) **FAIL 3/3** (518, 5 bad blocks); **d29xmZ2** (D11 input-enable field 1392/1393 bit 6) **FAIL 3/3** (received 0). regress_ft.sh 22 SAME; regress_emit.sh SAME.
+- Still from the measured bundle (fuzz/gpioin2.json): the 122 CRAM bits of the IO->LAB/LAB->IO routes (D11: IO_DATAIN X51Y34 -> C16 -> R24 -> C4 -> LI (38,32) I5, and the LED/C11 output paths). The training designs have almost no IO routes (2 IO_DATAIN edges in m10), so this needs IO route probes with back-annotated rcf; not done. Clock lines other than I3/I5 not measured.
+
+## 6z9. D29c: IO-cell <-> LAB routing from a model (2026-12-19, from 11:05)
+- 11:10 tools/d29_iop.py: D11 -> FF at (x,y) N<n> -> output pin, R8 on G18, routing back-annotated (quartus_cdb --back_annotate=routing -> top.rcf). Output path seen: LE_BUFFER -> C4 -> LOCAL_INTERCONNECT in the IO tile (X39Y34 I16) -> BLOCK_INPUT_MUX -> pin; input D11: IO_DATAIN X51Y34 I0 -> C16 X51Y29 I1 -> R24 -> C4 -> LI (= the gpioin2 route). Batch of 45 probes (the 9 echo4 slots: C11 (38,32) FF N3, LEDs (38,31) N3..N17; plus every output pin from (38,31) (37,32) (34,32) (38,28) N1) running, log work/logs/6z9_iop.txt.
+- work/d29/iolearn.py: code(edge) = bits set in every probe with that IO edge minus bits set in any probe without it; leave-one-probe-out check.
+- 11:10-11:25 45 probes built (work/logs/6z9_iop.txt, 45/45 ok). Quartus routes the LEDs D1, F3, B1, L3 to the left IO column (x = 0) over long R24/R4 wires, and A15/A13/B13/A11/C11 to the top IO row (y = 34): C4 -> IO-tile LOCAL_INTERCONNECT -> BLOCK_INPUT_MUX.
+- iolearn.py (work/logs/6z9_iolearn.txt): 82 IO edges, most seen in one probe only (n = 1). The per-edge difference sets carry the whole path, so the IO-tile codes are cut to the IO-row window of the destination column (iotile.py -> work/d29/iotile.json, 43 keys, no conflicts). The C4 -> IO LI and IO LI -> BLOCK_INPUT_MUX codes of one probe cannot be separated (always together); both entries get the same bits, which is harmless for writing the path.
+- IO_DATAIN (D11, X51Y34) -> C16 (51,29,1): one code bit (2326,284,0) (in exactly the 37 probes that use this C16; the other 9 use C16 (50,29,1)). (2306,295,0) and (2309,295,0) are set in all 46 probes and absent when D11 is unused: the D11 input path (pin model).
+- work/d29/ioroute.py code(u, v): ordinary hops from the chip-wide table (bulk_predict, train.txt; finest level, never disagreed), R24 from R24C, IO hops from iotile.json. Check on the D11 route against io_base - io_in_none: C16->R24 (2315,84)(2318,101), R24->C4 (1877,66)(1880,67), C4->LI (1872,180): all match the Quartus probe bits.
+- echo4 IO routes from the models (work/d29/echoio.py, routes = Quartus's in the exact-slot probes): all 9 slots -> 83 bits, 56 of the bundle's 114 one-bits; 16 hops unknown (left IO column x = 0 and its R24/R4 approach: no table). For the UART only C11 + D11 matter: 11 + 2 bits, 0 unknown hops.
+- emit.py IOMODEL=<bits json> (default off): pin-table CRAM bits outside the design's LABs are not used; the model's route bits are written instead. LAB-internal input-mux bits of the D11 reader (LE N10 datab) stay from the table (they belong to the LAB input-mux model; flagged). regress_emit.sh still SAME.
+- 11:44 d29ym = emit(IOMODEL=C11+D11 routes, TREE=clock model) + ledmodel + iomodel: 108 bits differ from t6_echo (work/logs/6z9_diff_t6.txt): LED routes left out (no LED path in IOMODEL mode) and the C11 route that Quartus chose in the probe (LE_BUFFER (38,32) 2 -> C4 (38,33) 1 -> IO LI (39,34) 9 -> BLOCK_INPUT_MUX (39,34) 0). Z-controls ready: Z1 = IO_DATAIN->C16 code (2326,284,0) dropped, Z2 = C4->IO LI code (1876,290,0) of the C11 path dropped. Waiting for the DE0 (D31g).
+- 11:45-11:47 Board (work/logs/6z9_board.txt): t6_echo PASS; d29ym, Z1, Z2 FAIL (received 0). Bisect in t6_echo: d29t2 (D11 path from the model, the table's D11-area bits cleared) **PASS**; d29t1 (C11 path swap) FAIL.
+- 11:49 Cause 1: iotile.py subtracted the bits of all probes without the edge, so it lost code bits that two routes share: (1875,291,0) of C4 (38,33) 1 -> IO LI (39,34) 9. iotile2.py: code = bits in every probe with the edge minus bits in every probe (baseline), in the IO-row window. d29t1d (t6 + the full model C11 path: C4->LI 9 (1875,291)(1876,290), LI 9 -> BLOCK_INPUT_MUX 0 (1894,291)) **PASS**; only one of the two hops swapped (t1e, t1f) FAIL.
+- 11:53 Cause 2: skipping the table's CRAM bits outside the LABs also dropped its 0-entries. Each used output pin has one CRAM "output used" bit = 0 in its IO tile, found in the iop probes (exactly one per pin, 0 in that pin's probes and 1 in all others): C11 (1905,295,0), A11 (1975,295,0), B13 (2266,295,0), A13 (2280,295,0), F3 (9,40,1), L3 (9,80,5), B1 (9,198,1), D1 (9,283,2) (A15: in fuzz/pins.json). work/d29/outused.py.
+- 11:54 **d29ym2** = emit(IOMODEL = C11 + D11 routes, TREE = clock model) + ledmodel + iomodel + outused: **PASS 3/3**. **d29ym2Z1** (IO_DATAIN->C16 code (2326,284,0) dropped) **FAIL 3/3**; **d29ym2Z2** (C4->IO LI code (1876,290,0) of the C11 path dropped) **FAIL 3/3**. regress_ft.sh 22 SAME, regress_emit.sh SAME (11:56).
+- Remaining from the table in d29ym2: the LAB-internal input-mux bits of the D11 reader (LE N10 datab). Not routed: the 8 LED outputs (top-row LEDs A15/A13/B13/A11 have model codes; the left-column LEDs D1/F3/B1/L3 have no left-IO-column table). Other LAB clock lines: not in these probes (all I5).
+
+## 6z10. D29d: all 8 LED routes, LAB input selects, more clock lines; echo4 with no pin table (2026-12-19, from 12:48)
+- 12:48 Probe batch: every LED pin (D1 F3 B1 L3 A15 A13 B13 A11) from FFs at (30,25) (20,20) (10,28) (5,10) (25,5) (tools/d29_iop.py, 40 probes, log work/logs/6z10_iop.txt), through the heavy-job gate.
+- 13:01 The LED probe batch finished: 40/40 iop probes at 5 LABs per LED pin (86 iop probes in total).
+- 13:03 New `work/d29/probecodes.py` learns codes for the exact links the tables don't cover, from the probes that use them. It writes `probecodes.json`; `ioroute.code` uses that as the last resort, and also when `_code` returns an empty list. The 44-line window in iotile2 and probecodes missed the left-column bits, which sit at +47 to +65 lines from the row base and at frame 64. The window is widened to frames <= 80 and lines <= 70.
+  - Limit: when a link is used by only one probe, its "code" is the whole chain's union. That is correct for that chain, but it is not separated per hop.
+- 13:08 One hop is still unresolved: C16(32,26,0) -> R24(33,31,0) on the D1 path. As a guess I used the probe-unique candidates (1398,125,0) and (1400,101,0). They are not verified.
+- 13:10 d29wm = d29z (the pip LI I5 -> N10.datab gives the D11 reader select bits from blinky's LIM rules), built with emit(IOMODEL_ALL=1, IOMODEL=echoio_8led.json, TREE=clock model) + ledmodel (8 LEDs) + iomodel + outused. No gpioin2 table at all. It differs from t6_echo in 145 bits (work/logs/6z10_diff_t6.txt), because the LED routes are the probe routes, not t6's.
+- 13:11 Board results:
+  - **d29wm PASS 3/3.**
+  - **d29wmZS** (LAB select bit (1848,183,0) dropped): **FAIL 3/3**.
+  - **d29wmZL** (F3 left-column route bit (18,29,1) dropped): echo PASS 3/3, as expected. Whether the LED changes needs someone to look at the board; board.sh only checks the echo.
+- 13:13 regress_ft.sh 22 SAME, regress_emit.sh SAME.
+- Clock lines (part 3): the cl_r32, cl_r20 and cl_r10 probes failed in the Quartus fit ("Cannot place logic cells assigned to one LAB"). The probe design asks for too many clocks per LAB. No new lines were learned; clockmodel LINE still has only I3 and I5.
+
+### 6z10b LED visual check (user, 19 Dec 13:3x-14:15)
+DE0 SRAM loads, user looked at LED0-7 (pins A15 A13 B13 A11 D1 F3 B1 L3):
+- t6_echo (reference): all off.
+- d29wm (all IO routes from models): LED4, LED6, LED7 ON (D1, B1, L3 wrong); LED0-3 and LED5 off (correct).
+- d29wmZL (F3 route bit (18,29,1) dropped): LED4-7 ON -> LED5 turned on, so the model's F3 route is real and the Z-control works.
+Conclusion: top-row LED routes and F3 correct; left-column D1/B1/L3 codes incomplete (single-probe whole-chain codes; D1 has the guessed C16->R24 hop). Lit = pin no longer driven low.
+- 13:18 D29e probe batch: D1 B1 L3 from FFs near the echo slot (38,30 37,31 36,31 38,29 37,30 38,31 n19 36,30), 21 probes, log work/logs/6z11_iop.txt
+- 13:22 21/21 probes ok. Quartus re-routes D1/B1/L3 differently from every LAB, so the echo-slot links are still seen in only 1 probe each; per-hop learning is not possible this way.
+  - A check of the echo-slot probes: every model bit is set in the probe (no wrong bits). But some probe bits are missing from d29wm:
+    - D1: (615,114,2) and (618,131,2)
+    - B1: (306,165,1), (1398,177,1) and (1401,186,1)
+    - L3: (1049,126,5) and (1051,127,5)
+  - These come from the probe difference (probe ones minus the bits common to all probes minus the d29wm ones, leaving out the out-used bits and the LAB (38,31) internal bits). They are not learned per hop. Saved in work/d29/ledfix_d29e.json.
+- 13:27 The clock-line retry with 2 clocks per LAB fits: ka, kb, kc, kd all ok (work/d29/cl_k*). Not analysed yet.
+- 13:27 d29wm2 = d29wm + those 7 bits (echoio_8led2.json, IOMODEL_ALL=1). It differs from t6_echo in 152 bits. d29wm2ZD1 = d29wm2 with (615,114,2) set to 0.
+- 13:28 d29wm2 echo PASS 3/3; d29wm2ZD1 echo PASS 3/3. d29wm2 is left loaded on the DE0 for the LED check. regress_ft 22 SAME, regress_emit SAME.
+
+### 6z11b LED visual check (user, 19 Dec 13:3x-14:15)
+d29wm2 loaded alone: user reports "L2, L1 on" = LED1 (A13) and LED2 (B13) ON, the rest off.
+So D1/B1/L3 now off (fixed), but two top-row LEDs that were correct in d29wm went ON: the d29e fill-in bits (or the 8led2 route set) disturbed the A13/B13 routes. Needs a diff of d29wm vs d29wm2 bits on the A13/B13 paths.
+### 6z11c D29e-2 (A13/B13 regression)
+- 13:31 Cause: the single-pin probes for A13 and B13 both routed through the same wires (R24(41,31,0) -> C4(49,32,10) -> IO LI(50,34,11)). Putting both into one image gives R24(41,31,0) two drivers, R4(39,31,0) and R4(39,31,5), so the two pins fight over one wire. d29wm and d29wm2 differ only in the 7 fill-in bits, none of them in A13/B13 tiles, so whether those two LEDs came out off was luck, not a model bug.
+- 13:33 Fix: new tools/d29_iopall.py makes one Quartus probe (work/d29/iop_JOINT) with all 9 outputs at the exact echo4 slots, so Quartus routes them together with no shared wires. In it B13 goes R4(39,31,3) -> R4(43,31,5) -> R4(47,31,8) -> C4(49,32,6) -> LI(50,34,14).
+  - The routes are composed from the joint probe (SLOTS=JOINT -> echoio_joint.json), plus 11 bits the model lacks, taken from the joint probe's difference (work/d29/ledfix_joint.json):
+    - B13's new IO LI/BIM: (2249,280,0), (2263,278,0), (2266,279,0)
+    - B1: (376,153,1), (379,186,1)
+    - D1: (615,114,2), (618,131,2), (1398,125,0), (1400,101,0). The D11d guess (1398,125,0)/(1400,101,0) is now seen set in the joint probe.
+    - L3: (1049,126,5), (1051,127,5)
+- 13:37 d29wm3 (IOMODEL_ALL=1, IOMODEL=echoio_j1.json) differs from t6_echo in 137 bits. d29wm3ZA13 = d29wm3 with the A13 hop R24(41,31)->C4(49,32,10) bit (2252,73,0) cleared.
+- 13:38 d29wm3 echo PASS 3/3; d29wm3ZA13 echo PASS 3/3. d29wm3 is left loaded for the LED check. regress_ft 22 SAME, regress_emit SAME.
+
+### 6z11d LED visual check (user, 19 Dec 13:3x-14:15)
+d29wm3 loaded alone: user reports LED1 (A13) and LED2 (B13) still ON; others off. So the joint-probe fix did not fix A13/B13. d29wm (6z10b) had A13/B13 off, so take its A13/B13 path bits as the known-good reference.
+### 6z11e D29e-3 (A13/B13 still on in d29wm3)
+- 13:42 d29wm vs d29wm3: 44 bits differ. A13's own path (LE_BUFFER(38,31,4) -> R4(39,31,0) -> R24(41,31,0) -> C4(49,32,10) -> LI(50,34,11) -> BIM(50,34,0)) is identical in both. The A13/B13 output-used bits and pin cells are also identical. The D1/B1/L3 bits do not touch A13/B13's IO tile or wires (they sit in frames 17-1879, rows 10-28 and the LAB (38,31) outputs).
+  - What changed is B13 only: d29wm has the old B13 path, R4(39,31,5) -> the same R24(41,31,0) -> LI(50,34,11) -> BIM(50,34,14). So in d29wm, A13's pin and B13's pin are both fed by one R24 wire with two drivers, and that is the image where the LEDs were off.
+  - d29wm2 changed none of these bits, yet A13/B13 came on there. So the wire sharing does not explain it by itself. Open question: whether A13/B13 being off depends on luck, timing or the power-up state.
+- 13:44 d29wm4 = d29wm3 with the 12 B13-path / IO-tile bits taken from d29wm (frames 1874-2264). Diff check: d29wm4 = d29wm + exactly the D1/B1/L3 changes of d29wm3 (32 bits), so it is also the requested d29wm4a. It keeps d29wm's two-driver R24(41,31,0); the "no two drivers" target cannot be met while using d29wm's A13/B13 paths.
+  - The requested d29wm4b (d29wm3 + only A13's path from d29wm) would equal d29wm3, because A13's path is unchanged. Instead d29wm4b = d29wm3 + the old B13 driver R4(39,31,5)->R24(41,31,0) ((1874,119,0), (1876,119,0), (1940,113,0)), to test whether the second driver is what keeps A13 off.
+- 13:46 d29wm4 echo PASS 3/3, d29wm4b echo PASS 3/3. d29wm4 is left loaded for the LED check.
+
+### 6z11f LED visual check (user, 19 Dec 13:3x-14:15)
+d29wm4 (= d29wm + only the d29wm3 D1/B1/L3 bits, 32 bits): LED1 (A13) + LED2 (B13) ON. d29wm alone had them off.
+=> the D1/B1/L3 additions themselves turn A13/B13 on (also consistent with d29wm2). Next: bisect by pin (d29wm + D1 only / + B1 only / + L3 only).
+### 6z11g D29e-4 (which D1/B1/L3 bits turn A13/B13 on)
+- 13:47 The 32 bits d29wm -> d29wm4, sorted by tracing each joint-probe net from its LE_BUFFER (work/d29/d29e4_groups.json):
+  - D1: (615,114,2), (618,131,2)
+  - L3: (1049,126,5), (1051,127,5)
+  - B1: the other 28 (new joint path set to 1, old single-probe path cleared to 0)
+  Static check: none of the 32 bits is in an A13/B13 IO tile (frames 2240-2290), on R24(41,31,0), C4(49,32,*) or LI(50,34,*), or in the same CRAM byte as any of those. The periphery CRC words are recomputed by fix_crcs. Static analysis found no single culprit, so no d29wm5fix was built.
+  Board history: d29wm2 = d29wm + D1 pair + L3 pair + a different B1 set, and A13/B13 were on. d29wm4 = d29wm + D1 pair + L3 pair + the joint B1 set, and A13/B13 were on. So the culprit is most likely in the D1 pair or the L3 pair.
+- 13:48 d29wm5D, d29wm5L, d29wm5B (d29wm + only that group) all echo PASS 3/3. d29wm5D is left loaded.
+
+### 6z11h LED visual check (user, 19 Dec 13:3x-14:15)
+d29wm5D (= d29wm + only D1 pair (615,114,2),(618,131,2)): LED1, LED2, LED6, LED7 ON; LED4 off.
+=> D1 fixed (LED4 off), B1/L3 unfixed as expected, and the D1 pair alone turns A13/B13 on: D1's 2 bits are the culprit.
+### 6z11i D29e-5 (D1 pair (615,114,2)/(618,131,2))
+- 13:49 Of all 107 iop probes, only iop_D1_38_31_n11 and iop_JOINT have these two bits set. Decoded: x=17, frame offsets 12 and 15, rows 22-23 (lanes -23/+30), which is a 2-bit driver-select pattern.
+  - The old learner put them into one lumped code (iocodes R24:16,23,0|R24:0,23,21, a whole-chain code). D1's route runs C16(32,26,0) -> R24(33,31,0) -> C16(39,15,1) -> R24(16,23,0) -> R24(0,23,21). Row 31 is A13/B13's row: A13 and B13 both use R24(41,31,0).
+  - Best guess: the pair is a second driver tap of R24(16,23,0), or a select on an R24 row-31 track that is shared with R24(41,31,0). Neither is proven.
+  - The joint probe has the same two bits and its A13/B13 path is unchanged, yet d29wm3 (built from the joint probe) also had A13/B13 on. So the joint-probe bits alone don't fix it.
+- 13:51 Split images, each = d29wm + B1 + L3 + one D1 bit: d29wm6a (only (615,114,2)) and d29wm6b (only (618,131,2)). Both echo PASS 3/3. d29wm6a is left loaded. Not built: a D1 route that avoids these wires (it needs a Quartus probe with the row-31 R24 wires blocked).
+
+### 6z11j LED check (user, 19 Dec 13:3x-14:15)
+d29wm6a (d29wm+B1+L3+ only (615,114,2)): LED1, LED2, LED4 ON. => (615,114,2) disturbs A13/B13 and alone does not fix D1.
+### 6z11k LED check (user, 19 Dec 13:3x-14:15)
+d29wm6b (d29wm+B1+L3+ only (618,131,2)): only LED4 ON (A13/B13 off, B1/L3 off). => D1 needs both bits; (615,114,2) conflicts with A13/B13. d29wm6b = best image so far, 7/8 LEDs correct.
+### 6z11l D29e-6 (D1 reroute avoiding (615,114,2))
+- 13:55 The joint probe recompiled with fitter seeds 2-7 (tools/d29_iopall.py SEED -> iop_JOINT_s*) gives exactly the same D1 route every time, including the detour C16(32,26,0) -> R24(33,31,0) -> C16(39,15,1) -> R24(16,23,0) -> R24(0,23,21), and both (615,114,2) and (618,131,2) are set. So seeds don't change it.
+  - The pair is most likely the driver of the unknown hop C16(32,26,0) -> R24(33,31,0), on row 31, where the A13/B13 wire R24(41,31,0) also runs. Bench result: (615,114,2) alone turns A13/B13 on. Not proven further.
+- 13:56 New route, built from model codes. A search from R4(29,25,19) (end of D1's head) over the chip-wide hop table, skipping every wire the joint probe uses, gives: R4(29,25,19) -> R4(25,25,19) -> R4(21,25,19) -> R4(17,25,19) -> R24(0,25,23) -> LI(0,25,41) -> BIM(0,25,13).
+  - The last three hops are the proven tail from iop_D1_30_25. F3's out-used bit (9,40,1), which is lumped into that tail code, is left out.
+- d29wm7 = d29wm6b with the old D1 tail cleared (15 bits: 1398/1400 pairs, 615/618, 1905/1907/1908, 33/36, 16/21/23) and the new tail set (10 bits). Saved in work/d29/d1route_d29e6.json.
+  - None of the cleared or set bits are in any other LED route, and none of the new wires are used by the joint probe, so no wire has two drivers.
+- 13:57 d29wm7 echo PASS 3/3, left loaded. regress_ft 22 SAME, regress_emit SAME.
+### 6z11m LED check (user, 19 Dec 13:3x-14:15)
+d29wm7 (d29wm6b, old D1 tail cleared (15 bits), new row-25 R4/R24 tail (10 bits)): LED1, LED2, LED4 ON. => new D1 tail does not drive D1, and clearing/setting these bits brings A13/B13 back on. A13/B13 depend on bits in the old D1 tail region (not only (615,114,2)). Best image remains d29wm6b (7/8 LEDs).
+### 6z11n D29e-7 (Quartus joint image, full-CRAM LED set)
+- 13:59 Baseline probe iop_JOINT_only_C11 (same design, C11 only; tools/d29_iopall.py ONLY=C11). Comparing joint with baseline over the whole CRAM: 154 bits set only in joint, and 9 cleared (the 8 out-used bits plus (1837,67,0)). Saved in work/d29/ledset_joint_full.json.
+  - Of the 154, 39 are inside LAB (38,31): frames 1837-1870, about 3 per LED slot, lines 92-129.
+- 14:01 Two images:
+  - d29wm8x = d29wm + the joint routing set without the LAB-internal bits, with the stale model LED bits removed. Its hash, 73c45930, is identical to d29wm3, which the user already checked (LED1/LED2 on).
+  - d29wm8 = d29wm8x + the 39 LAB-internal bits + (1837,67,0) cleared.
+- 14:02 d29wm8x echo PASS 3/3. **d29wm8 echo FAIL 3/3** (received 518, 5 mismatched blocks). The LAB-internal bits are the probe's LE/FF configuration (an FF fed straight from local interconnect), and they break the echo core's LEs in LAB (38,31). Not usable.
+- 14:03 d29q = Quartus's iop_JOINT image as-is (no echo: 9 FFs sample D11, so each LED shows the RX level). Loaded alone for the reference check. With RX idle high, expect all 8 LEDs ON.
+- Finding: the LEDs in echo4 are real FFs (cells 23-30 at (38,31) N2..N16, led[0..7]). So what an LED shows is the FF's data, not only whether its route works.
+### 6z11o LED check (user, 19 Dec 13:3x-14:15)
+d29q (Quartus joint image as-is, each LED = RX idle high): ALL 8 ON. => every Quartus LED route + pin cell drives its pin. Remaining fault in our echo images is in what drives the routes (LE/FF source in LAB (38,31)), not routing/pin cells.
+### 6z11p D29e-8 (source side)
+- 14:04 LED source LEs: pnr.json "absorbed" maps A15..L3 to slice$72..79 = cells 23..30 at (38,31) N2..N16 (FF N3..N17). These are the same slots the probes use (A13 = N5, LE_BUFFER 4, and so on), so the hypothesis that the probes start from the wrong LE is wrong.
+  - LAB (38,31) LE/LUT configuration: t6_echo, d29wm, d29wm6b and d29wm7 are identical. The probe-only LE bits (1847/1855/1869 per slot, (1866,100)) are set only in d29q.
+- Full CRAM diff, t6_echo vs d29wm6b:
+  - Our images (but not t6) set the probes' extra receive-line branch R24(28,31,0) -> R4(37,31,15) -> LI(38,31,37): (1800,71,0), (1842,70,0), (1845,70,0). This is a second fanout of the D11 signal into a LAB (38,31) local line that the echo design may use, a likely source-side disturbance.
+  - t6's own D1 route also runs along row 25 through (1259,294,2)/(1261,295,2), the same wires d29wm7 uses.
+- 14:05 d29wm9 = d29wm7 minus those 3 bits. d29wm9b = d29wm6b minus those 3 bits. Both echo PASS 3/3. d29wm9 is left loaded.
+### 6z11q LED check (user, 19 Dec 13:3x-14:15)
+d29wm9 (d29wm7 minus RX-branch bits): LED1, LED2, LED4 ON (same as d29wm7). The 3 RX-branch bits are not the cause.
+### 6z11r D29e-9 (t6's own D1/A13/B13 bits)
+- 14:07 IOE register question: the periphery diff of t6_echo vs d29wm6b shows only bit 6 of bytes 939/947/948/966 (C11/D11 cells) plus the CRC words 1190/1191. The LED pin cells (ledmodel) are identical to t6. So there is no IOE fast-output-register difference: "absorbed" doesn't mean IOE registers here.
+- CRAM diff by class, t6 vs d29wm9 (row bit k=2 -> D1, frames >= 1800 k=0 -> A13/B13, 1870-1895 lines >= 285 -> C11):
+  - A13/B13: t6 has the joint-probe B13 path ((1874,120), (1876,121), (2004,119), (2145,110), (2146,111), (2249,280), (2255,93), (2263,278)) **plus (1837,171,0)**. That bit is in no probe and no model, and it was missing from d29wm3 (joint B13 path, A13/B13 on). Ours had the old shared path ((1874,119), (1876,119), (1940,113), (2264,279)).
+  - D1: t6 goes R4(29,25,19) -> (1258,295,2)/(1259,294,2)/(1260,271,2)/(1261,295,2) -> (169,238,2) -> (29,236,2)/(17,276,2)/(13,277,2). Ours (d29wm9) goes (721/723), (1119/1121) -> (13,276)/(20,276)/(21,236)/(23,237).
+  - C11: different but board-proven route (unchanged).
+- d29wmT = d29wm6b with every D1 and A13/B13-class bit set to t6's value (diagnostic). d29wm10 = d29wm9 (model D1 route) + t6's A13/B13 class: joint B13 path + (1837,171,0), old shared path cleared.
+- 14:08 d29wmT echo PASS 3/3, d29wm10 echo PASS 3/3. d29wm10 is left loaded.
+### 6z11s LED check (user, 19 Dec 13:3x-14:15)
+d29wm10 (model D1 + t6 A13/B13 class incl. (1837,171,0)): LED1, LED2, LED4 ON. (1837,171,0) is not the answer. Loading d29wmT (all D1/A13/B13-class bits from t6).
+### 6z11t LED check (user, 19 Dec 13:3x-14:15)
+d29wmT (d29wm6b + all D1 and A13/B13-class bits from t6): ALL 8 OFF = correct. Since d29wm10 (t6 A13/B13 class + model D1 route) had LED1/2/4 on, the model D1 route both fails D1 and disturbs A13/B13; t6 D1 bits fix both. d29wmT = first 8/8 image (echo PASS).
+### 6z11u D29e-10 (D1 from the model, t6 as training data)
+- 14:10 t6_echo's D1 route split into hops with our tables. Everything already in the chip-wide table except the IO-tile tail:
+  - LE_BUFFER(38,31,10) -> C4(38,27,15) -> C4(38,24,15) -> R4(35,25,18) -> R4(32,25,19) -> R4(29,25,19) -> R4(25,25,19) [(1259,294,2), (1261,295,2)] -> R24(5,25,0) [(1258,295,2), (1260,271,2)] -> R4(1,25,32) [(169,238,2)] -> LI(0,25,14) [(29,236,2)] -> BIM(0,25,13) [(13,277,2), (17,276,2)]
+  - The tail split was learned from t6 and matches the LI select pattern of the probes (R4(1,25,31) -> LI14 = (28,237,2), so k+1 is the adjacent bit). Stored in work/d29/hopcodes_t6.json; ioroute.code prefers it over the lumped IO-tile codes. Route bits: work/d29/d1route_t6model.json.
+- Two more model fixes:
+  - (1837,171,0) is set in all 115 Quartus probes and in t6, and missing from every model build. Quartus sets it in every design; iotile2's subtraction of bits common to all probes removed it. Now added.
+  - The probes' own receive-line branch into LAB (38,31) ((1800,71,0), (1842,70,0), (1845,70,0)) is not part of echo4 and is dropped.
+- d29wm11 = d29wm6b with the old model D1 route cleared, the model D1 route above, the joint B13 path, (1837,171,0), and no receive-line branch.
+  - Offline check against d29wmT (board 8/8 off): D1 and A13/B13 bits identical. The only difference is 2 bits, (1398,125,0)/(1400,101,0), which d29wmT still has: the leftover of the old guessed C16(32,26,0) -> R24(33,31,0) hop, which nothing drives now. It is left out of d29wm11.
+- 14:13 d29wm11 echo PASS 3/3, left loaded. regress_ft 22 SAME, regress_emit SAME.
+- Culprit:
+  - The old model D1 route took Quartus's single-probe detour (C16(32,26,0) -> R24(33,31,0) -> C16(39,15,1) -> R24(16,23,0)). Its driver pair (615,114,2)/(618,131,2) disturbs A13/B13: (615,114,2) alone turned LED1/LED2 on (6z11j).
+  - The later row-25 model route (d29wm7/9/10) had the right head but a wrong tail (R4(17,25,19) -> R24(0,25,23) -> LI41, copied from another probe). With it, D1 stayed on and A13/B13 still came on (d29wm10), probably because (1837,171,0) was missing. Not separated further.
+  - The A13/B13 single-probe paths shared R24(41,31,0) (6z11c). t6 and the joint probe give B13 its own path.
+- Still copied rather than modelled: B1/L3 fill-in bits from the joint probe difference (ledfix_joint.json, lumped per chain); the B13 joint path (taken from the joint probe, with hop codes from the tables); the D1 tail hop split, learned from t6 (one training design).
+### 6z11v LED check (user, 19 Dec 13:3x-14:15)
+d29wm11 (model; = d29wmT minus (1398,125,0),(1400,101,0)): LED1, LED2 ON. => those 2 bits are NOT dead leftovers; A13/B13 need them (likely a driver/select on their row-31 path). d29wm11 + the 2 bits = d29wmT (8/8 off).
+### 6z11w D29e-11: the A13/B13 "fault" came from the last test byte
+- 14:15 echo4's LEDs show the last received byte (6c: "LEDs show the byte afterwards"). tools/uart_test2.py uses a fixed seed (random.seed(7)), and the last byte of the 518-byte stream is **0x06 = 0b00000110**. So after every board.sh echo test, a correct image shows **LED1 + LED2 ON**, all others off. After a plain SRAM load with no traffic, it shows all 8 off.
+  - Images loaded by board.sh (echo test last): d29wm2, d29wm3, d29wm4, d29wm5D, d29wm6a, d29wm7, d29wm9, d29wm10, d29wm11. Plain loads: t6_echo, d29wm, d29wm6b, d29wmT. d29q is not an echo design (LEDs = RX level).
+  - Re-reading the user checks with this:
+    - d29wm2, d29wm3, d29wm4: LED1+LED2 = correct, so all 8 LEDs were right already in d29wm2.
+    - d29wm5D: LED6/LED7 on = B1/L3 not added in that image. d29wm6a: LED4 = D1 broken. d29wm6b (plain): LED4 = D1 broken.
+    - d29wm7/9/10: LED4 on = wrong D1 tail.
+    - d29wm11: LED1+LED2 with LED4 off = **all correct**. d29wmT (plain): all off = correct.
+  - (1398,125,0)/(1400,101,0) are not needed (t6 doesn't have them). d29wm11 is final; no d29wm12 is needed.
+  - The A13/B13 searches in D29e-2..-9 chased the 0x06 pattern. Their findings still hold as such (shared-wire A13/B13 single-probe routes, the (615,114,2) pair, (1837,171,0) as a baseline bit), but none of them was an A13/B13 fault.
+- 14:16 d29wm11 reloaded with a plain SRAM load (no UART traffic) for a final optional look: expect all 8 off.
+- How to check LEDs from now on: either a plain load, or after board.sh expect the pattern 0x06 (LED1, LED2).
+### 6z11x LED check (user, 14:2x)
+d29wm11 plain load (no UART traffic): ALL 8 OFF. Confirmed final: echo4 with clock, pin cells and all IO routes (C11, D11, 8 LEDs) from models, echo PASS.
