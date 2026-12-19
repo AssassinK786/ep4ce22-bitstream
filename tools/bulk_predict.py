@@ -46,7 +46,10 @@ def place(n):
     if t == "C4" and i < 24: b = [0, 6, 12, 16, 22, 26, 40, 46, 50, 56, 62, 66][i - 12]; return (x + 1, y + 4, range(-16, -12), b) if x + 1 in CB else (x, y + 4, range(19, 23), b)
     if t == "R24" and i == 0:                                                          # 6v: one R24 driver per LAB, frame -23 (one of 16) and frames -22..-20
         X = x if r24dir(x, y) == "R" else x + 24
-        return X, y, None, [(-23, b) for b in R24P] + [(f, 30) for f in (-22, -21, -20)]
+        # 6x/6y: on by default since 6y (R24W=0 disables); adds the second R24 mux block (inputs from R24/C16): frame -27 x R24P + bit 30 of frames -26/-25/-24
+        return X, y, None, [(-23, b) for b in R24P] + [(f, 30) for f in (-22, -21, -20)] + \
+            ([(f, 30) for f in (-26, -25, -24)] if os.environ.get("R24W", "1") != "0" else []) + \
+            ([(-27, b) for b in R24P] if os.environ.get("R24W") == "27" else [])   # frame -27 is noisy in training (other config?)
     if t == "C16" and i in (0, 1):                                                     # 6v: index 0 is driven from the row below, 1 from 16 rows above; frame 12 (one of 16) and frames 13..15
         return x, y - 1 if i == 0 else y + 16, None, [(12, b) for b in C16P] + [(f, 35) for f in (13, 14, 15)]
     if t == "R4" and i < 34:

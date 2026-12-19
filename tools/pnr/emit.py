@@ -10,6 +10,10 @@ from rbf import Rbf, F0, FLEN, PERIPH
 name = sys.argv[1]
 d = f"{R}/work/{name}"
 info = json.load(open(d + "/pnr.json"))
+# 6z8: the design's own build env (auto.json "env": TREE, PNR_CLKLINE, PNR_HORIZ, ...) is the default; the caller's env wins
+if os.path.exists(d + "/auto.json"):
+    for _k, _v in json.load(open(d + "/auto.json")).get("env", {}).items():
+        os.environ.setdefault(_k, str(_v))
 # clock tree measured for exactly the LABs with registers (an unused LAB's row enable stays off)
 _pos = {int(k): tuple(v) for k, v in info["placement"].items()}
 _fflabs = {(_pos[e["id"]][0], _pos[e["id"]][1]) for e in info["les"] if e["ff"]}
@@ -34,6 +38,10 @@ for _f in ("clock_tree2.json", "clock_tree3.json", "clock_tree_pnr.json"):
     for _t in json.load(open(R + "/fuzz/" + _f)).values():
         TREEPOS |= {tuple(e[:4]) for e in _t if e[0] == "cram"}
 skipped = 0
+_labs = {(_p[0], _p[1]) for _p in _pos.values()}
+def _inlab(f, b, k):                                       # 6z9: bit inside one of the design's LABs (LAB rows only, not the IO row)
+    sys.path.insert(0, R + "/work/d29"); from rdiff import dec
+    X, df, Y, db = dec(f, b, k); return (X, Y) in _labs and -20 <= df <= 22 and Y <= 32 and abs(db) < 40
 # 6t: bits that would select a second source on a wire this design uses (blinky_gen.py): never from a pin table
 _wf = f"{R}/work/{name}_wireoff.json"
 WIREOFF = set() if os.environ.get("WIREOFF0") or not os.path.exists(_wf) else {tuple(p_) for p_ in json.load(open(_wf))}
@@ -43,6 +51,10 @@ for pin in (["bundle"] if used else []):     # the pins were measured together: 
         if tuple(e[:4]) in TREEPOS:
             skipped += 1
             continue
+        if os.environ.get("IOMODEL_ALL"):                  # 6z10: no pin table at all (pin cells: work/d29 ledmodel/iomodel/outused)
+            continue
+        if e[0] == "cram" and os.environ.get("IOMODEL") and not _inlab(e[1], e[2], e[3]):   # 6z9: inter-LAB/IO routes from the models
+            continue                                       # (default off); LAB-internal input-mux bits of the reader LE stay
         if e[0] == "cram" and e[4] and tuple(e[1:4]) in WIREOFF:
             woff.append(tuple(e[1:4]))
             continue
@@ -94,6 +106,10 @@ if ncin:
     print(f"emit: {ncin} carry-in LEs (LUT input C on cin)")
 if "A15" not in info.get("outputs", []):
     print("emit: note: LED0 (A15) unused, but the models always emit its output path (fuzz/paths.json)")
+if os.environ.get("IOMODEL"):                  # 6z9: IO route bits from the models (work/d29/ioroute.py via echoio.py: IOMODEL=<bits json>)
+    for f_, b_, k_ in json.load(open(os.environ["IOMODEL"])):
+        o = F0 + FLEN * f_ + b_; rb.d[o] |= 1 << k_
+    print("emit: IO routes from the model:", os.environ["IOMODEL"])
 rb.fix_crcs()
 out = f"{R}/work/{name}_open.rbf"
 rb.save(out)
