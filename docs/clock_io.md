@@ -2,7 +2,7 @@
 
 This note covers the part of the EP4CE22 (DE0-Nano) bitstream that sits between the LAB fabric and the pins: the global clock from pin R8, the I/O pin cells used by a UART echo design (RX D11, TX C11, eight LEDs), and the routing between I/O tiles and LABs. The goal was to write a complete working bitstream for the open-flow UART echo design (`echo4`) from models only, without copying the I/O bits from a Quartus-built design.
 
-Status: a model-built image (`d29wm11`) passes the board echo test and drives all eight LEDs correctly. Some LED route bits are still taken from probe differences instead of per-hop codes (see "Still copied" below).
+Status: a model-built image (`d29wm11`) passes the board echo test and drives all eight LEDs correctly. 44 of its I/O bits are still hand-listed from probe differences instead of per-hop codes (see "Still copied" below).
 
 ## Notation
 
@@ -84,3 +84,12 @@ Controls, each failing as predicted:
 - B13's route is taken from the joint probe, with hop codes from the tables.
 - The D1 tail split was learned from one training design.
 - Only clock lines I3 and I5 are modelled.
+
+### Exact count (update)
+
+The final image `d29wm11` is reproducible bit-for-bit from one recipe in the C++ tool (`cyclone4-tool emit ... --clock-model --io-model --io-recipe echo4_wm11`; recipe `models/recipes/echo4_wm11.tab` in the tool repo, each step with its origin). About 148 of its I/O route bits come from learned hop codes. 44 bits are still hand-listed from probe differences, with no rule yet:
+
+- 22 set: 2 D11 input-path bits, 11 LED probe-difference bits (B1/L3 chains), 8 B13 joint-path bits, and 1 bit that every Quartus design sets.
+- 22 cleared: 15 bits of an earlier D1 route, 4 earlier B13 guesses, and 3 bits of a probe-only receive-line branch.
+
+Replacing these with per-hop rules needs a chip-wide route table (more training designs per position).
