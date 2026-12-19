@@ -1548,7 +1548,7 @@ our own routing clocks every FF from BLK_CLK_BUF).
 
 ## Item 6 (2026-12-04): GPIO input pin D11 (JP1 pin 38), UART receive attempt — tools/pnr/gpioin_probe.py, uart_sim.py, bundle "gpioin"
 - Pin choice: D11 (GPIO_031, JP1 pin 38, I/O cell X51 Y34, next to the proven outputs 35/36/37/40). From Quartus routes of one joint specimen (gpioin_probe.py PIN): D11 / D12 go
-  IO_DATAIN -> C16 (X51Y29 / X50Y33) -> R24 (X28Y31 / X27Y33) -> C4 (X38Y32 / X37Y29) -> LAB (38,32) line 5 / 23; E10 / E11 (pins 34 / 33, X45) use C4 + two R4 -> line 26. D11 was taken (user's choice);
+  IO_DATAIN -> C16 (X51Y29 / X50Y33) -> R24 (X28Y31 / X27Y33) -> C4 (X38Y32 / X37Y29) -> LAB (38,32) line 5 / 23; E10 / E11 (pins 34 / 33, X45) use C4 + two R4 -> line 26. D11 was taken (the choice);
   E10 (pin 34) is the fallback with a shorter route (fuzz/gpioin_E10.json exists, not used by any build).
 - Bundle: slot LE (38,32) N10 (pin -> LUT -> FF N11), route = line 5, LUT port datab. Specimen = ring-free GPIO specimen (C11/B11/A12/B12 self-toggling, LED1..7 used) + input slot, in ONE Quartus run;
   the slot FF feeds a pass LE at (38,32) N30 which feeds LED0 over the known I30 down link, so nothing hides (a first specimen where LED0 was reached over a C4 X38Y28 route put LED0-path bits into the bundle: dropped).
@@ -1619,7 +1619,7 @@ our own routing clocks every FF from BLK_CLK_BUF).
 - Board test 2026-12-07: work/pnr_echo4_open.rbf (sha256 a36f70c9...) loaded by JTAG SRAM; FT232 TX->pin 38 (D11), RX<-pin 35 (C11), 9600 8N1.
   10 fixed bytes echoed exactly; 512 bytes (0..255 + 256 random) at 4 ms spacing: 0 errors. At 2.5 ms spacing 1 of 512 lost (half duplex,
   the next start bit arrives while the echo is still being sent). Validated-only down links I10/I24 (38,32)->(38,31) therefore board-proven.
-  LEDs after sending 0xA5 show 10100101 (LED0,2,5,7 on): LED path confirmed by the user.
+  LEDs after sending 0xA5 show 10100101 (LED0,2,5,7 on): LED path confirmed by hand.
 
 6d. Accept of the 6c campaigns (2026-12-07; backups work/bak6c_acc, work/bak6d, work/bak6d2; no script changes)
 - row_horiz_accept 40: unchanged (15 validated). row_horiz_accept 39 on the 6c data would drop 6 direct chains (38->39 buffers 4/17/27, 40->39 buffers 5/16/28; the "7" = 6 chains + changed phase-0 rows). Cause is NOT the new 37->39 data: the same 6 are rejected by the current script on the pre-6c results too (the old table came from earlier merges, see 2026-12-03 "merge, do not rerun blindly"). Rule: "unexplained local residue": single-row bits shared by many chains, (-3,-2)/(-12,-2) row 31 10/48 = 21 %, (-9,-2) row 28 4/48, (-16,60)/(-13,60) row 29 9/48 (< 25 %). LOO and artefact guard pass. Script handles source columns correctly (absolute xs/xd, CB[xs]-CB[xd] offset).
@@ -1725,7 +1725,7 @@ our own routing clocks every FF from BLK_CLK_BUF).
 - Column 36 (new fuzz/col_vert_36.json): natiso over dest rows 29..32 (160 designs per slot batch, 103 cvn_36_* result dirs kept), accepted entries 79 (77 distinct chains; 78 C4 chains, 1 direct LE_BUFFER->LI; source dy -1: 40, +1: 33, +2: 4, -2: 2; phases 0..3: 15/15/24/24 + 1 with phase None; dest rows 29: 15, 30: 25, 31: 24, 32: 15), one row per entry (single-row cleaned natiso code). Board test through the column-36 byte-stream ladder (D11 -> I30 down links -> 38->37 I15 -> 37->36 I20 -> chain -> 36->37 I17 -> 37->38 I12 -> I1 up links -> C11): ALL 79 R designs PASS 3x518 bytes, 0 mismatched blocks (cv36_<idx>R<row>; entries 77 and 78, built last in the cut-off session, were tested on 2026-12-11: cv36_77R31 cbecff73, cv36_78R32 32edfaf5, echo4 baseline PASS before). 12 Z controls (chain code removed; entries 0, 1, 4, 12, 20, 28, 36, 44, 52, 60, 68, 76, one per 8 entries, each at the entry's row) FAIL 3x (0 bytes). Entries carry "board" and "note6n_board" (design, sha8, row, Z control where one exists). Counts col_vert_36.json: 0 -> 79 entries, validated 0 -> 79, board PASS 0 -> 79, FAIL 0. Z control only exists for 12 of the 79; the others rest on the ladder test and the same-ladder Z results (hop and ladder bits are common to all).
 - Column 38 changes: entries 276/277 (198 at rows 27/31, forced_iso codes, unvalidated) and 278 (111 at row 25, forced_iso code, validated, row 25 / phase 1). Board: 198F27 (bc4f4711) and 198F31 (7c9e602d) FAIL 3x (0 bytes); 111F25 (bc10e228) PASS 3x518, Z control 111Z25 FAIL 3x, echo4 PASS (retested 2026-12-11 with the same rbfs: identical results). Counts col_vert_38.json: 276 -> 279 entries, validated 253 -> 254, board PASS 201 -> 202, FAIL/PARTIAL 6 (198 has no passing row (generic entry at 31/27, forced 27 and 31 all FAIL); 87, 91, 207, 17 and the generic 111/113 unchanged).
 - Forced fuzz (work/logs/6n_fz.txt, fz6m.py, Quartus): 198 at rows 27, 31, 19 gives 11/12/15 bits (row 27: raw bits include row-wide (19,-282)(22,-282) etc., cleaned entry 276 keeps (15,9)(15,21)(19,-282)(19,143)(21,143)(22,-282); row 31 = the old row-31 code again, no new information; row 19: (13,49)(14,48) + a 4-row (19,-843/-563/-283) bit family) and 111 at rows 25, 23 gives 13/18 bits. Only rows 27, 31 (198) and 25 (111) were turned into entries and built; 198 at 19 and 111 at 23 were NOT turned into entries, built or tested (not attempted; 111:23 has source row 26, within the build.py limit of source row >= 23). 198 still has no passing row.
-- Files: fuzz/col_vert_36.json, col_vert_38.json, 10 new clock trees (fuzz/clock_tree_L38x32_*.json/.clk.json), tools/cv36/*, tools/sync_bak.sh, tools/natiso_accept.py, tools/cv38/fz6m.py, examples/de0nano_cv36_*_openflow.v/.place (91 R/Z designs + variants 0R29b, 4R29b), cv38_198F27/198F31/111F25/111Z25 .v/.place, .rbf for the 13 Z controls only (passing rbfs not kept: tools/cv36/build.py NAME IDX R ROW rebuilds into work/NAME_open.rbf; tools/cv38/board.sh NAME... tests, UART=/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_B003A5UC-if00-port0).
+- Files: fuzz/col_vert_36.json, col_vert_38.json, 10 new clock trees (fuzz/clock_tree_L38x32_*.json/.clk.json), tools/cv36/*, tools/sync_bak.sh, tools/natiso_accept.py, tools/cv38/fz6m.py, examples/de0nano_cv36_*_openflow.v/.place (91 R/Z designs + variants 0R29b, 4R29b), cv38_198F27/198F31/111F25/111Z25 .v/.place, .rbf for the 13 Z controls only (passing rbfs not kept: tools/cv36/build.py NAME IDX R ROW rebuilds into work/NAME_open.rbf; tools/cv38/board.sh NAME... tests, UART=<DE0 FT232 by-id path>).
 - Checks: cv36_77R31 (cbecff73) and cv36_4R29 (32e3e16f) rebuilt byte-identical (full sha256 equal). regress_ft.sh 22/22 SAME (work/logs/regress_6n.log); echo4 sha256 a36f70c9b952bf7b1ec22520f2183f1e0ca59cf2afaeffc5100a72b0292306aa unchanged (work/echo4_open.rbf, echo4base_open.rbf, examples/de0nano_echo4_handplaced.rbf). Builder dirs cmp-identical to fuzz/; git diff --stat fuzz/ after the builds shows only the intended col_vert_38.json change.
 - Left: 198 (no row passes), 87/91/207/17 and generic 111/113 FAILs; 111 row 23 and 198 row 19 forced codes unbuilt; row_horiz 39:0/6/7/12 at row 29; columns 41/34/35 vertical chains (col_vert fuzz for them not started); column-36 chains tested at rows 29..32 only (no other rows).
 6o. Board tests of the validated-but-untested tables, column 36 at other rows, column 41 vertical table, column 35 start (2026-12-11; backups work/bak6o/fuzz (start of 6o), work/bak6o/col_vert_41.tested.json; builder dirs work/cv36_bak, cv37_bak, cv38_bak, cv39_bak, rh_bak synced from fuzz/ by tools/sync_bak.sh (now incl. cv39_bak; cmp identical) after every edit; new tools: tools/rh/jobs6o.py (ladder job list for every row_horiz entry without "board"), tools/update6o.py (records board logs into the tables), tools/cv41/build.py and tools/cv35/build.py (byte-stream ladders for columns 41 / 35), CV_ANYHOP=1 in tools/cv36/build.py; hops.py now refuses ladders with two registers on one slot (DUPSLOT) and has a SIGTERM restore like cv36/cv38; cv37/cv39 builders accept phase None and restore on SIGTERM; tools/cv38/build.py allows rows >= 19; tools/natiso_accept.py: measured base artefacts for columns 36 and 41; tools/cv36/nat36.py gate < 2; tools/pnr/pnr.py: PNR_MAXCOST (default behaviour unchanged); logs work/logs/6o_*.txt)
@@ -1746,7 +1746,7 @@ our own routing clocks every FF from BLK_CLK_BUF).
 - Step 3 (column 35). The 6o "Quartus refused most of the 40 designs" was wrong: that natiso run was only cut off after the slot-0 pass (8 of 10 slot-0 designs gave results, the slot 8/16/24 dirs held only top.v/extra.qsf, never compiled); the design generator needs no change. natiso X=35 (tools/cv36/nat36.py, slots 4,12,20,28,8,16,24, dest rows 29..32, dy -2..2) finished 77 of 80 designs (3 last slot-24 designs never run; the DC-DC / other heavy jobs kept the gate shut for long stretches) -> natiso_accept 35 --with-unvalidated (measured base artefacts: none >= 95 %): 47 new single-row entries (phases/dy: -1/0 4, -1/2 5, -1/3 5, -2/0 6, -2/3 7 (incl. old), +1/1 5, +1/2 4, +1/3 7, +2/1 5, +2/2 5 incl. the old six). Board (tools/cv35/build.py ladders, rows 29..32): 45 of 47 PASS 3x518; entries 31 (row 30) and 44 (row 31) FAIL (0 bytes, twice, left "validated": false); 18 Z controls FAIL 3x. col_vert_35 6/6/6 -> 53/51/51.
 - Step 4 (column 34): natiso X=34 (dest rows 29 and 31 only, because the return hop of the ladder is the R4 34->37 at rows 29 (37:15) / 31 (37:16); slots 0,4,..28, 40 designs, all gave chains) -> fuzz/col_vert_34.json 40 single-row entries (dy/phase: -1/3 8, -2/3 8, +1/1 8, +1/3 8, +2/1 8; all C4 chains). Ladder D11 -> 38->37 (37:10) -> 37->36 (36:0) -> 36->35 (35:0) -> 35->34 (34:0) -> chain -> R4 34->37 -> 37->38 (38:45) -> C11 (tools/cv34/build.py): ALL 40 PASS 3x518 (cv34_<i>R<row>), 14 Z controls FAIL 3x. col_vert_34 0 -> 40/40/40.
 - Counts (entries / validated / board PASS), before -> after: col_vert_34 -> 40/40/40; col_vert_35 6/6/6 -> 53/51/51; col_vert_36 79/79/79 (no change; 17 more "board_other_row6p" retests recorded); col_vert_37 69/69/69; col_vert_38 281/255/203; col_vert_39 39/39/39; col_vert_41 35/35/35 (all unchanged); row_horiz_34 4/4/4, _35 7/7/7, _36 12/12/12, _37 23/23/23, _38 83/83/83, _40 15/15/15, _41 4/4/4 (unchanged), _39 27/27/26 -> 27/27/27. Z controls (board_z present): direct hops 35:0-5, 37:1, 37:7 new; 39:24 new.
-- Incidents: the USB-Blaster dropped several times (Windows-side usbipd re-attaches when the user plugged the Shrike-Fi / Arty); the first aborted batch and a batch of column-36 results (cv36y_9R21 ff., recorded 0 bytes) were INVALID and the whole batch re-run (6p_board_3b); board6p.sh retries a load 3 times (one JTAG "bad IDCODE 0x2f2e2f2e" after a re-attach cleared on retry). The shared heavy-job gate was shut for hours by other jobs (ngspice, oss-cad-suite), so Quartus work was slow, no gate violation by this session; natiso/builder runs were stopped by PID (mine) twice and restarted from cached results.
+- Incidents: the USB-Blaster dropped several times (Windows-side usbipd re-attaches when hand plugged the Shrike-Fi / Arty); the first aborted batch and a batch of column-36 results (cv36y_9R21 ff., recorded 0 bytes) were INVALID and the whole batch re-run (6p_board_3b); board6p.sh retries a load 3 times (one JTAG "bad IDCODE 0x2f2e2f2e" after a re-attach cleared on retry). The shared heavy-job gate was shut for hours by other jobs (ngspice, oss-cad-suite), so Quartus work was slow, no gate violation by this session; natiso/builder runs were stopped by PID (mine) twice and restarted from cached results.
 - Checks: cv34_0R31 (d1d68d62...) and cv35_12R31 (3ce2c0eb...) rebuilt byte-identical (full sha256 equal); regress_ft.sh 22/22 SAME (work/logs/regress_6p.log before the step-2 queue and regress_6p_final.log at the end; PNR_ZSKIP unset = no change); echo4 sha256 a36f70c9b952bf7b1ec22520f2183f1e0ca59cf2afaeffc5100a72b0292306aa unchanged (work/echo4_open.rbf, echo4base_open.rbf, examples/de0nano_echo4_handplaced.rbf); all echo4 baselines PASS.
 - Files: fuzz/col_vert_34.json, updated col_vert_35/36 and row_horiz_35/37/39 json, clock trees, tools/ (above), examples/de0nano_<name>_openflow.v/.place for the 6p designs and .rbf for the Z controls only (rebuild: tools/rh/hops.py, tools/cv34|35|36/build.py; work/aux/copyex6p.sh copies them).
 - Left: low-row ladder (rows <= 21) fails even with no chain, cause open; col_vert_36 rows 19..21 and row 33 untested; column 35 entries 31/44 FAIL (unvalidated) and 3 slot-24 natiso designs not run; 87/91/207/17 and generic 111/113 FAILs, 198 (no passing row; row-19 ladder suspect); column 34 / 35 / 41 tables are single-row codes; direct col_vert hops (2-element chains, e.g. col_vert_37:24) still have no real Z (same li_struct fallback as the row_horiz one; PNR_ZSKIP would need a column-vertical variant).
@@ -1761,7 +1761,7 @@ our own routing clocks every FF from BLK_CLK_BUF).
   * Mixed column 37/38 designs: lq_TA/lq_TB (hop at row 21, column 37 up or down link, other direction in column 38) FAIL; their controls at rows 22/23 (lq_TA2, lq_TB2) PASS, which also shows for the first time that the direct I30/I1 links work in column 37 (rows 22/23). Quartus/model mix is not isolated by these (both directions cross 22<->21).
   * Decisive: qcheck2 lq_c21 (Quartus compiles the same placement): Quartus's own bitstream lq_qc21 (work/lq_c21_q/top.rbf) PASSES, as does lq_qlb22. So the hardware is fine at row 21 and our model emits something wrong or missing. Model-on-Quartus-routing (lq_qo21) FAILS; patching ALL 153 CRAM diffs into it (CRCs fixed by Rbf.fix_crcs, an earlier un-fixed patch was a CRC FAIL and is invalid) PASSES (lq_pall21). Narrowing by board delta-debugging (about 14 rounds, some rounds INVALID: first echo4 of a batch glitched, 519/507 bytes, twice, and one batch was aborted for a board pause): the 43-bit set cur (frames 1763, 1837, 1841..1870, 1871 ...) passes; within it the groups bit lane 3 (row 20 region bytes 251..290 in frames 1837,1841,1846,1857,1858,1863,1868,1869), lane 0 (rows 31/33 bytes 180/183/281/295 in frames 1848..1870) and the frame-1837 spine bits (rows 21..28) are each NECESSARY (dropping any group FAILS) and k3 + k0 + 1837 together (39 bits, lq_h4) PASS. The first Quartus clock route for LAB (38,21) is GLOBAL_CLK_V_X37_Y17_I18 -> SCLK_TO_ROWCLK_BUF_X37_Y21_I56 -> LAB_CLK -> BLK_CLK_BUF I5: it needs row-20 (lane 3) bits that our vote-built tree does not contain. Adding the 21 missing of those 39 bits to the 12-LAB tree file (copy work/bak6q/tree21_plus39.json) and rebuilding our own design (lq_t21) still FAILS, so the tree bits are necessary but not sufficient; the remaining 313 differences between our emitted rbf and model-on-Quartus-routing (link LI codes at 1846/1852/1856..., unused-bit defaults) were not bisected. Finding: the row <= 21 failure is a model/clock-route gap at row 21 (not hardware, not hops, not tree membership); not fixed, so column 36 rows 19..21 and entry 198 (cv38_198F19) were NOT retested. Tree files in fuzz/ are unchanged (the 21-bit variant was restored).
 - Counts (entries / validated / board PASS), before -> after: col_vert_35 53/51/51 -> 54/52/52; all other tables unchanged (col_vert_34 40/40/40, 36 79/79/79, 37 69/69/69, 38 281/255/203, 39 39/39/39, 41 35/35/35; row_horiz_* unchanged).
-- Checks: regress_ft.sh 22/22 SAME (work/logs/regress_6q.log); echo4 baselines PASS (a36f70c9 start of every clean batch). Board pause for the user ~10:55-10:57, interrupted ddmin round INVALID.
+- Checks: regress_ft.sh 22/22 SAME (work/logs/regress_6q.log); echo4 baselines PASS (a36f70c9 start of every clean batch). Board pause for hand ~10:55-10:57, interrupted ddmin round INVALID.
 - Files: fuzz/col_vert_35.json, tools/ (above), examples/de0nano_{cv35_53R32,cv35_53Z32,lq_*}_openflow.v/.place and the Z control .rbf cv35_53Z32.
 
 6r. Low-row ladder fixed: row-21 clock bits + Quartus-style LUT ports at row <= 21 (2026-12-12; backups work/bak6r (fuzz_start = fuzz before the edits, row21_clk_extra.json, row20_19_gaps.json); new tool tools/rh/ddmin6r.py (board delta debugging towards a passing rbf, units frame | func | rest bit); PNR_CDROWS in tools/pnr/pnr.py (default 21, 0 = off); PROV_DUMP in tools/blinky_gen.py (bit provenance, debug only); logs work/logs/6r_*.txt)
@@ -1862,7 +1862,7 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - **More training:** finished designs refitted with other seeds on copies (tools/bulk_refit.sh: copies db/qsf/sources, quartus_fit/asm, `quartus_cdb --back_annotate=routing`, deletes the db copy; originals untouched): microsparc ms_s2..s9, 68020 m20_s2..s7, plus msb (microsparc backup build) and fcz (fpgacapZero DE0 example). 20 training designs; m10 and m10b never in training.
 - **Result on the 68010 design m10** (work/logs/6v_final.txt): before (6u) 57,168 right / 85 wrong / 3,222 not seen (local lines, C4, R4 only). Now 62,256 right / 21 wrong / 109 not seen with R24 and C16 added as destinations: local lines 25,255/0/52, C4 17,373/1/29, R4 18,294/0/20, R24 659/12/1, C16 675/8/7. Second test design m10b: 65,915 / 35 / 150.
 - **What is still wrong** (work/logs/6v_final_wrong.txt): 12 R24 (mostly R4->R24 near column 38 and at x=0; the training codes there carry extra frame -23 bits 6/51/63 in some designs, so another mux still overlaps the R24 area there); 8 C16 at row 0 (renamed names seen only 1-2 times); 1 C4 at x=52 (right edge) where the training codes themselves conflict 29:4.
-- **Board test (D20), tools/bulk_board.py:** Quartus places a 22-register chain (one register per far-apart LAB, rx -> chain -> tx at the 115200 echo pins); every hop is rerouted over wires the design does not use, with each mux code taken only from the table (finest key, one code only, seen >= 2 times), old muxes cleared (check: no 1-bit cleared outside the old paths, no new bit inside a mux still in use). SRAM config, DE0 + FT232 B003A5UC, echo baseline before and after each file (work/aux/retest_guard2.sh), logs work/logs/6v_board1..9.txt.
+- **Board test (D20), tools/bulk_board.py:** Quartus places a 22-register chain (one register per far-apart LAB, rx -> chain -> tx at the 115200 echo pins); every hop is rerouted over wires the design does not use, with each mux code taken only from the table (finest key, one code only, seen >= 2 times), old muxes cleared (check: no 1-bit cleared outside the old paths, no new bit inside a mux still in use). SRAM config, DE0 + the DE0 FT232, echo baseline before and after each file (work/aux/retest_guard2.sh), logs work/logs/6v_board1..9.txt.
   - chain 1: 19 hops, 113 codes (R4 56, C4 38, local 19): PASS; Quartus original PASS; Z controls (first code of hop 2, 9, 15 dropped): 3/3 FAIL.
   - chain 2: full file FAIL; hops 10-20 (51 codes) PASS, hops 1-9 FAIL; one by one: hops 1,2,3,4,6,7,9 PASS, hop 8 FAIL. Hop 8 contained a code seen only twice (C4(25,23,8) <- C4(25,18,17), across the row 21/22 step); with codes seen >= 3 times it routes differently and PASSes. Which code of the old hop 8 is wrong is not pinned down.
   - Together 224 distinct table-only codes PASS on the board (R4 101, C4 81, local 39, C16 3); 217 of them in columns never board-tested before (all earlier board tests were in columns 34-41); rows 2-32.
@@ -1936,7 +1936,7 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
   | rel + x + y%4 | 0/55 | 83% |
   Long-wire links need the exact column (x%4 leaves 29/136 long bans accepted); short links only need x%4, y%4. All link types with the mixed key: 0/197 bans accepted. tools/bulk_board.py POSKEY=2 = exact-x key for R24/C16 links, (x%4, y%4) key for all others.
 - 09:17 chain3, POSKEY=2, 197 bans, MAXLEN 10: 16 nets, **0 illegal in round 1**.
-- 09:2x FT232 B003A5UC stalled (USB -32 on every control request; t6_echo baseline also rc1). Replugged and re-attached by the user at 09:35 (now ttyUSB0 under the same by-id path).
+- 09:2x the DE0 FT232 stalled (USB -32 on every control request; t6_echo baseline also rc1). Replugged and re-attached by hand at 09:35 (now ttyUSB0 under the same by-id path).
 - R24W default (bulk_predict): now on by default (R24W=0 disables), but frame -27 removed from the learning region. Training codes there are noisy, varying per design for the same link (other config in frame -27?). Learning region = 6v block + bit 30 of frames -26/-25/-24. R24W=27 adds frame -27 back. bulk_board also strips second-block bits from codes whose source is not R24/C16, and when an old R24 fed by R24/C16 is freed it clears the old R24's frame -27 bits at the 16 R24P positions (the 6x board case).
 - r[13]: no path at MAXLEN 10; a path at MAXLEN 12 when routed alone. bulk_board FIRST=13 (route listed hops first) + MAXLEN 12 -> chain3 **19/21 hops** (r[2], r[7]: no path), round 1 **0 illegal**.
 - chain2 loop (SRC=work/bulk_board/chain2): 21/21 nets, illegal 2 in round 1, 0 in round 2.
@@ -2143,8 +2143,8 @@ Model coverage: lq_r21 (PNR_CDROWS=21) already has h4's value at [1849,21], [185
 - 13:13 regress_ft.sh 22 SAME, regress_emit.sh SAME.
 - Clock lines (part 3): the cl_r32, cl_r20 and cl_r10 probes failed in the Quartus fit ("Cannot place logic cells assigned to one LAB"). The probe design asks for too many clocks per LAB. No new lines were learned; clockmodel LINE still has only I3 and I5.
 
-### 6z10b LED visual check (user, 19 Dec 13:3x-14:15)
-DE0 SRAM loads, user looked at LED0-7 (pins A15 A13 B13 A11 D1 F3 B1 L3):
+### 6z10b LED visual check (visual, 19 Dec)
+DE0 SRAM loads, visual check of LED0-7 (pins A15 A13 B13 A11 D1 F3 B1 L3):
 - t6_echo (reference): all off.
 - d29wm (all IO routes from models): LED4, LED6, LED7 ON (D1, B1, L3 wrong); LED0-3 and LED5 off (correct).
 - d29wmZL (F3 route bit (18,29,1) dropped): LED4-7 ON -> LED5 turned on, so the model's F3 route is real and the Z-control works.
@@ -2160,8 +2160,8 @@ Conclusion: top-row LED routes and F3 correct; left-column D1/B1/L3 codes incomp
 - 13:27 d29wm2 = d29wm + those 7 bits (echoio_8led2.json, IOMODEL_ALL=1). It differs from t6_echo in 152 bits. d29wm2ZD1 = d29wm2 with (615,114,2) set to 0.
 - 13:28 d29wm2 echo PASS 3/3; d29wm2ZD1 echo PASS 3/3. d29wm2 is left loaded on the DE0 for the LED check. regress_ft 22 SAME, regress_emit SAME.
 
-### 6z11b LED visual check (user, 19 Dec 13:3x-14:15)
-d29wm2 loaded alone: user reports "L2, L1 on" = LED1 (A13) and LED2 (B13) ON, the rest off.
+### 6z11b LED visual check (visual, 19 Dec)
+d29wm2 loaded alone: seen: "L2, L1 on" = LED1 (A13) and LED2 (B13) ON, the rest off.
 So D1/B1/L3 now off (fixed), but two top-row LEDs that were correct in d29wm went ON: the d29e fill-in bits (or the 8led2 route set) disturbed the A13/B13 routes. Needs a diff of d29wm vs d29wm2 bits on the A13/B13 paths.
 ### 6z11c D29e-2 (A13/B13 regression)
 - 13:31 Cause: the single-pin probes for A13 and B13 both routed through the same wires (R24(41,31,0) -> C4(49,32,10) -> IO LI(50,34,11)). Putting both into one image gives R24(41,31,0) two drivers, R4(39,31,0) and R4(39,31,5), so the two pins fight over one wire. d29wm and d29wm2 differ only in the 7 fill-in bits, none of them in A13/B13 tiles, so whether those two LEDs came out off was luck, not a model bug.
@@ -2174,8 +2174,8 @@ So D1/B1/L3 now off (fixed), but two top-row LEDs that were correct in d29wm wen
 - 13:37 d29wm3 (IOMODEL_ALL=1, IOMODEL=echoio_j1.json) differs from t6_echo in 137 bits. d29wm3ZA13 = d29wm3 with the A13 hop R24(41,31)->C4(49,32,10) bit (2252,73,0) cleared.
 - 13:38 d29wm3 echo PASS 3/3; d29wm3ZA13 echo PASS 3/3. d29wm3 is left loaded for the LED check. regress_ft 22 SAME, regress_emit SAME.
 
-### 6z11d LED visual check (user, 19 Dec 13:3x-14:15)
-d29wm3 loaded alone: user reports LED1 (A13) and LED2 (B13) still ON; others off. So the joint-probe fix did not fix A13/B13. d29wm (6z10b) had A13/B13 off, so take its A13/B13 path bits as the known-good reference.
+### 6z11d LED visual check (visual, 19 Dec)
+d29wm3 loaded alone: seen: LED1 (A13) and LED2 (B13) still ON; others off. So the joint-probe fix did not fix A13/B13. d29wm (6z10b) had A13/B13 off, so take its A13/B13 path bits as the known-good reference.
 ### 6z11e D29e-3 (A13/B13 still on in d29wm3)
 - 13:42 d29wm vs d29wm3: 44 bits differ. A13's own path (LE_BUFFER(38,31,4) -> R4(39,31,0) -> R24(41,31,0) -> C4(49,32,10) -> LI(50,34,11) -> BIM(50,34,0)) is identical in both. The A13/B13 output-used bits and pin cells are also identical. The D1/B1/L3 bits do not touch A13/B13's IO tile or wires (they sit in frames 17-1879, rows 10-28 and the LAB (38,31) outputs).
   - What changed is B13 only: d29wm has the old B13 path, R4(39,31,5) -> the same R24(41,31,0) -> LI(50,34,11) -> BIM(50,34,14). So in d29wm, A13's pin and B13's pin are both fed by one R24 wire with two drivers, and that is the image where the LEDs were off.
@@ -2184,7 +2184,7 @@ d29wm3 loaded alone: user reports LED1 (A13) and LED2 (B13) still ON; others off
   - The requested d29wm4b (d29wm3 + only A13's path from d29wm) would equal d29wm3, because A13's path is unchanged. Instead d29wm4b = d29wm3 + the old B13 driver R4(39,31,5)->R24(41,31,0) ((1874,119,0), (1876,119,0), (1940,113,0)), to test whether the second driver is what keeps A13 off.
 - 13:46 d29wm4 echo PASS 3/3, d29wm4b echo PASS 3/3. d29wm4 is left loaded for the LED check.
 
-### 6z11f LED visual check (user, 19 Dec 13:3x-14:15)
+### 6z11f LED visual check (visual, 19 Dec)
 d29wm4 (= d29wm + only the d29wm3 D1/B1/L3 bits, 32 bits): LED1 (A13) + LED2 (B13) ON. d29wm alone had them off.
 => the D1/B1/L3 additions themselves turn A13/B13 on (also consistent with d29wm2). Next: bisect by pin (d29wm + D1 only / + B1 only / + L3 only).
 ### 6z11g D29e-4 (which D1/B1/L3 bits turn A13/B13 on)
@@ -2196,7 +2196,7 @@ d29wm4 (= d29wm + only the d29wm3 D1/B1/L3 bits, 32 bits): LED1 (A13) + LED2 (B1
   Board history: d29wm2 = d29wm + D1 pair + L3 pair + a different B1 set, and A13/B13 were on. d29wm4 = d29wm + D1 pair + L3 pair + the joint B1 set, and A13/B13 were on. So the culprit is most likely in the D1 pair or the L3 pair.
 - 13:48 d29wm5D, d29wm5L, d29wm5B (d29wm + only that group) all echo PASS 3/3. d29wm5D is left loaded.
 
-### 6z11h LED visual check (user, 19 Dec 13:3x-14:15)
+### 6z11h LED visual check (visual, 19 Dec)
 d29wm5D (= d29wm + only D1 pair (615,114,2),(618,131,2)): LED1, LED2, LED6, LED7 ON; LED4 off.
 => D1 fixed (LED4 off), B1/L3 unfixed as expected, and the D1 pair alone turns A13/B13 on: D1's 2 bits are the culprit.
 ### 6z11i D29e-5 (D1 pair (615,114,2)/(618,131,2))
@@ -2206,9 +2206,9 @@ d29wm5D (= d29wm + only D1 pair (615,114,2),(618,131,2)): LED1, LED2, LED6, LED7
   - The joint probe has the same two bits and its A13/B13 path is unchanged, yet d29wm3 (built from the joint probe) also had A13/B13 on. So the joint-probe bits alone don't fix it.
 - 13:51 Split images, each = d29wm + B1 + L3 + one D1 bit: d29wm6a (only (615,114,2)) and d29wm6b (only (618,131,2)). Both echo PASS 3/3. d29wm6a is left loaded. Not built: a D1 route that avoids these wires (it needs a Quartus probe with the row-31 R24 wires blocked).
 
-### 6z11j LED check (user, 19 Dec 13:3x-14:15)
+### 6z11j LED check (visual, 19 Dec)
 d29wm6a (d29wm+B1+L3+ only (615,114,2)): LED1, LED2, LED4 ON. => (615,114,2) disturbs A13/B13 and alone does not fix D1.
-### 6z11k LED check (user, 19 Dec 13:3x-14:15)
+### 6z11k LED check (visual, 19 Dec)
 d29wm6b (d29wm+B1+L3+ only (618,131,2)): only LED4 ON (A13/B13 off, B1/L3 off). => D1 needs both bits; (615,114,2) conflicts with A13/B13. d29wm6b = best image so far, 7/8 LEDs correct.
 ### 6z11l D29e-6 (D1 reroute avoiding (615,114,2))
 - 13:55 The joint probe recompiled with fitter seeds 2-7 (tools/d29_iopall.py SEED -> iop_JOINT_s*) gives exactly the same D1 route every time, including the detour C16(32,26,0) -> R24(33,31,0) -> C16(39,15,1) -> R24(16,23,0) -> R24(0,23,21), and both (615,114,2) and (618,131,2) are set. So seeds don't change it.
@@ -2218,18 +2218,18 @@ d29wm6b (d29wm+B1+L3+ only (618,131,2)): only LED4 ON (A13/B13 off, B1/L3 off). 
 - d29wm7 = d29wm6b with the old D1 tail cleared (15 bits: 1398/1400 pairs, 615/618, 1905/1907/1908, 33/36, 16/21/23) and the new tail set (10 bits). Saved in work/d29/d1route_d29e6.json.
   - None of the cleared or set bits are in any other LED route, and none of the new wires are used by the joint probe, so no wire has two drivers.
 - 13:57 d29wm7 echo PASS 3/3, left loaded. regress_ft 22 SAME, regress_emit SAME.
-### 6z11m LED check (user, 19 Dec 13:3x-14:15)
+### 6z11m LED check (visual, 19 Dec)
 d29wm7 (d29wm6b, old D1 tail cleared (15 bits), new row-25 R4/R24 tail (10 bits)): LED1, LED2, LED4 ON. => new D1 tail does not drive D1, and clearing/setting these bits brings A13/B13 back on. A13/B13 depend on bits in the old D1 tail region (not only (615,114,2)). Best image remains d29wm6b (7/8 LEDs).
 ### 6z11n D29e-7 (Quartus joint image, full-CRAM LED set)
 - 13:59 Baseline probe iop_JOINT_only_C11 (same design, C11 only; tools/d29_iopall.py ONLY=C11). Comparing joint with baseline over the whole CRAM: 154 bits set only in joint, and 9 cleared (the 8 out-used bits plus (1837,67,0)). Saved in work/d29/ledset_joint_full.json.
   - Of the 154, 39 are inside LAB (38,31): frames 1837-1870, about 3 per LED slot, lines 92-129.
 - 14:01 Two images:
-  - d29wm8x = d29wm + the joint routing set without the LAB-internal bits, with the stale model LED bits removed. Its hash, 73c45930, is identical to d29wm3, which the user already checked (LED1/LED2 on).
+  - d29wm8x = d29wm + the joint routing set without the LAB-internal bits, with the stale model LED bits removed. Its hash, 73c45930, is identical to d29wm3, which hand already checked (LED1/LED2 on).
   - d29wm8 = d29wm8x + the 39 LAB-internal bits + (1837,67,0) cleared.
 - 14:02 d29wm8x echo PASS 3/3. **d29wm8 echo FAIL 3/3** (received 518, 5 mismatched blocks). The LAB-internal bits are the probe's LE/FF configuration (an FF fed straight from local interconnect), and they break the echo core's LEs in LAB (38,31). Not usable.
 - 14:03 d29q = Quartus's iop_JOINT image as-is (no echo: 9 FFs sample D11, so each LED shows the RX level). Loaded alone for the reference check. With RX idle high, expect all 8 LEDs ON.
 - Finding: the LEDs in echo4 are real FFs (cells 23-30 at (38,31) N2..N16, led[0..7]). So what an LED shows is the FF's data, not only whether its route works.
-### 6z11o LED check (user, 19 Dec 13:3x-14:15)
+### 6z11o LED check (visual, 19 Dec)
 d29q (Quartus joint image as-is, each LED = RX idle high): ALL 8 ON. => every Quartus LED route + pin cell drives its pin. Remaining fault in our echo images is in what drives the routes (LE/FF source in LAB (38,31)), not routing/pin cells.
 ### 6z11p D29e-8 (source side)
 - 14:04 LED source LEs: pnr.json "absorbed" maps A15..L3 to slice$72..79 = cells 23..30 at (38,31) N2..N16 (FF N3..N17). These are the same slots the probes use (A13 = N5, LE_BUFFER 4, and so on), so the hypothesis that the probes start from the wrong LE is wrong.
@@ -2238,7 +2238,7 @@ d29q (Quartus joint image as-is, each LED = RX idle high): ALL 8 ON. => every Qu
   - Our images (but not t6) set the probes' extra receive-line branch R24(28,31,0) -> R4(37,31,15) -> LI(38,31,37): (1800,71,0), (1842,70,0), (1845,70,0). This is a second fanout of the D11 signal into a LAB (38,31) local line that the echo design may use, a likely source-side disturbance.
   - t6's own D1 route also runs along row 25 through (1259,294,2)/(1261,295,2), the same wires d29wm7 uses.
 - 14:05 d29wm9 = d29wm7 minus those 3 bits. d29wm9b = d29wm6b minus those 3 bits. Both echo PASS 3/3. d29wm9 is left loaded.
-### 6z11q LED check (user, 19 Dec 13:3x-14:15)
+### 6z11q LED check (visual, 19 Dec)
 d29wm9 (d29wm7 minus RX-branch bits): LED1, LED2, LED4 ON (same as d29wm7). The 3 RX-branch bits are not the cause.
 ### 6z11r D29e-9 (t6's own D1/A13/B13 bits)
 - 14:07 IOE register question: the periphery diff of t6_echo vs d29wm6b shows only bit 6 of bytes 939/947/948/966 (C11/D11 cells) plus the CRC words 1190/1191. The LED pin cells (ledmodel) are identical to t6. So there is no IOE fast-output-register difference: "absorbed" doesn't mean IOE registers here.
@@ -2248,9 +2248,9 @@ d29wm9 (d29wm7 minus RX-branch bits): LED1, LED2, LED4 ON (same as d29wm7). The 
   - C11: different but board-proven route (unchanged).
 - d29wmT = d29wm6b with every D1 and A13/B13-class bit set to t6's value (diagnostic). d29wm10 = d29wm9 (model D1 route) + t6's A13/B13 class: joint B13 path + (1837,171,0), old shared path cleared.
 - 14:08 d29wmT echo PASS 3/3, d29wm10 echo PASS 3/3. d29wm10 is left loaded.
-### 6z11s LED check (user, 19 Dec 13:3x-14:15)
+### 6z11s LED check (visual, 19 Dec)
 d29wm10 (model D1 + t6 A13/B13 class incl. (1837,171,0)): LED1, LED2, LED4 ON. (1837,171,0) is not the answer. Loading d29wmT (all D1/A13/B13-class bits from t6).
-### 6z11t LED check (user, 19 Dec 13:3x-14:15)
+### 6z11t LED check (visual, 19 Dec)
 d29wmT (d29wm6b + all D1 and A13/B13-class bits from t6): ALL 8 OFF = correct. Since d29wm10 (t6 A13/B13 class + model D1 route) had LED1/2/4 on, the model D1 route both fails D1 and disturbs A13/B13; t6 D1 bits fix both. d29wmT = first 8/8 image (echo PASS).
 ### 6z11u D29e-10 (D1 from the model, t6 as training data)
 - 14:10 t6_echo's D1 route split into hops with our tables. Everything already in the chip-wide table except the IO-tile tail:
@@ -2267,12 +2267,12 @@ d29wmT (d29wm6b + all D1 and A13/B13-class bits from t6): ALL 8 OFF = correct. S
   - The later row-25 model route (d29wm7/9/10) had the right head but a wrong tail (R4(17,25,19) -> R24(0,25,23) -> LI41, copied from another probe). With it, D1 stayed on and A13/B13 still came on (d29wm10), probably because (1837,171,0) was missing. Not separated further.
   - The A13/B13 single-probe paths shared R24(41,31,0) (6z11c). t6 and the joint probe give B13 its own path.
 - Still copied rather than modelled: B1/L3 fill-in bits from the joint probe difference (ledfix_joint.json, lumped per chain); the B13 joint path (taken from the joint probe, with hop codes from the tables); the D1 tail hop split, learned from t6 (one training design).
-### 6z11v LED check (user, 19 Dec 13:3x-14:15)
+### 6z11v LED check (visual, 19 Dec)
 d29wm11 (model; = d29wmT minus (1398,125,0),(1400,101,0)): LED1, LED2 ON. => those 2 bits are NOT dead leftovers; A13/B13 need them (likely a driver/select on their row-31 path). d29wm11 + the 2 bits = d29wmT (8/8 off).
 ### 6z11w D29e-11: the A13/B13 "fault" came from the last test byte
 - 14:15 echo4's LEDs show the last received byte (6c: "LEDs show the byte afterwards"). tools/uart_test2.py uses a fixed seed (random.seed(7)), and the last byte of the 518-byte stream is **0x06 = 0b00000110**. So after every board.sh echo test, a correct image shows **LED1 + LED2 ON**, all others off. After a plain SRAM load with no traffic, it shows all 8 off.
   - Images loaded by board.sh (echo test last): d29wm2, d29wm3, d29wm4, d29wm5D, d29wm6a, d29wm7, d29wm9, d29wm10, d29wm11. Plain loads: t6_echo, d29wm, d29wm6b, d29wmT. d29q is not an echo design (LEDs = RX level).
-  - Re-reading the user checks with this:
+  - Re-reading hand checks with this:
     - d29wm2, d29wm3, d29wm4: LED1+LED2 = correct, so all 8 LEDs were right already in d29wm2.
     - d29wm5D: LED6/LED7 on = B1/L3 not added in that image. d29wm6a: LED4 = D1 broken. d29wm6b (plain): LED4 = D1 broken.
     - d29wm7/9/10: LED4 on = wrong D1 tail.
@@ -2281,5 +2281,5 @@ d29wm11 (model; = d29wmT minus (1398,125,0),(1400,101,0)): LED1, LED2 ON. => tho
   - The A13/B13 searches in D29e-2..-9 chased the 0x06 pattern. Their findings still hold as such (shared-wire A13/B13 single-probe routes, the (615,114,2) pair, (1837,171,0) as a baseline bit), but none of them was an A13/B13 fault.
 - 14:16 d29wm11 reloaded with a plain SRAM load (no UART traffic) for a final optional look: expect all 8 off.
 - How to check LEDs from now on: either a plain load, or after board.sh expect the pattern 0x06 (LED1, LED2).
-### 6z11x LED check (user, 14:2x)
+### 6z11x LED check (visual, 19 Dec)
 d29wm11 plain load (no UART traffic): ALL 8 OFF. Confirmed final: echo4 with clock, pin cells and all IO routes (C11, D11, 8 LEDs) from models, echo PASS.
