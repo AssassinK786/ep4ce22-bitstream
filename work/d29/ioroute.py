@@ -51,8 +51,13 @@ def code(u, v):
     except (KeyError, TypeError): c = None
     if not c and f"{tuple(u)}|{tuple(v)}" in PC: c = [tuple(x) for x in PC[f"{tuple(u)}|{tuple(v)}"]]
     return c
+LABCTL = json.load(open(R + "/work/d34/labctl.json")) if os.path.exists(R + "/work/d34/labctl.json") else {}   # D34-2l: LAB control muxes (work/d34/labctl.py)
 def _code(u, v):
     u, v = tuple(u), tuple(v)
+    if v[0] in ("LAB_CONTROL_MUX", "BLK_CLK_LIM") or (v[0] == "LOCAL_INTERCONNECT" and u[0] == "BLK_CLK_LIM"):
+        e = LABCTL.get(f"{v[0]}|{v[3]}|{u[0]}|{u[3]}|{u[1]-v[1]}|{u[2]-v[2]}")
+        if not e or e["designs"] < 5: return None   # 3-design LI entries contradicted the far design
+        return [(CB[v[1]] + f,) + INV[LIN(*RW[v[2]]) + l] for f, l in e["bits"]]
     if u[0] == "IO_DATAIN":
         e = IOT.get(iokey(u, v)); return [tuple(x) for x in e["abs"]] if isinstance(e, dict) else None
     if v[0] == "R24" and v[1] == 0 and u[0] in ("R4", "C4"):   # D34-2h: core wire into an R24 at x = 0: its mux code from the chip table first

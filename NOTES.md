@@ -2439,3 +2439,13 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
   - **d34k PASS 3/3**.
   - Control **d34kz** (code of R4(42,8,20)->R4(39,8,18) cleared; this is one of the new x = 42 codes): **FAIL 3/3**.
   - The board was left on t6_echo.
+
+## D34-2l. LAB clock-enable path learned; far design down to 5 hops without a code (2026-12-20, 20:54-21:08; no Quartus, no board)
+- work/d34/labctl.py (20 s) learns, from the 56 training designs (train_d34), the mux bits of the LAB control nodes BLK_CLK_LIM i and LAB_CONTROL_MUX i, and of LI lines fed by BLK_CLK_LIM. Same rule as bulk_mux: a bit belongs to the node when it is 0 at every sampled LAB where the node is unused; the code of src -> node = the bits set at every LAB where the node is fed by that source. Output work/d34/labctl.json (relative frame/line in the LAB window).
+  - Examples: LI(x,y,8)->LAB_CONTROL_MUX(x,y,1) = (-8,30),(-2,31), 257 uses in 48 designs. LI 30->LCM 1 = (-10,31),(-2,31), 323 uses in 52 designs.
+  - BLK_CLK_BUF i -> BLK_CLK_LIM i has an empty code (fixed connection, nothing to set).
+- work/d29/ioroute.py: LABCTL lookup for these hop types, used only for entries seen in >= 5 designs. The LI(38,32,8) <- BLK_CLK_LIM(38,32,5) entry, (11,35) seen in 3 designs, was not confirmed by the far design (Quartus has no bit in that LI mux block there), so it stays unused.
+- Far design (farbuild.py): no-code hops 7 -> **5**. Bits **41 matched, 0 extra**, and the 1 bit of 2k that is in our code but not in Quartus's image (IO-tile C4(38,33,1)->LI(39,34,10)) remains. LI(38,32,8)->LAB_CONTROL_MUX(38,32,1) now matches Quartus (2/2); BLK_CLK_BUF->BLK_CLK_LIM is known to need no bits.
+- Still without a code (5): BLK_CLK_LIM(38,32,5)->LI(38,32,8) (see above), the edge-renumbered C4(12,1,50) in and out (2), and the R24 index 14 hops inside the JTAG rows (2). The JTAG-row R24 position rule and the C4(12,1,50) code conflict were not reached in this step.
+- iocodes.tab regenerated: **unchanged** (no iop probe uses a LAB clock enable). d29wm11 bit-identical. `make test` all pass; switch_check all identical.
+- Board test of the new far image: **pending** (the DE0 is in use by M010).
