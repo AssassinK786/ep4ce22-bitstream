@@ -52,8 +52,16 @@ def code(u, v):
     if not c and f"{tuple(u)}|{tuple(v)}" in PC: c = [tuple(x) for x in PC[f"{tuple(u)}|{tuple(v)}"]]
     return c
 LABCTL = json.load(open(R + "/work/d34/labctl.json")) if os.path.exists(R + "/work/d34/labctl.json") else {}   # D34-2l: LAB control muxes (work/d34/labctl.py)
+JR24 = json.load(open(R + "/work/d34/jtagr24.json")) if os.path.exists(R + "/work/d34/jtagr24.json") else {}   # D34-2l-b: R24 (9,y,i), y 18..21 (work/d34/jtagr24.py)
+def _jr(n):
+    """(9,y,i) R24 renumbered inside the JTAG rows -> its mux column X, else None"""
+    e = JR24.get(f"{n[2]},{n[3]}") if n[0] == "R24" and n[1] == 9 and 18 <= n[2] <= 21 else None
+    return e["X"] if e and not e.get("conflict") else None
 def _code(u, v):
     u, v = tuple(u), tuple(v)
+    if _jr(v) is not None:                                   # D34-2l-b: learned per (source type, dx, dy, idx), >= 2 designs
+        e = JR24[f"{v[2]},{v[3]}"]["codes"].get(f"{u[0]},{u[1]-v[1]},{u[2]-v[2]},{u[3]}")
+        return [(CB[_jr(v)] + f,) + INV[LIN(*RW[v[2]]) + l] for f, l in e[0]] if e else None
     if v[0] in ("LAB_CONTROL_MUX", "BLK_CLK_LIM") or (v[0] == "LOCAL_INTERCONNECT" and u[0] == "BLK_CLK_LIM"):
         e = LABCTL.get(f"{v[0]}|{v[3]}|{u[0]}|{u[3]}|{u[1]-v[1]}|{u[2]-v[2]}")
         if not e or e["designs"] < 5: return None   # 3-design LI entries contradicted the far design

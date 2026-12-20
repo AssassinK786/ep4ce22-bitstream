@@ -2449,3 +2449,17 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
 - Still without a code (5): BLK_CLK_LIM(38,32,5)->LI(38,32,8) (see above), the edge-renumbered C4(12,1,50) in and out (2), and the R24 index 14 hops inside the JTAG rows (2). The JTAG-row R24 position rule and the C4(12,1,50) code conflict were not reached in this step.
 - iocodes.tab regenerated: **unchanged** (no iop probe uses a LAB clock enable). d29wm11 bit-identical. `make test` all pass; switch_check all identical.
 - Board test of the new far image: **pending** (the DE0 is in use by M010).
+
+## D34-2l-b. R24 wires renumbered inside the JTAG rows (2026-12-20, 21:07-21:22; no Quartus, no board)
+- Inside the JTAG rows 18-21, Quartus names R24 wires (9, y, i) with i > 0. Their mux does not sit at x = 9. work/d34/nodebits.py and work/d34/jtagr24.py (14 s) take, per (node, source) seen in >= 2 training designs, the bits common to those designs and absent wherever the node is undriven, restricted to an R24 mux block (frames CB[X]-23..-20).
+- Every such node gives a clean 2-bit half-A code (-23,p),(-21 or -20,30) at a single column X. The mux column follows a fixed pattern: X = 2i + c with c = -3 (rows 20/21), -2 (row 19), 0 (row 18, i >= 14; 18,12 -> 24). Examples: 21,14 -> 27; 20,15 -> 29; 19,16 -> 32; 18,16 -> 32.
+  - 20 (y,i) entries, no column conflicts, work/d34/jtagr24.json.
+  - Example codes for R24(9,21,14): from R24 dx = 18 -> (-23,14),(-21,30) (3 designs); from R4(dx 17, idx 32) -> (-23,67),(-20,30) (5); from R4 idx 0 -> (-23,-2),(-21,30) (4).
+- work/d29/ioroute.py: a JTAG-row R24 destination takes its code from JR24 (per source type, dx, dy, index).
+- Far design: **R24(27,21,0) -> R24(9,21,14) now matches Quartus 2/2**. No-code hops 5 -> **4**. Bits **43 matched, 0 extra**, and the 1 IO-tile bit of 2k that is in our code but not in Quartus's image remains.
+- Still open:
+  - R24(9,21,14) as a source into C16(11,5,1): the chip table has no key for it, under either name tried (start x = 9 index 0, or the mux column). It needs the source side of the same renumbering learned from the training routes.
+  - C4(12,1,50) (edge-renumbered C4 at row 1; finest key conflicting): not reached.
+  - BLK_CLK_LIM -> LI(38,32,8): the 3-design entry contradicts the far design.
+- iocodes.tab regenerated: **unchanged** (no iop probe uses these R24s). d29wm11 bit-identical; `make test` all pass; switch_check all identical.
+- Board test of the far images: still pending (the DE0 is reserved for M010).
