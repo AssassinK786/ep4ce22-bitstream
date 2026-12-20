@@ -2283,3 +2283,61 @@ d29wm11 (model; = d29wmT minus (1398,125,0),(1400,101,0)): LED1, LED2 ON. => tho
 - How to check LEDs from now on: either a plain load, or after board.sh expect the pattern 0x06 (LED1, LED2).
 ### 6z11x LED check (visual, 19 Dec)
 d29wm11 plain load (no UART traffic): ALL 8 OFF. Confirmed final: echo4 with clock, pin cells and all IO routes (C11, D11, 8 LEDs) from models, echo PASS.
+
+## D34-1. Whole-chip training designs, first batch (2026-12-19, 20:05-20:50)
+- Goal: Quartus training designs spread over the whole chip so that every (wire type, offset, position class) is seen in >= 2 designs. New data only in work/d34/; tables shipped by the writer are unchanged.
+- Tools (new): work/d34/gen.py NAME SEED NFF NIN NOUT LOCAL makes a random LUT4/FF netlist. A ring keeps every FF alive, the other 3 inputs come from a +-LOCAL index window (LOCAL=0: anywhere), plus about 100 pins with no pin assignment so Quartus spreads them over the sides, and clk on R8. work/d34/run1.sh does gate, map/fit/asm/`cdb --back_annotate=routing` at nice 19, then logs to work/d34/runs.log. work/d34/cov.py measures link-key coverage, using the d28 key per pair, over train_all plus any new dirs (17 s).
+- Baseline (the 22 train_all designs, work/d34/cov_before.txt): 47,837 link keys, **9,540 seen in only one design**, 38,297 in >= 2. Destination position classes (type, x, y%4): 1,452, of which 59 are single. Weakest by dst type (keys >= 2 / total): R24 819/1204, C16 770/1255, BLOCK_INPUT_MUX 61/131 (the I/O side), LAB_CLK 94/199, SCLK_TO_ROWCLK_BUF 210/454.
+- 20:06 t0 = 4,000 FF, LOCAL=0 (fully random), 101 pins. Map about 1 min, placement 59 s, then the **router did not finish in 34 min**. Killed at 20:43 (own PID) under the 45-min task rule. No new data, so coverage after = baseline.
+- Lesson: a fully random netlist is unroutable in reasonable time. The next batches need locality: LOCAL of about 20-200 with mostly short and some long links, or LogicLock regions per group with a few long crossing nets for R24/C16, about 3-6k LEs per design, and a cap on fitter effort (e.g. FITTER_EFFORT "FAST FIT"). Time one design with LOCAL=50 before queuing a batch.
+
+## D34-1b. Local-connection designs with fast fit (2026-12-19, 20:44-21:20)
+- gen.py now also writes FITTER_EFFORT "FAST FIT".
+- l1 = 4,000 FF, LOCAL=50, seed 11, 101 pins (18 % of the LEs, 66 % of the pins). The full flow (map/fit/asm/cdb) took **45 s**, done 20:44:55, files in work/d34/l1.
+- Coverage (cov.py, the 22 train_all designs + l1): link keys 47,837 -> 48,035 (+198 new). Keys seen in one design only 9,540 -> 9,696, keys seen in >= 2 designs 38,297 -> 38,339. Destination position classes 1,452 -> 1,490 (+38), single 59 -> 94. So l1 reaches new places, but each of them needs a second design to confirm it.
+- Batch b1-b4 (8-12k FF, LOCAL 20/100/300/1000): it waited in the gate for M010's map/fit/sta from 20:47 to about 21:08. b1 (8,000 FF, LOCAL=20) was still in fast fit after 11 min at 21:20. I stopped my own queue and fitter by PID at the 45-min limit. b2-b4 never started.
+- Next: stay at about 4k FF (fit time grows steeply with size), run several seeds and LOCAL values back to back while the heavy slot is free, and add LogicLock-region cross nets for R24/C16.
+
+## D34-1c. 33 small designs back to back (2026-12-19, 22:12-22:47)
+- run1.sh gate in night mode: never two Quartus; it may run next to one other heavy job if load < 3 and MemAvailable > 2 GB. gen.py: env XF = share of inputs taken from anywhere (cross-chip nets). Queue work/d34/q.sh (stops when work/d34/STOP exists).
+- c101-c133: 4,000 FF, seed = name, LOCAL cycling 20/50/100/300, XF=0.02 on every third design, fast fit, 101 pins left unassigned. **33/33 ok, about 61 s each on average** (22:12-22:46, next to P5's OpenROAD). LogicLock regions are not done yet: XF cross nets were used instead.
+- cov.py on train_all (22) + l1 + c101..c133, saved in work/d34/cov_1c.txt:
+  - Link keys 47,837 -> **51,412** (+3,575). Seen in >= 2 designs 38,297 -> **40,552** (+2,255). Single 9,540 -> 10,860, because the new keys mostly have 1-2 probes.
+  - Destination position classes 1,452 -> **1,551** (+99). Single 59 -> 58.
+  - Keys seen in >= 2 designs per destination type: BLOCK_INPUT_MUX (I/O) 61 -> 462 (total keys 131 -> 804), R24 819 -> 1,174, C16 770 -> 1,227, LOCAL_INTERCONNECT 14,505 -> 14,862, C4 10,083 -> 10,363, R4 9,667 -> 9,900.
+  - Clock links did not change (LAB_CLK, SCLK_TO_ROWCLK_BUF, BLK_CLK_*): all designs use the same single clock.
+- Next: more seeds at XF 0.02-0.05, LogicLock regions, more clocks/PLL for clock-tree coverage, then D34-2 (rebuild the writer's tables from train_all + work/d34).
+
+## D34-2a. Route-code table rebuild with confirmed/single status (2026-12-20, 16:13-16:35) — blocked on compressed rbfs
+- work/d34/pack_d34.py OUT.tab learns the chip-wide table (bulk_predict.codes/keys, the same table ioroute.py and the writer's iocodes.tab are built from) and records, per key, the designs it was seen in and the codes seen. Status: C = one code in >= 2 designs, S = one design only, X = codes disagree. It writes cyc4re_mistral/models/routecodes_d34.tab (new file; longwire.tab, iocodes.tab and c4data are untouched; 1 min 40 s).
+- **Blocker:** all 34 work/d34 designs (l1, c101-c133) have *compressed* top.rbf files (246 KB instead of 718,569 bytes): gen.py lacked ON_CHIP_BITSTREAM_DECOMPRESSION OFF, which the old designs set. Their rcf files are fine (D34-1c link coverage stands), but the code bits cannot be read. The .sof files were kept, but their data is not a plain copy of the rbf, so they cannot be converted without Quartus. Fixed: gen.py now writes the setting. work/d34/sof2rbf.sh DIR... runs `quartus_cpf -c -o bitstream_compression=off top.sof top.rbf` (seconds each, gated, keeps top_c.rbf). That is a Quartus step, so it is left for the next task. pack_d34.py skips designs without an uncompressed rbf, so this run used the 22 old designs only.
+- Old table, finest-level keys (C / S / X): C16 1601/661/7, C4 14101/916/74, LOCAL_INTERCONNECT 16713/732/1, R24 1479/527/95, R4 7483/555/0. New = old until the rbfs are converted.
+- The 44 hand-listed echo I/O bits (echo4_wm11.tab SET/CLEAR lines) are 38 distinct bits. **23 of them are already produced by a confirmed (C) chip-table code** of a hop in iocodes.tab (old data): the jB13 joint path, the D1 R24/C16 bits, and the LED R4 bits. The rest (the D11 input-used pair, IO-tile bits, the always-set bit) need IO-tile codes, which are not in this table. For R24 destinations the check used the chip table, not R24C.
+- **D34-2a update (2026-12-20, 16:19-16:30): blocker cleared.** sof2rbf.sh converted all 34 designs (waited for M010's quartus_map, then about 1 s each). All 34 top.rbf files are 718,569 bytes. pack_d34.py rerun (1 min 50 s, log work/d34/pack_d34.log), table committed locally in cyc4re_mistral b07780c (tools/pack_d34.py, models/routecodes_d34.tab, 22 old + 34 new designs). Finest-level keys, confirmed / single / conflict, old -> new:
+  - C16 1601/661/7 -> **2095**/723/20
+  - C4 14101/916/74 -> **14259**/1023/74
+  - LOCAL_INTERCONNECT 16713/732/1 -> 16738/731/1
+  - R24 1479/527/95 -> **1931**/433/118
+  - R4 7483/555/0 -> **7568**/627/0
+  - Total confirmed 41,377 -> 42,591 (+1,214). Conflicts rose for R24 (+23) and C16 (+13): the long-wire codes the chip table cannot separate (the R24C/half-B code tables exist for these).
+- Echo bits: 22 of 38 now come from a confirmed code (23 before). (376,153,1) was gained. (615,114,2) and (618,131,2), from R24(16,23,0)->R24(0,23,21), were lost because the new designs show a second code for that key. These are R24 destinations, which the writer takes from R24C anyway.
+
+## D34-2b. Switching the C++ writer to the D34-trained tables: bit-identity check (2026-12-20, 17:01-17:13)
+- The writer reads learned route codes from exactly two files: models/longwire.tab (R24C/B27/C16 index, built by bulk_board from the training list) and models/iocodes.tab (IO hop codes, ioroute.code over bulk_predict.learn). C4/R4/LOCAL codes come from the plan, not from a table. Both files can be swapped by env (C4LONGWIRE, C4IOCODES), so no code change was needed.
+- Copies built in cyc4re_mistral (commit, local only): d34/longwire_pack_d34.py makes models/longwire_d34.tab (training = work/d34/train_d34.txt = train_all + 34 d34 designs; R24C/B27 rows still come from f27_rows*.json; 21 s). d34/ioroute_pack_d34.py makes models/iocodes_d34.tab (train.txt + 34 d34 designs; 29 s). The old pack reproduces the shipped iocodes.tab byte for byte. Differences from the shipped files: iocodes 3 of 712 hops (R24->C16 codes); longwire.tab about 6,100 diff lines (the C16 index grows).
+- d34/switch_check.sh (2.5 s) emits every build with the shipped tables and with the copies, then compares bit by bit:
+  - echo4, echo4_cm_io, echo6_npEs1, echo6_f6s4_cm, echo30_s1/s2/s3, cnt12u_c12s1, cnt12u_c12s2_cm, D31c_Zctrl_npEz1: **all identical, 0 bits**.
+  - d29wm11 (recipe echo4_wm11): identical, and identical to the board-proven work/d29wm11_open.rbf.
+  - Note: cnt12u_c12s2_cm (--clock-model) has the same sha as c12s1, as in cxx_emit_check. These builds use no R24/C16, so longwire is not exercised; the 3 changed IO hops are not in wm11's routes.
+- Chain images (longwire-test on the 10 longwire_check plans d26c2..d27i, 23,548 bits): **all BIT lines identical**. The only difference is in d27i: the C16 code lookup for hop 144 is now found (old table "none", new table a code). This is a lookup report line, not an emitted bit; the bit comes from the plan in both cases.
+- Switching the default would need: (1) move longwire_d34.tab/iocodes_d34.tab to longwire.tab/iocodes.tab, or point d31h/longwire_pack.py and ioroute_pack.py at train_d34.txt and regenerate; (2) refresh the Python references: cyc4re work/d29/ioroute.py reads work/bulk_board/train.txt and bulk_board.py reads train_all.txt, so longwire_check/ioroute_check/wm_check would report DIFFER until those lists include the d34 designs too; (3) make test plus the switch check; (4) a board test of a build that uses a changed C16/IO code (none of today's references do).
+
+## D34-2c. D34-trained tables are now the writer's default; board check of a new C16 code (2026-12-20, 17:20-17:36)
+- cyc4re_mistral: models/longwire.tab and models/iocodes.tab are now the D34-trained tables. The old ones are kept as *_pre_d34.tab. d31h/longwire_pack.py and longwire_dump.py read work/d34/train_d34.txt (train_all + 34 d34 designs). d31h/ioroute_pack.py, ioroute_dump.py and wm_check.sh set IOROUTE_TRAIN=work/d34/train_io_d34.txt (train.txt + 34 d34 designs). work/d29/ioroute.py reads that env (default unchanged: work/bulk_board/train.txt). Both packers regenerate the installed tables. The longwire line order needs PYTHONHASHSEED=0 (same set either way); longwire_d34.tab was synced to the default.
+- `make test` (8 min 11 s): **all checks pass**, including longwire_check (23,548 bits + 300 lookups), ioroute_check (116 routes, 3,740 bits), wm_check, cxx_emit_check (10 + d29wm11, the latter identical to the board image) and emit_branch_check. d34/switch_check.sh: all identical.
+- New code on the board: in the d27i chain image the hop R24(17,28,0)->C16(16,12,1) has code (12,48),(15,35) = absolute bits (580,168,1),(583,181,1). The pre-D34 table had no code for it ("none"); the D34 table gives exactly the bits the board-proven image carries.
+  - A rebuild of chain3 with D34 training (work/d34c_open.rbf, 21/21 hops, Quartus legality not checked) chose only C16 codes that the old table already had, so it was not used as the test image.
+- Board (SRAM load via openFPGALoader, DE0 + its FT232, t6_echo baseline before and after each image; log work/logs/d34_2c_board.txt, 17:34-17:36):
+  - **d34t** (= d27i, bits equal to what the D34-table writer emits): **PASS 3/3** (received 518).
+  - **d34z** (control: the two bits of that C16 code cleared): **FAIL 3/3** (received 0).
+  - Baselines PASS throughout. The board was left on t6_echo, so the LEDs show the last UART byte 0x06 (LED1+LED2).

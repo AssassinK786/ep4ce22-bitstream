@@ -11,7 +11,7 @@ import bulk_predict as P
 sys.argv = _argv
 from bulk_mux import CB, RW
 from wire_harvest import LIN
-TRAIN = open(R + "/work/bulk_board/train.txt").read().strip().split(",")
+TRAIN = open(os.environ.get("IOROUTE_TRAIN", R + "/work/bulk_board/train.txt")).read().replace(",", " ").split()   # D34-2c: IOROUTE_TRAIN = list file (default unchanged)
 P.learn_clip(TRAIN); T = P.learn(TRAIN)
 INV = {LIN(b, l): (b, l) for b in range(1, 296) for l in range(8)}
 IDX = collections.defaultdict(list); BAD = set()
