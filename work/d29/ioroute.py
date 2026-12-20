@@ -33,14 +33,18 @@ IOT = json.load(open(R + "/work/d29/iotile.json")) if os.path.exists(R + "/work/
 def absbits(v, rel):
     p = P.place(P.canon(v)); x, y, fr, b = p
     base = LIN(*RW[y]); out = []
+    cb = CB[x] if x in CB else CB[x + 1] - 35 if x == 22 and fr is not None and fr[0] == 13 and v[0] == "R4" else CB[x]   # D34-2h: R4 mux in the M9K column 22, counted from the right edge (as the C4 rule)
     for r in rel:
         if fr is not None: r = (fr[0] + r[0], b + r[1])
-        out.append((CB[x] + r[0],) + INV[base + r[1]])
+        out.append((cb + r[0],) + INV[base + r[1]])
     return out
 def iokey(u, v): return f"{u[0]}|{u[3]}|{u[1]-v[1]}|{u[2]-v[2]}|{v[0]}|{v[3]}|{v[1]%2}"
 PC = json.load(open(R + "/work/d29/probecodes.json")) if os.path.exists(R + "/work/d29/probecodes.json") else {}
 OVR = json.load(open(R + "/work/d29/hopcodes_t6.json")) if os.path.exists(R + "/work/d29/hopcodes_t6.json") else {}  # per-hop codes split from t6_echo's D1 route (D29e-10); preferred over lumped IO-tile codes
+# D34-2h: B13 IO-tile entry of the joint route, learned from the 7 iop probes that use it (all 3 bits on in all 7; (2249,280,0) in no other probe, the other two in 2 and 5)
+IOT_D34H = {"('LOCAL_INTERCONNECT', 50, 34, 14)|('BLOCK_INPUT_MUX', 50, 34, 14)": [(2249, 280, 0), (2263, 278, 0), (2266, 279, 0)]}
 def code(u, v):
+    if f"{tuple(u)}|{tuple(v)}" in IOT_D34H: return list(IOT_D34H[f"{tuple(u)}|{tuple(v)}"])
     if f"{tuple(u)}|{tuple(v)}" in OVR: return [tuple(x) for x in OVR[f"{tuple(u)}|{tuple(v)}"]]
     try: c = _code(u, v)
     except (KeyError, TypeError): c = None
@@ -50,6 +54,13 @@ def _code(u, v):
     u, v = tuple(u), tuple(v)
     if u[0] == "IO_DATAIN":
         e = IOT.get(iokey(u, v)); return [tuple(x) for x in e["abs"]] if isinstance(e, dict) else None
+    if v[0] == "R24" and v[1] == 0 and u[0] in ("R4", "C4"):   # D34-2h: core wire into an R24 at x = 0: its mux code from the chip table first
+        for k in P.keys(v, u):                               # finest seen key (canon names), one code only, seen >= 2 times
+            if k in T:
+                if len(T[k]) == 1 and next(iter(T[k].values())) >= 2:
+                    try: return absbits(v, next(iter(T[k])))
+                    except (KeyError, TypeError): pass
+                break
     if v[1] == 0:                                            # 6z10: left IO column (frames from 0, lines relative to the row)
         e = IOT.get(iokey(u, v)); return [tuple((f,) + INV[LIN(*RW[v[2]]) + d]) for f, d in e] if e is not None else None
     if v[2] == 34 or v[0] == "BLOCK_INPUT_MUX":
