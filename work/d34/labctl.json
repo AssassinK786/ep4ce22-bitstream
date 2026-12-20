@@ -1,0 +1,1516 @@
+{
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|32|0|0": {
+"n": 272,
+"designs": 51,
+"bits": [
+[
+-9,
+31
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|30|0|0": {
+"n": 301,
+"designs": 30,
+"bits": [
+[
+-10,
+34
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_LINE|15|0|0": {
+"n": 40,
+"designs": 30,
+"bits": [
+[
+-11,
+31
+],
+[
+-3,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|25|0|0": {
+"n": 226,
+"designs": 27,
+"bits": [
+[
+-7,
+34
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|20|0|0": {
+"n": 198,
+"designs": 25,
+"bits": [
+[
+-4,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|14|0|0": {
+"n": 20,
+"designs": 15,
+"bits": [
+[
+-6,
+34
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|1|0|0": {
+"n": 238,
+"designs": 32,
+"bits": [
+[
+-5,
+35
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|32|0|0": {
+"n": 314,
+"designs": 32,
+"bits": [
+[
+-9,
+34
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|7|0|0": {
+"n": 253,
+"designs": 44,
+"bits": [
+[
+-9,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|29|0|0": {
+"n": 220,
+"designs": 25,
+"bits": [
+[
+-6,
+34
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|8|0|0": {
+"n": 55,
+"designs": 29,
+"bits": [
+[
+-7,
+30
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|15|0|0": {
+"n": 186,
+"designs": 45,
+"bits": [
+[
+-12,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|24|0|0": {
+"n": 268,
+"designs": 48,
+"bits": [
+[
+-7,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|8|0|0": {
+"n": 257,
+"designs": 48,
+"bits": [
+[
+-8,
+30
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|6|0|0": {
+"n": 246,
+"designs": 44,
+"bits": [
+[
+-9,
+30
+]
+]
+},
+"BLK_CLK_LIM|2|BLK_CLK_BUF|2|0|0": {
+"n": 13,
+"designs": 5,
+"bits": []
+},
+"LAB_CONTROL_MUX|0|LOCAL_LINE|5|0|0": {
+"n": 51,
+"designs": 32,
+"bits": [
+[
+-4,
+30
+],
+[
+-3,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|8|0|0": {
+"n": 12,
+"designs": 11,
+"bits": [
+[
+-7,
+35
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|12|0|0": {
+"n": 267,
+"designs": 49,
+"bits": [
+[
+-7,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|9|0|0": {
+"n": 291,
+"designs": 51,
+"bits": [
+[
+-8,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|14|0|0": {
+"n": 239,
+"designs": 42,
+"bits": [
+[
+-12,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|10|0|0": {
+"n": 235,
+"designs": 28,
+"bits": [
+[
+-12,
+35
+],
+[
+-3,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|37|0|0": {
+"n": 280,
+"designs": 28,
+"bits": [
+[
+-11,
+34
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|37|0|0": {
+"n": 243,
+"designs": 43,
+"bits": [
+[
+-11,
+31
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|16|0|0": {
+"n": 259,
+"designs": 28,
+"bits": [
+[
+-5,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|27|0|0": {
+"n": 227,
+"designs": 45,
+"bits": [
+[
+-11,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|26|0|0": {
+"n": 264,
+"designs": 43,
+"bits": [
+[
+-6,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|8|0|0": {
+"n": 195,
+"designs": 24,
+"bits": [
+[
+-8,
+35
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|11|0|0": {
+"n": 260,
+"designs": 28,
+"bits": [
+[
+-8,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|36|0|0": {
+"n": 274,
+"designs": 29,
+"bits": [
+[
+-11,
+35
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|31|0|0": {
+"n": 302,
+"designs": 51,
+"bits": [
+[
+-9,
+30
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|14|0|0": {
+"n": 260,
+"designs": 28,
+"bits": [
+[
+-12,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|17|0|0": {
+"n": 233,
+"designs": 31,
+"bits": [
+[
+-10,
+35
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|0|0|0": {
+"n": 264,
+"designs": 31,
+"bits": [
+[
+-10,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|22|0|0": {
+"n": 200,
+"designs": 27,
+"bits": [
+[
+-11,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|6|0|0": {
+"n": 247,
+"designs": 27,
+"bits": [
+[
+-9,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|31|0|0": {
+"n": 269,
+"designs": 33,
+"bits": [
+[
+-9,
+35
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|35|0|0": {
+"n": 176,
+"designs": 41,
+"bits": [
+[
+-12,
+31
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_LINE|3|0|0": {
+"n": 38,
+"designs": 28,
+"bits": [
+[
+-5,
+31
+],
+[
+-3,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|29|0|0": {
+"n": 237,
+"designs": 45,
+"bits": [
+[
+-6,
+31
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|3|0|0": {
+"n": 201,
+"designs": 41,
+"bits": [
+[
+-5,
+30
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|35|0|0": {
+"n": 273,
+"designs": 29,
+"bits": [
+[
+-12,
+34
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_LINE|11|0|0": {
+"n": 43,
+"designs": 31,
+"bits": [
+[
+-12,
+31
+],
+[
+-3,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|18|0|0": {
+"n": 243,
+"designs": 29,
+"bits": [
+[
+-5,
+34
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|16|0|0": {
+"n": 216,
+"designs": 42,
+"bits": [
+[
+-5,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|4|0|0": {
+"n": 60,
+"designs": 37,
+"bits": [
+[
+-9,
+30
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|21|0|0": {
+"n": 216,
+"designs": 29,
+"bits": [
+[
+-4,
+35
+],
+[
+-2,
+34
+]
+]
+},
+"LOCAL_INTERCONNECT|34|BLK_CLK_LIM|2|0|0": {
+"n": 5,
+"designs": 3,
+"bits": [
+[
+-13,
+35
+],
+[
+7,
+33
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|7|0|0": {
+"n": 198,
+"designs": 32,
+"bits": [
+[
+-9,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|24|0|0": {
+"n": 274,
+"designs": 28,
+"bits": [
+[
+-7,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|13|0|0": {
+"n": 261,
+"designs": 31,
+"bits": [
+[
+-8,
+34
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|23|0|0": {
+"n": 269,
+"designs": 46,
+"bits": [
+[
+-7,
+30
+],
+[
+-2,
+31
+]
+]
+},
+"LOCAL_INTERCONNECT|8|BLK_CLK_LIM|3|0|0": {
+"n": 6,
+"designs": 2,
+"bits": [
+[
+13,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_LINE|11|0|0": {
+"n": 26,
+"designs": 17,
+"bits": [
+[
+-12,
+34
+],
+[
+-3,
+35
+]
+]
+},
+"BLK_CLK_LIM|3|BLK_CLK_BUF|3|0|0": {
+"n": 7,
+"designs": 3,
+"bits": []
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|2|0|0": {
+"n": 154,
+"designs": 43,
+"bits": [
+[
+-5,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|22|0|0": {
+"n": 165,
+"designs": 36,
+"bits": [
+[
+-11,
+30
+]
+]
+},
+"LOCAL_INTERCONNECT|8|BLK_CLK_LIM|5|0|0": {
+"n": 22,
+"designs": 3,
+"bits": [
+[
+11,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|34|0|0": {
+"n": 239,
+"designs": 28,
+"bits": [
+[
+-12,
+35
+],
+[
+-3,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|12|0|0": {
+"n": 238,
+"designs": 30,
+"bits": [
+[
+-7,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|28|0|0": {
+"n": 266,
+"designs": 42,
+"bits": [
+[
+-6,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|25|0|0": {
+"n": 260,
+"designs": 49,
+"bits": [
+[
+-7,
+31
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|30|0|0": {
+"n": 323,
+"designs": 52,
+"bits": [
+[
+-10,
+31
+],
+[
+-2,
+31
+]
+]
+},
+"LOCAL_INTERCONNECT|7|BLK_CLK_LIM|2|0|0": {
+"n": 8,
+"designs": 3,
+"bits": [
+[
+13,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|27|0|0": {
+"n": 259,
+"designs": 26,
+"bits": [
+[
+-11,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_LINE|13|0|0": {
+"n": 26,
+"designs": 21,
+"bits": [
+[
+-11,
+35
+],
+[
+-3,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|0|0|0": {
+"n": 32,
+"designs": 20,
+"bits": [
+[
+-8,
+35
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|9|0|0": {
+"n": 239,
+"designs": 33,
+"bits": [
+[
+-8,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|3|0|0": {
+"n": 246,
+"designs": 29,
+"bits": [
+[
+-5,
+35
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|19|0|0": {
+"n": 267,
+"designs": 26,
+"bits": [
+[
+-4,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|36|0|0": {
+"n": 211,
+"designs": 40,
+"bits": [
+[
+-11,
+30
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|26|0|0": {
+"n": 207,
+"designs": 28,
+"bits": [
+[
+-6,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|17|0|0": {
+"n": 232,
+"designs": 49,
+"bits": [
+[
+-10,
+30
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|28|0|0": {
+"n": 296,
+"designs": 30,
+"bits": [
+[
+-6,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|0|0|0": {
+"n": 298,
+"designs": 50,
+"bits": [
+[
+-10,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|33|0|0": {
+"n": 204,
+"designs": 42,
+"bits": [
+[
+-4,
+31
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_LINE|15|0|0": {
+"n": 37,
+"designs": 22,
+"bits": [
+[
+-11,
+34
+],
+[
+-3,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|4|0|0": {
+"n": 264,
+"designs": 30,
+"bits": [
+[
+-10,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|23|0|0": {
+"n": 199,
+"designs": 27,
+"bits": [
+[
+-7,
+35
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|2|0|0": {
+"n": 250,
+"designs": 31,
+"bits": [
+[
+-5,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_LINE|2|0|0": {
+"n": 37,
+"designs": 24,
+"bits": [
+[
+-10,
+34
+],
+[
+-3,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|2|0|0": {
+"n": 66,
+"designs": 40,
+"bits": [
+[
+-10,
+31
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|20|0|0": {
+"n": 176,
+"designs": 33,
+"bits": [
+[
+-4,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|10|0|0": {
+"n": 189,
+"designs": 42,
+"bits": [
+[
+-12,
+30
+],
+[
+-3,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|34|0|0": {
+"n": 221,
+"designs": 46,
+"bits": [
+[
+-12,
+30
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|11|0|0": {
+"n": 292,
+"designs": 49,
+"bits": [
+[
+-8,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|1|0|0": {
+"n": 39,
+"designs": 20,
+"bits": [
+[
+-8,
+34
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|14|0|0": {
+"n": 82,
+"designs": 44,
+"bits": [
+[
+-6,
+31
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|5|0|0": {
+"n": 218,
+"designs": 44,
+"bits": [
+[
+-10,
+30
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|10|0|0": {
+"n": 27,
+"designs": 24,
+"bits": [
+[
+-6,
+35
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|13|0|0": {
+"n": 304,
+"designs": 48,
+"bits": [
+[
+-8,
+31
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|1|0|0": {
+"n": 211,
+"designs": 43,
+"bits": [
+[
+-5,
+30
+],
+[
+-3,
+30
+]
+]
+},
+"BLK_CLK_LIM|5|BLK_CLK_BUF|5|0|0": {
+"n": 24,
+"designs": 5,
+"bits": []
+},
+"LAB_CONTROL_MUX|3|LOCAL_INTERCONNECT|33|0|0": {
+"n": 199,
+"designs": 25,
+"bits": [
+[
+-4,
+34
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|10|0|0": {
+"n": 81,
+"designs": 40,
+"bits": [
+[
+-6,
+30
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|6|0|0": {
+"n": 20,
+"designs": 14,
+"bits": [
+[
+-4,
+34
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_INTERCONNECT|4|0|0": {
+"n": 288,
+"designs": 48,
+"bits": [
+[
+-10,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|19|0|0": {
+"n": 231,
+"designs": 39,
+"bits": [
+[
+-4,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|21|0|0": {
+"n": 190,
+"designs": 37,
+"bits": [
+[
+-4,
+30
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|3|0|0": {
+"n": 24,
+"designs": 21,
+"bits": [
+[
+-5,
+34
+],
+[
+-2,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|15|0|0": {
+"n": 221,
+"designs": 24,
+"bits": [
+[
+-12,
+34
+]
+]
+},
+"BLK_CLK_LIM|1|BLK_CLK_BUF|1|0|0": {
+"n": 9,
+"designs": 2,
+"bits": [
+[
+12,
+30
+]
+]
+},
+"BLK_CLK_LIM|4|BLK_CLK_BUF|4|0|0": {
+"n": 6,
+"designs": 2,
+"bits": []
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|9|0|0": {
+"n": 27,
+"designs": 21,
+"bits": [
+[
+-7,
+34
+],
+[
+-2,
+35
+]
+]
+},
+"LOCAL_INTERCONNECT|7|BLK_CLK_LIM|1|0|0": {
+"n": 9,
+"designs": 2,
+"bits": [
+[
+12,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|1|0|0": {
+"n": 73,
+"designs": 40,
+"bits": [
+[
+-8,
+31
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_INTERCONNECT|5|0|0": {
+"n": 263,
+"designs": 29,
+"bits": [
+[
+-10,
+35
+],
+[
+-3,
+35
+]
+]
+},
+"LOCAL_INTERCONNECT|8|BLK_CLK_LIM|4|0|0": {
+"n": 5,
+"designs": 2,
+"bits": [
+[
+12,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_INTERCONNECT|18|0|0": {
+"n": 215,
+"designs": 43,
+"bits": [
+[
+-5,
+31
+],
+[
+-3,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|9|0|0": {
+"n": 86,
+"designs": 42,
+"bits": [
+[
+-7,
+31
+],
+[
+-2,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_LINE|4|0|0": {
+"n": 18,
+"designs": 16,
+"bits": [
+[
+-9,
+35
+],
+[
+-3,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|12|0|0": {
+"n": 80,
+"designs": 39,
+"bits": [
+[
+-6,
+30
+],
+[
+-2,
+31
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|0|0|0": {
+"n": 63,
+"designs": 35,
+"bits": [
+[
+-8,
+30
+],
+[
+-2,
+30
+]
+]
+},
+"LOCAL_INTERCONNECT|33|BLK_CLK_LIM|1|0|0": {
+"n": 1,
+"designs": 1,
+"bits": [
+[
+-14,
+30
+],
+[
+11,
+-35
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_LINE|13|0|0": {
+"n": 58,
+"designs": 34,
+"bits": [
+[
+-11,
+30
+],
+[
+-3,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|5|0|0": {
+"n": 27,
+"designs": 20,
+"bits": [
+[
+-4,
+35
+],
+[
+-2,
+35
+]
+]
+},
+"LOCAL_INTERCONNECT|34|BLK_CLK_LIM|4|0|0": {
+"n": 2,
+"designs": 1,
+"bits": [
+[
+-14,
+35
+],
+[
+-11,
+32
+]
+]
+},
+"LAB_CONTROL_MUX|0|LOCAL_LINE|6|0|0": {
+"n": 50,
+"designs": 29,
+"bits": [
+[
+-4,
+31
+],
+[
+-3,
+30
+]
+]
+},
+"LAB_CONTROL_MUX|3|LOCAL_LINE|12|0|0": {
+"n": 18,
+"designs": 11,
+"bits": [
+[
+-6,
+35
+],
+[
+-2,
+34
+]
+]
+},
+"LAB_CONTROL_MUX|2|LOCAL_LINE|7|0|0": {
+"n": 33,
+"designs": 19,
+"bits": [
+[
+-9,
+34
+],
+[
+-3,
+35
+]
+]
+},
+"LAB_CONTROL_MUX|1|LOCAL_LINE|7|0|0": {
+"n": 72,
+"designs": 39,
+"bits": [
+[
+-9,
+31
+],
+[
+-2,
+30
+]
+]
+},
+"LOCAL_INTERCONNECT|34|BLK_CLK_LIM|5|0|0": {
+"n": 2,
+"designs": 2,
+"bits": [
+[
+-15,
+35
+],
+[
+7,
+33
+]
+]
+},
+"LOCAL_INTERCONNECT|33|BLK_CLK_LIM|3|0|0": {
+"n": 1,
+"designs": 1,
+"bits": [
+[
+-13,
+30
+]
+]
+}
+}
