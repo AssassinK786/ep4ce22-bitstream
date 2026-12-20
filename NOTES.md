@@ -2424,3 +2424,18 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
   - Control **d34jz** (whole code of hop LE_BUFFER(45,8,2)->R4(42,8,20) cleared): **FAIL 3/3** (received 0).
   - The board was left on t6_echo.
 - So the table codes we have hold on a second, far-apart design, but the composer used for I/O routes does not yet cover long wires. Next (2k): let ioroute.code fall back to the longwire.tab lookups (R24C / C16 index) and the bulk_predict canon for edge-renumbered wires, rerun farbuild until there are 0 no-code route hops, then board-test again.
+
+## D34-2k. Long-wire and memory-column hops in the route model; far echo from tables (2026-12-20, 20:15-20:28)
+- work/d29/ioroute.py:
+  - Fallback (IOROUTE_FALLBACK=0 disables): when no other rule gives a code, use the finest seen chip-table key (canonical names, any level) if it has exactly one code seen >= 2 times, without frame -27 bits. R24 destinations try R24C first, then this fallback.
+  - absbits: a mux whose frames are >= 12 (the right-side muxes) and that falls in a column with no LAB base (M9K x = 22, and x = 42) is placed from the next column's base - 35. This generalises the 2h rule, and it now also covers absolute-frame codes (C16).
+- Far design (farbuild.py, 29 non-clock hops): no-code hops 11 -> **7**. Bits **39 matched, 0 extra**, 1 bit in our code but not in Quartus's image. Newly coded and matching Quartus: C16(42,9,0)->C16(42,25,0), C16(42,25,0)->R4(39,32,33), R4(39,8,18)->C16(42,9,0), R4(42,8,20)->R4(39,8,18) (all at the x = 42 column).
+- Still without a code:
+  - Clock enable: BLK_CLK_BUF->BLK_CLK_LIM->LI(38,32,8)->LAB_CONTROL_MUX (3 hops). This is LAB control setting, not a route; the clock/LAB models do not cover it yet.
+  - Edge/JTAG cases: LE_BUFFER(12,5,6)->C4(12,1,50) and C4(12,1,50)->R24(13,3,0) (edge-renumbered C4 at row 1; its finest key has conflicting codes); R24(27,21,0)->R24(9,21,14) and R24(9,21,14)->C16(11,5,1) (R24 index 14 at x = 9 inside the JTAG rows 18-21: place() gives no position).
+- The bit in our code but not in Quartus's image: C4(38,33,1)->LI(39,34,10) has the 4-bit IO-tile code (1875,289,0),(1876,289,0),(1892,290,0),(1894,291,0), and Quartus does not set (1875,289,0) here. No iop probe uses this hop, so the code is a lumped IO-tile entry that cannot be checked yet; it needs a probe with this exact hop. It did not affect the board.
+- iocodes.tab regenerated: **3 hops changed** (C4(24,13,1)->C16(24,0,4) and R4(13,30,17)->R4(10,30,20) went from no code to a code; R4(14,32,20)->R4(10,32,22) changed code). 707 codes, 5 unknown. **All 3 confirmed by the iop probes that use them** (0 contradicted). d29wm11 bit-identical. `make test` all pass; switch_check all identical (iocodes_d34.tab refreshed).
+- Board (SRAM, FT232 checked, t6_echo baseline before/after, 9600 baud; log work/logs/d34_2k_board.txt):
+  - **d34k PASS 3/3**.
+  - Control **d34kz** (code of R4(42,8,20)->R4(39,8,18) cleared; this is one of the new x = 42 codes): **FAIL 3/3**.
+  - The board was left on t6_echo.

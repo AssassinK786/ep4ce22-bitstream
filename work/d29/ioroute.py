@@ -33,7 +33,8 @@ IOT = json.load(open(R + "/work/d29/iotile.json")) if os.path.exists(R + "/work/
 def absbits(v, rel):
     p = P.place(P.canon(v)); x, y, fr, b = p
     base = LIN(*RW[y]); out = []
-    cb = CB[x] if x in CB else CB[x + 1] - 35 if x == 22 and fr is not None and fr[0] == 13 and v[0] == "R4" else CB[x]   # D34-2h: R4 mux in the M9K column 22, counted from the right edge (as the C4 rule)
+    fmin = min((fr[0] + r[0]) if fr is not None else r[0] for r in rel) if rel else 0
+    cb = CB[x] if x in CB else CB[x + 1] - 35 if fmin >= 12 and x + 1 in CB else CB[x]   # D34-2h/2k: right-side mux (frames >= 12) of a wire in a non-LAB column (M9K x=22, x=42), counted from the next column's base
     for r in rel:
         if fr is not None: r = (fr[0] + r[0], b + r[1])
         out.append((cb + r[0],) + INV[base + r[1]])
@@ -67,8 +68,16 @@ def _code(u, v):
         e = IOT.get(iokey(u, v)); return [tuple((CB[v[1]] + f,) + INV[LIN(*RW[33]) + d]) for f, d in e] if e is not None else None
     if v[0] == "R24":
         c = R24C.get((u[0], u[3], u[1] - v[1], u[2] - v[2], v[1], v[2] % 2))
-        return absbits(v, c) if c else None
+        if c: return absbits(v, c)
+        if os.environ.get("IOROUTE_FALLBACK", "1") == "0": return None   # D34-2k: else the chip-table fallback below (half-A codes only)
     for l, lv in enumerate(P.LEVELS[v[0]]):
         for st, dx, dy, si, c in IDX.get((v[0], v[3], l, lv(v)), ()):
             if (st, v[1] + dx, v[2] + dy, si) == u: return absbits(v, c)
+    if os.environ.get("IOROUTE_FALLBACK", "1") != "0":   # D34-2k: finest seen chip-table key (canon names, any level), one code seen >= 2 times
+        for k in P.keys(v, u):
+            if k in T:
+                if len(T[k]) == 1 and next(iter(T[k].values())) >= 2:
+                    c = next(iter(T[k]))
+                    if not any(q[0] == -27 for q in c): return absbits(v, c)
+                break
     return None
