@@ -2463,3 +2463,8 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
   - BLK_CLK_LIM -> LI(38,32,8): the 3-design entry contradicts the far design.
 - iocodes.tab regenerated: **unchanged** (no iop probe uses these R24s). d29wm11 bit-identical; `make test` all pass; switch_check all identical.
 - Board test of the far images: still pending (the DE0 is reserved for M010).
+- **Board, D34-2l-b far images** (SRAM, no loader running and /dev/ttyUSB0 free before the start, t6_echo baseline before/after each image, 9600 baud; log work/logs/d34_2lb_board.txt):
+  - **d34lb** (2l-b tables): **PASS 3/3**. Its sha 29d53d67 is the same as d34j/d34k, because every code matches Quartus, so this also covers the d34k/d34l state.
+  - Control **d34lbz** (code of the new JTAG-row hop R24(27,21,0)->R24(9,21,14) cleared): **FAIL 3/3** (received 0).
+  - Control **d34lbc** (code of the new LAB-control hop LI(38,32,8)->LAB_CONTROL_MUX(38,32,1) cleared): **FAIL 3/3** (received 0). This control mux drives the TX register (38,32), so with its select cleared the echo stops.
+  - The board was left on t6_echo.
