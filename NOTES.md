@@ -2341,3 +2341,17 @@ d29wm11 plain load (no UART traffic): ALL 8 OFF. Confirmed final: echo4 with clo
   - **d34t** (= d27i, bits equal to what the D34-table writer emits): **PASS 3/3** (received 518).
   - **d34z** (control: the two bits of that C16 code cleared): **FAIL 3/3** (received 0).
   - Baselines PASS throughout. The board was left on t6_echo, so the LEDs show the last UART byte 0x06 (LED1+LED2).
+
+## D34-2d. Echo image: hand-listed I/O bits replaced by table hop codes (2026-12-20, 17:37-17:56)
+- C++ writer (cyc4re_mistral libcyclone4/emit.cc): new recipe ops `HOPSET` / `HOPCLR ut ux uy ui vt vx vy vi` set or clear one hop's code from models/iocodes.tab (error if the hop has no code). d34/mk_wm11t.py rewrites the recipe: in each hand SET/CLEAR group, every iocodes hop whose whole code lies inside the group's bits replaces those bits.
+- Result: **22 of the 44 hand lines** are now 12 hop ops:
+  - jB13 joint path: 6 bits, 4 HOPSET (LE_BUFFER(38,31,6)->R4(39,31,3)->R4(43,31,5)->R4(47,31,8)->C4(49,32,6)).
+  - jB13 guessed bits: 2 bits, 1 HOPCLR.
+  - Old D1 route: 11 bits, 5 HOPCLR (R24/C16 hops).
+  - RX branch: 3 bits, 2 HOPCLR.
+  - The image is **bit-identical to work/d29wm11_open.rbf** (sha 4f81bedc4238).
+- **22 remain hand-listed:** D11 "input used" 2, ledfix_joint 11, D1 old route 4, jB13 joint 2, jB13 guessed 2, baseline 1. Why they stay: no iocodes hop code lies inside these bits. The pin-model bits (D11, baseline) are not hop codes at all. ledfix_joint and the rest are IO-tile or partial bits: e.g. (376,153,1) has a confirmed chip-table code, but the iocodes hop code that contains it carries other bits too.
+- Default: recipe echo4_wm11 is now the table version; the old one is kept as echo4_wm11_hand.{tab,hops}. `make test` (5 min 56 s): all pass, including cxx_emit_check "ALL 10 + d29wm11 IDENTICAL".
+- Board (SRAM, DE0 FT232 checked first, t6_echo baseline before and after; log work/logs/d34_2d_board.txt):
+  - **d34e** (table-built echo, = d29wm11 bits): **PASS 3/3**.
+  - Control **d34f** (one table bit (1874,120,0) of hop LE_BUFFER(38,31,6)->R4(39,31,3) cleared): UART **PASS 3/3**, as expected. The table SET bits all lie on the B13/LED2 route; no table bit is on the UART path. So the control can only show on the LEDs: after its echo (last byte 0x06) LED2 should be off (correct image: LED1+LED2). d34f was left loaded for that visual check.
