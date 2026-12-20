@@ -2355,3 +2355,25 @@ d29wm11 plain load (no UART traffic): ALL 8 OFF. Confirmed final: echo4 with clo
 - Board (SRAM, DE0 FT232 checked first, t6_echo baseline before and after; log work/logs/d34_2d_board.txt):
   - **d34e** (table-built echo, = d29wm11 bits): **PASS 3/3**.
   - Control **d34f** (one table bit (1874,120,0) of hop LE_BUFFER(38,31,6)->R4(39,31,3) cleared): UART **PASS 3/3**, as expected. The table SET bits all lie on the B13/LED2 route; no table bit is on the UART path. So the control can only show on the LEDs: after its echo (last byte 0x06) LED2 should be off (correct image: LED1+LED2). d34f was left loaded for that visual check.
+
+### D34-2d LED re-check (visual, 20 Dec ~17:55)
+d34f (control) after the earlier echo test: all 8 LEDs on. Reloaded d34f + one 0x06 byte (echo returned 0x00): all 8 on. Reloaded d34e (correct, 4f81bedc) + one 0x06 byte (echo 0x00): all 8 on too. So a single byte right after load does not reproduce the board.sh state (LED1+LED2); the LED comparison is inconclusive. Redo with the full board.sh echo run for each image before reading LEDs.
+
+### D34-2d LED redo (visual, 20 Dec ~17:58, full 9600-baud uart_test2 run before each reading)
+Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
+- d34e (correct, 4f81bedc): echo 518/518 PASS, last byte 0x06 -> LED1+LED2 on (method proven).
+- d34f (control, table bit (1874,120,0) of LE_BUFFER(38,31,6)->R4(39,31,3) cleared): echo 518/518 PASS -> LED1+LED2 on, same as correct.
+=> clearing that one bit has no visible effect on LED2: the bit is redundant for this route (or the LED path is driven another way). The control does not test the table bits. Next: a design that sends UART through those LED2-route hops (D34-2e), and/or clear the whole hop code instead of one bit.
+
+## D34-2e. UART echo routed through the table hops of D34-2d: board PASS, whole-hop control FAIL (2026-12-20, 17:58-18:05)
+- Design work/d34/loop: D11 (rx) -> FF r3 at (38,31) -> pad B13 through `cycloneive_io_obuf` (OE from a register) -> the same pad read back through `cycloneive_io_ibuf` -> FF r0 at (38,32) -> C11 (tx). With a plain inout, or with (* keep *), Quartus folds the pad loop into an internal net; the explicit IO buffer primitives keep it.
+- The r3 -> pad net was forced via top.rcf onto the D34-2d hops LE_BUFFER(38,31,6) -> R4(39,31,3) -> R4(43,31,5) -> R4(47,31,8) -> C4(49,32,6) -> LI/BIM(50,34,14). Quartus fit legal, so the echo signal now passes through exactly these 4 table hops.
+- Table code: libcyclone4 route_bits for the 4 hops (via ioroute-test ROUTE input, the same composer that the recipe op HOPSET calls) gives 6 bits: (1874,120,0) (1876,121,0) (2004,119,0) (2145,110,0) (2146,111,0) (2255,93,0). All 6 are 1 in Quartus's image.
+- Images:
+  - **d34l**: the Quartus image with those 6 bits cleared and then set from the table code. Byte-identical to Quartus's image (work/d34lq_open.rbf).
+  - **d34lz** (control): the whole code of hop R4(43,31,5)->R4(47,31,8) cleared (2 bits).
+- Board (SRAM, DE0 FT232 checked first, t6_echo baseline before and after, uart_test2.py at 9600 baud; log work/logs/d34_2e_board.txt, 18:03-18:05):
+  - **d34l PASS 3/3** (received 518).
+  - **d34lz FAIL 3/3** (received 0).
+  - Baselines PASS. The board was left on t6_echo.
+- Conclusion: the D34-2d table hop codes carry a live UART signal; a wrong (missing) code breaks the echo.
