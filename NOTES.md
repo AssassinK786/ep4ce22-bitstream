@@ -2377,3 +2377,16 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
   - **d34lz FAIL 3/3** (received 0).
   - Baselines PASS. The board was left on t6_echo.
 - Conclusion: the D34-2d table hop codes carry a live UART signal; a wrong (missing) code breaks the echo.
+
+## D34-2f. Pin-model bits into the C++ I/O model; the remaining hand lines classified (2026-12-20, 18:08-18:20)
+- libcyclone4/io.{h,cc}: `c4io::input_used(d, {"D11"})` sets the 2 input-used CRAM bits (2306,295,0) and (2309,295,0): present in all 46 probes that use D11, absent otherwise (NOTES 6z8). `c4io::io_baseline(d)` sets (1837,171,0), present in all 115 I/O probes. emit calls both with --io-model when a recipe is given (the same gate as out_used), so builds without a recipe are unchanged. The 3 SET lines are removed from the recipe.
+- Redundant lines found by single-line and grouped removal (each emit 0.2 s, compared with d29wm11):
+  - SET 615/618/1398/1400 "ledfix_joint" and the later CLEAR of the same 4 bits ("d1route old") cancel out.
+  - SET 2249/2263 were listed twice (ledfix and jB13).
+  - CLEAR 1940,113 and 2264,279 are no-ops: a recipe CLEAR only removes bits from the recipe set, and nothing in the set had them.
+  - These 12 lines were removed.
+- echo4_wm11 now has **7 hand lines** (from 44 at the start of D34-2d). Image **bit-identical to d29wm11** (sha 4f81bedc4238). `make test` passes (all checks; cxx_emit_check rerun after the trim: ALL 10 + d29wm11 IDENTICAL). Board (SRAM, FT232 checked, t6_echo baseline before/after, 9600 baud): **d34g PASS 3/3** (log work/logs/d34_2f_board.txt).
+- What remains, for D34-2g:
+  - SET (2249,280,0), (2263,278,0), (2266,279,0): **I/O-tile config / partial hop codes** at the B13 tile (column 50, IO rows, byte >= 270). (2263,278,0) is one bit of the iocodes hops C4(49,33,4)->LI(50,34,13) (4 bits) and LI(50,34,13)->BIM(50,34,14) (2 bits). (2266,279,0) is part of C4(49,31,2)->LI(50,34,11) and LI(50,34,11/17)->BIM(50,34,14). (2249,280,0) is in no hop code: likely a B13 output-cell config bit (the BIM select of the joint route).
+  - SET (376,153,1), (379,186,1): **partial hop codes** (core rows). No iocodes hop contains them, but the D34 chip table has a confirmed code for R4(9,28,31)->R24(0,28,18) / R4(9,28,25)->R24(0,28,18) that does (D34-2a list). The LED route uses part of it.
+  - SET (1049,126,5), (1051,127,5): **unexplained**. Core rows, in no iocodes hop and in no confirmed chip-table code. Next: look them up in routecodes_d34.tab by absolute position.
