@@ -2409,3 +2409,18 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
 - iocodes.tab regenerated (d31h/ioroute_pack.py): **15 hops changed**: 13 from fix 1, 1 from fix 2 (R4(23,10,19)->R4(19,10,22): (685,94,5),(687,115,5),(688,103,5) -> (1049,126,5),(1051,127,5)), 1 from fix 3 (U -> H). 705 hop codes, 7 unknown. **Each changed code is fully set in every iop probe that uses the hop: 15/15 confirmed, 0 contradicted** (probe counts 1-12 per hop).
 - The 7 SET lines are removed from echo4_wm11: **0 hand-listed SET/CLEAR lines left** (44 at the start of D34-2d). Image **bit-identical to d29wm11** (sha 4f81bedc4238). `make test`: all pass. d34/switch_check.sh: all identical, after refreshing iocodes_d34.tab to the new default; against the stale 2b copy, only d29wm11 differed (58 bits, the removed SETs).
 - Board (SRAM, FT232 checked first, t6_echo baseline before/after, 9600 baud; log work/logs/d34_2h_board.txt): **d34h PASS 3/3**. The board was left on t6_echo.
+
+## D34-2j. Second design: echo through 3 far-apart registers, built from our route tables (2026-12-20, 20:07-20:16)
+- Design work/d34/far: D11 -> r1 at (12,5) -> r2 at (30,20) -> r3 at (45,8) -> r0 at (38,32) -> C11. The pins are the echo pins, but every wire is new: Quartus used R24, C16, long C4 runs and corner/edge wires. One Quartus fit, 26 s.
+- work/d34/farbuild.py: for each of the 29 non-clock hops in Quartus's rcf, our code from ioroute.code (the iocodes.tab composer: chip table, R24 at x = 0, IO tile) is compared with Quartus's bits in the destination's mux block. Image: each core mux block is wiped and our code written; hops without a code keep Quartus's bits.
+- Result:
+  - **18 hops with a code**: 33 bits matched, 1 bit missing in Quartus, 0 extra. The missing bit is C4(38,33,1)->LI(39,34,10): our 4-bit IO-tile code has one bit Quartus does not set here.
+  - **11 hops with no code**:
+    - 2 are clock-enable/LAB control (BLK_CLK_BUF -> BLK_CLK_LIM -> LI -> LAB_CONTROL_MUX), not route-table hops.
+    - 9 are long wires and edge cases that ioroute does not cover: R24->R24, R24->C16, C16->C16, C16->R4, R4->C16, R4(42,8,20)->R4(39,8,18), LE_BUFFER(12,5,6)->C4(12,1,50) (edge-renumbered C4 at row 1) and C4(12,1,50)->R24(13,3,0). The long-wire ones are in longwire.tab (R24C, C16 index, bulk_board), which iocodes/ioroute do not use.
+  - Image vs Quartus: 4 bits differ (the 1 extra code bit + CRC).
+- Board (SRAM, port free and no loader running before the start, t6_echo baseline before/after, 9600 baud; log work/logs/d34_2j_board.txt):
+  - **d34j PASS 3/3**.
+  - Control **d34jz** (whole code of hop LE_BUFFER(45,8,2)->R4(42,8,20) cleared): **FAIL 3/3** (received 0).
+  - The board was left on t6_echo.
+- So the table codes we have hold on a second, far-apart design, but the composer used for I/O routes does not yet cover long wires. Next (2k): let ioroute.code fall back to the longwire.tab lookups (R24C / C16 index) and the bulk_predict canon for edge-renumbered wires, rerun farbuild until there are 0 no-code route hops, then board-test again.
