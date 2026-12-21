@@ -66,7 +66,7 @@ def _code(u, v):
     if _jr(u) is not None and _jr(u) - 24 >= 0: u = ("R24", _jr(u) - 24, u[2], 0)   # D34-2l-c: as a source it is the normal R24 starting at X - 24 (7/9 training C16 hops)
     if v[0] in ("LAB_CONTROL_MUX", "BLK_CLK_LIM") or (v[0] == "LOCAL_INTERCONNECT" and u[0] == "BLK_CLK_LIM"):
         e = LABCTL.get(f"{v[0]}|{v[3]}|{u[0]}|{u[3]}|{u[1]-v[1]}|{u[2]-v[2]}")
-        if not e or e["designs"] < 5: return None   # 3-design LI entries contradicted the far design
+        if not e or e["designs"] < (2 if v[0] == "LOCAL_INTERCONNECT" and v[3] in (7, 8) else 5): return None   # D34-2o: LIM->LI entries are consistent (see NOTES)
         return [(CB[v[1]] + f,) + INV[LIN(*RW[v[2]]) + l] for f, l in e["bits"]]
     if u[0] == "IO_DATAIN":
         e = IOT.get(iokey(u, v)); return [tuple(x) for x in e["abs"]] if isinstance(e, dict) else None

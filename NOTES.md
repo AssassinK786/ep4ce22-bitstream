@@ -2491,3 +2491,11 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
   - Control **d34lnz** (code of the 2l-d hop C4(12,1,50)->R24(13,3,0) cleared): **FAIL 3/3** (received 0).
   - t6_echo baseline PASS before and after. The board was left on t6_echo.
 - Open: the two remaining hops need a training sample (bottom-edge LAB driving C4 index 50; BLK_CLK_LIM -> LI).
+
+## D34-2o. BLK_CLK_LIM -> LI: no contradiction, the far-design check was the artifact (2026-12-21; no Quartus, no board)
+- Samples: 22 LAB/LI instances of BLK_CLK_LIM(5) -> LI(8) in the fcz, m10 and m10b designs (LABs x 28..52, y 9..28, both column parities, rows 9..28) plus the far design (38,32). **All 23 set (11,35)** (window relative to CB[x], line relative to the LAB row). Other indexes follow the same pattern: LIM4 -> LI8 (12,35), LIM3 -> LI8 (13,35), LIM1 -> LI7 (12,30), LIM2 -> LI7 (13,30); no column-parity, row or LI-index dependence was found.
+- labctl.json listed the (11,35) entry with only 3 designs because the 56-design list train_d34 contains few of these LABs; ioroute.py required >= 5 designs, so the entry was not used.
+- Why it looked contradicted: farbuild.py compared the code against the generic 2-line mux block of the destination (P.place), and the LI(8) mux bit (11,35) lies outside that block, so Quartus's bit was counted "missing". Reading the bit directly: the far image has (11,35) set at LI(38,32,8) (absolute frame 1869, line 166), the same bit our code gives.
+- Fix: work/d29/ioroute.py accepts LI(7)/LI(8) <- BLK_CLK_LIM entries seen in >= 2 designs (the one-design / LI 33,34 entries stay unused: their bit sets are not clean); work/d34/farbuild.py counts code bits that Quartus has even if they are outside the generic block. Backups *.bak_d34_2o.
+- Far design: **28 of 29 hops now come from tables** (only LE_BUFFER(12,5,6) -> C4(12,1,50) keeps Quartus's bits). 48 bits matched, 0 extra. Image byte-identical to the 2n image (sha 29d53d67). Control with the hop's code cleared differs from it (12 bits vs Quartus), so the table code is what writes the bit. d29wm11 identical, iocodes.tab unchanged.
+- Remaining uncoded hop needs a training sample: a bottom-edge LAB driving C4 index 50 (LE_BUFFER index 6, dx 0).
