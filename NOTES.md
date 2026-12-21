@@ -2513,3 +2513,22 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
   - **d34le** (all 29 hops from tables): **PASS 3/3**.
   - Control **d34lez** (code of LE_BUFFER(12,5,6) -> C4(12,1,50) cleared): **FAIL 3/3** (received 0).
 - Board left on t6_echo.
+
+## D34-3a-3. Board test of the own-router image (2026-12-21)
+- SRAM only, FT232 free, no loader running, 9600 baud, 518 bytes x 3 runs (log work/logs/d34_3a3_board.txt). route3a2_open.rbf = d29wm11 with the router's LI(38,31,17) instead of Quartus's LI(38,31,30) for LE_BUFFER(38,32,24)->C4(37,28,20)->LCCOMB(38,31,0).datac.
+  - **route3a2 PASS 3/3.** d29wm11 (reference) PASS 3/3.
+  - Control **route3a2z** (the 2 router-only bits (1839,125,0), (1848,130,0) cleared; so the datac mux has no LI code at all): **FAIL 3/3** (518 received, 5 mismatched blocks each; not 0 bytes since only one LUT input is stuck).
+  - Board then reloaded with the M010 f1d image (SRAM). Its UART echo test fails by design (it is not an echo design; 0 bytes), so the board is on f1-d.
+
+(D34-3a-2b/3b: ban-mode routing alternatives and shared-bit owner study were done in the separate writer tool (not public yet): 69/69 sinks have an all-coded alternative; 160 of 8,261 shared bits resolved.)
+
+## D34-3a-4. Joint ban-mode reroute, board test (2026-12-21)
+- Router: own PathFinder router on the routing graph built from the tables (in the separate writer tool, not public yet). All 36 nets / 69 LI sinks routed jointly (PathFinder, 4 iterations to 0 overuse) with each net's Quartus non-sink pips banned (shared-bit and uncoded pips excluded). Image = d29wm11 minus Quartus routing bits of the rerouted nets (unless re-claimed by a chosen pip) plus router bits; CRCs fixed. Check: 0 removed Quartus bits remain set.
+- Images (work/d34/): `route3a4_open.rbf` (all 36 nets: Q bits 209, router 277, cleared 146, newly set 212), `route3a4_h1` (nets 1-18: cleared 73, set 105), `route3a4_h2` (nets 19-36: cleared 74, set 107). Note h1/h2 are routed jointly for all 36 nets, so a half image can collide with the Quartus wires of the other half.
+- Board (9600 baud, 518 bytes x3, log work/logs/d34_3a4_board.txt): **route3a4 PASS 3/3**, **route3a4_h1 PASS 3/3**, route3a4_h2 FAIL 3/3 (reproduced on reload; echo stops after ~4 bytes). h2 router routes reuse 9 LI wires that h1's Quartus routes still drive (LI(38,31,10/30/31/34), LI(38,32,28/31/34/35/36)), so the h2 failure is a wire conflict of the half-image construction, not a bad code (the full image with both halves rerouted passes). No suspect pip. Board left on M010 f1d (SRAM).
+
+## D34-3a-5. IO nets in the rgraph, ban-mode alternatives on the board (2026-12-21)
+IO hops added to the routing graph (writer tool, not public yet). 72/75 IO hops of echo4_wm11 are graph pips with the table bits; router `allow` reproduces 10/10 IO nets, `ban` re-routes 8/10 (RX and LED BIM(0,26,21) unroutable). Board: image work/d34/route3a5_open.rbf **PASS 3/3** (echo, TX alternative proven), control route3a5z FAIL 3/3, d29wm11 PASS 3/3 before/after; LED alternatives not observable. Log work/logs/d34_3a5_board.txt. Board left on M010 f1d (SRAM).
+
+## D34-3a-6. All echo nets in one joint router run (2026-12-21)
+One joint router run (writer tool, not public yet): 36 LUT + 10 IO nets negotiated together, Quartus pips banned per net. 36/36 LUT nets and 8/10 IO nets use router routes (RX and LED BIM(0,26,21) stay Quartus); 0 wire conflicts; image work/d34/route3a6_open.rbf: 215 bits cleared, 297 set vs d29wm11. Board: route3a6 **PASS 3/3**, d29wm11 PASS 3/3, control route3a6z (TX hop LE(38,32,2)->C4(38,28,12) cleared) FAIL 3/3. LED alternatives unobservable. Log work/logs/d34_3a6_board.txt. Board left on M010 f1d (SRAM).
