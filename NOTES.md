@@ -2532,3 +2532,12 @@ IO hops added to the routing graph (writer tool, not public yet). 72/75 IO hops 
 
 ## D34-3a-6. All echo nets in one joint router run (2026-12-21)
 One joint router run (writer tool, not public yet): 36 LUT + 10 IO nets negotiated together, Quartus pips banned per net. 36/36 LUT nets and 8/10 IO nets use router routes (RX and LED BIM(0,26,21) stay Quartus); 0 wire conflicts; image work/d34/route3a6_open.rbf: 215 bits cleared, 297 set vs d29wm11. Board: route3a6 **PASS 3/3**, d29wm11 PASS 3/3, control route3a6z (TX hop LE(38,32,2)->C4(38,28,12) cleared) FAIL 3/3. LED alternatives unobservable. Log work/logs/d34_3a6_board.txt. Board left on M010 f1d (SRAM).
+
+### D34-3a-6 LED check (visual, 21 Dec ~16:03)
+route3a6 after one full 9600-baud echo test (PASS, 518/518): LED1 + LED2 on, all others off = correct last byte 0x06. So the 7 router-routed LED nets drive their pins correctly.
+
+## D34-3a-7. The 18 LL / FF-direct sinks routed too (2026-12-21)
+The 18 LAB-internal sinks (local-line and own-FF feedback inputs) are now extra sinks of their source FF's LE_BUFFER net (5 sources get a new LE_BUFFER root); every LUT input of the echo is router-coded (writer tool, not public yet). One joint run, 0 wire conflicts; image work/d34/route3a7_open.rbf: 247 bits cleared, 378 set vs d29wm11, no orphan bit. Board: **PASS 3/3** (d29wm11 PASS before/after). Per-sink controls (router-only bits of one sink's LE-input pip cleared): 16 of 18 FAIL, one PASS (sink not echo-critical), one has no router-only bits. Logs work/logs/d34_3a7_3b_board.txt, d34_3a7_controls.txt. Board left on M010 f1d (SRAM).
+
+## D34-3b. First image with our own placement and our own router (2026-12-21)
+Own placement (the nextpnr-cyclone4 placer does not run for EP4CE22 yet): the 14 movable LEs of echo4 (carry-chain LEs and the 9 IO-attached LEs fixed) are all moved inside their LABs by a small SA placer; LUT masks / LE-used / OUTSEL / FF-used / C2BUF bits come from the C++ models (emit of old and new placement, 124-bit delta), all 41 LUT nets incl. the 18 LL/FF sinks from the router (no Quartus pips); clock chain and pad/IO hops stay table-copied. Image work/d34/route3b_open.rbf. Board: **PASS 3/3**, control (router-only bit of one moved LE's input pip cleared) FAIL 3/3, d29wm11 PASS before/after. Limits: placement is a permutation inside two LABs (not a placement quality result), netlist connectivity still read back from the Quartus routing. Tools are in the private repo, not public yet. Board left on M010 f1d (SRAM).
