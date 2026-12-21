@@ -32,6 +32,15 @@ The EP4CE22 is a different die, so the constants here are new; no code is shared
 
 Details are in [NOTES.md](NOTES.md). JTAG reports IDCODE 0x020F30DD, shared by the EP3C25, EP4CE22 and 10CL025 (likely one die).
 
+## Open flow summary
+
+See [docs/open_flow.md](docs/open_flow.md) for the full note (2026-12-21).
+
+- Routing codes are learned in bulk from finished Quartus designs (local lines, C4, R4, R24/C16, I/O tile, clock-enable path) and written by a separate C++ tool.
+- The UART echo image (clock, pins and 8 LEDs) and a second, far-apart three-register echo design both pass the board's 9600-baud echo test, with all 29 hops of the far design written from tables (50 bits match Quartus, 0 extra, 1 table-only IO-tile bit).
+- Cleared-code controls fail on the board, so the table codes are live.
+- Not done: placement from our own tables for the whole chip, PLL and other clocks, M9K and multipliers. Next: nextpnr routing graph (3a), nextpnr-placed design (3b), PLL training (1d).
+
 ## Requirements
 
 - Quartus II 13.1 (Web Edition) with Cyclone IV device support. Set `QUARTUS_BIN` if it is not
