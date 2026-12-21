@@ -2482,3 +2482,12 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
 - **LE_BUFFER(12,5,6) -> C4(12,1,50) still has no code.** The training set has no key at all for C4 index 50 fed by LE_BUFFER index 6 at dx 0. The codes are not conflicting; there is simply no sample. A training design with a bottom-edge LAB driving C4 index 50 downward is needed (a D34-1-style Quartus run).
 - Far design: no-code hops 3 -> **2** (BLK_CLK_LIM(38,32,5) -> LOCAL and the LE_BUFFER hop above). Bits **47 matched, 0 extra**, and 1 IO-tile bit remains in the lumped code. d29wm11 bit-identical.
 - `make test` all pass (0 DIFFER/FAIL); switch_check all identical.
+
+## D34-2n. Far design rebuilt from the 2l-d tables; board echo (2026-12-21)
+- farbuild.py rebuild of the far design (image d34ln, sha 9001ec12; byte-identical to the 2l-d image d34ld): 29 non-clock hops, **27 hops written from tables** (1 of them is a zero-bit fixed connection), 2 hops keep their Quartus bits (LE_BUFFER(12,5,6)->C4(12,1,50), BLK_CLK_LIM(38,32,5)->LOCAL). The tables write **48 config bits**: 47 equal to Quartus's bits, 1 IO-tile bit (lumped code of C4(38,33,1)->LI(39,34,10)) that Quartus does not set; 0 extra. The rest of the image is Quartus's (4 bits differ from the Quartus image, CRC bits included).
+- d29wm11 emits bit-identical; `make test` all pass (0 DIFFER/FAIL, builds and emit branches ALL IDENTICAL).
+- Board (SRAM only, FT232 free, no loader running, t6_echo baseline before/after, 9600 baud, 518 bytes x 3 runs; log work/logs/d34_2ln_board.txt):
+  - **d34ln PASS 3/3**.
+  - Control **d34lnz** (code of the 2l-d hop C4(12,1,50)->R24(13,3,0) cleared): **FAIL 3/3** (received 0).
+  - t6_echo baseline PASS before and after. The board was left on t6_echo.
+- Open: the two remaining hops need a training sample (bottom-edge LAB driving C4 index 50; BLK_CLK_LIM -> LI).
