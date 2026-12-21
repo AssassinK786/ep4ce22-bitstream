@@ -2541,3 +2541,53 @@ The 18 LAB-internal sinks (local-line and own-FF feedback inputs) are now extra 
 
 ## D34-3b. First image with our own placement and our own router (2026-12-21)
 Own placement (the nextpnr-cyclone4 placer does not run for EP4CE22 yet): the 14 movable LEs of echo4 (carry-chain LEs and the 9 IO-attached LEs fixed) are all moved inside their LABs by a small SA placer; LUT masks / LE-used / OUTSEL / FF-used / C2BUF bits come from the C++ models (emit of old and new placement, 124-bit delta), all 41 LUT nets incl. the 18 LL/FF sinks from the router (no Quartus pips); clock chain and pad/IO hops stay table-copied. Image work/d34/route3b_open.rbf. Board: **PASS 3/3**, control (router-only bit of one moved LE's input pip cleared) FAIL 3/3, d29wm11 PASS before/after. Limits: placement is a permutation inside two LABs (not a placement quality result), netlist connectivity still read back from the Quartus routing. Tools are in the private repo, not public yet. Board left on M010 f1d (SRAM).
+
+## D34-3c. Netlist from yosys, LEs moved across LABs, carry chain moved as a unit (2026-12-21)
+Netlist: the open front end (yosys `synth` + `abc -lut 4`, then the pnr packer: LUT4 + FF + carry-chain LEs) instead of reading the Quartus routes: 39 LEs, 87 sinks, same LE names as the earlier netlist. Placement (annealing, our own): LEs move between the 3 LABs that have clock bits, the 15-LE carry chain moves as one unit (start slot 0 or 2 of its LAB), the 10 pad-attached LEs stay at their slots. The design has one clock and no enable / sync-clear, so the only LAB-wide control is the clock (each LAB keeps its clock source). Placement-dependent bits (LUT masks, LE-used, FF-used, C2BUF, carry-in) come from the bit models, routing (LUT nets) from the router over the decoded routing graph (writer and router are separate tools, not public yet); pad routes, clock chain and LED/TX/RX cells stay as in work/d29wm11_open.rbf.
+| image | placement | board (518 B x3) |
+|---|---|---|
+| d29wm11 (reference) | Quartus | PASS 3/3 (4 runs) |
+| route3ch | hand placement, own netlist + router | PASS 3/3 |
+| route3c | chain start N2, 27 LEs at another site, 1 LE in another LAB | PASS 3/3 |
+| route3cp | same placement, our own LUT port choice | PASS 3/3 |
+| route3ca / route3cb / route3cc | 9-10 LEs in another LAB | PASS 3/3 each |
+| route3cx2 | 10 LEs in another LAB, chain start N0 | PASS 3/3 |
+| route3cz / caz / ccz (router-only LE-input bits of one moved LE cleared) | | FAIL 3/3 (controls) |
+Findings: (1) the LE_BUFFER (output buffer) of a register is not a free choice: letting the router pick either buffer of the LE gave an image that never answered, the buffer the earlier netlist used for the same LE (offset to the LE kept when the LE moves) works at every slot tested; for the 8 LED LEs and TX the buffer of the pad route is not the one the internal sinks use. (2) One placement (10 LEs in other LABs) with LUT ports copied from the Quartus masks failed 0/3 while the same placement with our own port choice passed 3/3: not understood, the own port choice is the default. LEDs are not read back over UART (LED states of route3c* not checked visually).
+Next 45-min step: a second design not from Quartus (3d), buffer rule for LEs without an earlier netlist.
+
+## D34-3f. One-command wrapper verilog -> rbf (2026-12-21)
+A single driver now chains the existing stages (netlist, pack, own placement, bit emit with the C++ models, own router, CRC assembly, check) with `--from` / `--stop-after` per stage and intermediate files in a work dir. Without Quartus it rebuilds the 3b image of the echo design byte for byte (0 bits differ, 0 wire conflicts, 32 s, no board). Still template-based: the netlist and pack stages (taken from the earlier design), clocks and pad hops (base image), and placement limits (fixed LAB set); arbitrary verilog needs the yosys front end to be wired in.
+
+## D34-3d. A second design, never compiled by Quartus, through the same flow (2026-12-21)
+Design: the UART echo of echo4 (8N1, 9600 baud, 4x tick) with the 8 LEDs driven by an 8-bit Johnson counter that steps once per echoed byte (the shift register of the echo is separate now). 47 LEs (15-LE carry chain + 8 LED registers + TX + RX register + 22 others) in the same 3 LABs (every LAB full but one slot). Same stages as 3c: yosys synth + pack, own placement (cost 159), own port choice (random permutation seed 2: seed 1 and the default order did not route, 2 LI wires wanted by two nets), own router (converged in 6 iterations), LE_BUFFER per LE from the board-proven buffers of the LE pair (rule otherwise), image = bit models + routed bits on the reference image.
+| image | result (518 B x3, 9600 baud) |
+|---|---|
+| work/d34/echo_led_route3d_open.rbf | PASS 3/3 |
+| control (2 router-only bits of one LE-input pip cleared) | FAIL 3/3 (no byte received) |
+Expected LED pattern after loading the image and the three 518-byte runs (visual check later, not observed): the counter holds the number of echoed bytes mod 16, 1554 mod 16 = 2, so LED0 and LED1 on, the other six off; right after a plain load all eight LEDs are off; after one 518-byte run (518 mod 16 = 6) LED0..LED5 on. The control image echoes nothing, all LEDs off.
+Caveat: the LED registers and the counter are only checked through what the echo sees (LED states are not read back over UART).
+
+## D34-3g. The one-command wrapper now runs the yosys flow (2026-12-21)
+The wrapper has a second mode that wires in the front end and back end of the yosys-based flow: stage 1 runs yosys (abc, 4-input LUTs) on the verilog, stage 2 packs LEs and the carry chain, stage 3 places across LABs with the chain as one unit, stage 4/5 emit the LUT/FF bit models and route LUT nets and IO nets with the own router, stage 6 assembles on the reference image, stage 7 checks. The stage tools themselves are unchanged (patched copies with only output paths redirected). Dry runs, no board, 21-25 s each, all with 0 wire conflicts and 0 removed-but-still-set bits:
+| input | settings | result vs the board-tested image |
+|---|---|---|
+| echo4 verilog | port order as the earlier hand check (masks of the Quartus netlist) | byte-identical to the 3c image; control image byte-identical to the 3c control |
+| echo4 verilog | own port choice (default) | byte-identical to the "own ports" 3c image; control identical |
+| LED-counter echo of D34-3d | proven-buffer rule, port seed 2 | byte-identical to the 3d image; control identical |
+Stage status: 1 synth real (yosys), 2 pack real, 3 place real, 4 emit real, 5 route real (LUT nets + IO nets), 6 assemble template (clock bits, pad hops, per-LAB clock source come from the reference image; the table-derived clock bits of D34-3e are not wired in yet), 7 check real.
+
+## D34-3e. Clock chain from the clock model, image without the template (2026-12-21)
+Clock bits in the images up to 3d came from the reference image d29wm11 (which itself was emitted with the clock model, so the tree is table/model data, but the LAB set and the per-LAB clock line (I3/I5/I3, copied from the Quartus design) were fixed). 3e: the image is built from the bit models only (emit of the new design directory with clock model + pad/IO model + IO recipe: global clock select, quadrant spines, row enables, LAB clock line, R8 pin chain), the per-LAB clock line is our own choice (all three LABs I5, Quartus used I3 for two), then the routed bits of the router are added. No template image.
+| image | clock | board (518 B x3) |
+|---|---|---|
+| models only, clock lines as Quartus (I3/I5/I3) | model | FAIL 0/3 |
+| same + 3 bits the models do not produce without the LE-input / route hops of the old design (see below) | model | PASS 3/3 |
+| models only + the same 3 bits, all LAB clock lines I5 (own choice) | model | PASS 3/3 |
+| as before, the 6 set clock-tree bits (global select, spines, row enables) cleared | | FAIL 3/3 (control) |
+| as before, one single tree bit (1836,158,0) cleared | | PASS 3/3 (that bit alone is not needed) |
+The 3 residual bits (1848,183,0), (1856,183,0), (1866,131,0) are not in any pip of the routing graph or table; the models set them only when the LE-input and routing hops of the old design are given to emit (bisected with hop subsets: two come with the LE-input hops, one with the routing hops). Giving emit the routed hops of the new design instead (so the models compute them) gives an image that differs from the router's bits at 197 positions and does not work (FAIL 0/3): the route model and the router graph disagree for the alternative routes. So the clock chain is now from the models, 3 LAB-level bits of the LE-input / route rules are still taken from the reference image.
+Also found: the router images up to 3c cleared 2 bits that belong to the first hop of the LED0 pad route (LE_BUFFER(38,31,2) -> C4(38,32,0) is also a hop of one of the old LUT nets). LED0 is not observable over UART, so the echo passed anyway; fixed (pad-route hop bits are never cleared): images route3cy and echo_led_route3dy keep them, board PASS 3/3 each.
+
+### D34-3d LED check (visual, 21 Dec ~17:55)
+echo_led design (UART echo + 8-bit Johnson counter stepping once per echoed byte), image echo_led_route3dy after exactly one 518-byte echo run (PASS): LED0-LED5 on, LED6-LED7 off = Johnson step 6 (518 mod 16), as expected. This also confirms the LED0 pad route after the pad-hop-clearing fix.
