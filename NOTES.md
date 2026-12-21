@@ -2604,3 +2604,30 @@ Expected LED pattern (visual check later, not observed): the last byte of the 51
 
 ### D34-3h LED check (visual, 21 Dec ~18:03)
 echo_lr design (UART echo + LED register = bit-reversed last byte), image echo_lr_route3hm (clock bits from the clock model) after exactly one 518-byte echo run (PASS): LED5 + LED6 on, rest off = 0x06 reversed, as expected (an unreversed echo would show LED1 + LED2).
+
+## D34-3i. The three residual bits explained; images with no bit from a reference image (2026-12-21)
+The three LAB-level bits that D34-3e still copied from the reference image are now accounted for. Method: emit the board-proven echo design with all its hops, remove one hop (class) at a time and diff the images.
+| bit | what sets it | rule |
+|---|---|---|
+| (1848,183,0) and (1856,183,0) | the last hop of the receive net, local line (38,32,5) -> LUT input B of LE N10 in LAB (38,32) | LE-input code of that port: two of its 12 code bits (frames CB+29/CB+37 = the code's columns -10 and -2 relative to LAB column 38, lane 18/19). The pad route is an IO net, so the router never set them and the emit did not see the hop in the new design's hop list. Fix: give the emit that IO-net sink hop (it is fixed in every design); the LE-input model then sets both bits. |
+| (1866,131,0) | LAB (38,31) bit (8,0), a member of every structural local-line code ("line <- LE_BUFFER of the neighbour LAB / C4 / R4": the common prefix of those codes also holds (-16,2), (-15,3), (15,17)). Set in the old design by the hop C4 -> local line 11 of that LAB. | not part of any routing mux of the pip table (no pip claims it), and **not needed**: images without it pass. |
+Board (518 B x 3, SRAM load): images with 0 bits copied from a reference image (clock from the model, LE-input code of the receive net from the model, router bits for the rest): echo_lr (echo_lr_route3i_a) PASS 3/3; the same with (1866,131,0) added (echo_lr_route3i_b) PASS 3/3; echo_led (echo_led_route3i) PASS 3/3; echo4 (route3i_echo4) PASS 3/3. Control echo_lr_route3iz (the two receive-hop bits cleared): FAIL 3/3 (nothing echoed), so those two bits are needed and now come from the model. Log work/logs/d34_3i_board.txt. LED expectation: unchanged per design (echo_lr family after a run: LED5 + LED6; echo_led as in D34-3d).
+
+## D34-3j. A fourth LAB: designs with more than 47 LEs (2026-12-21)
+The clock model already writes row-enable triples for any LAB; the new LAB is (37,31) (same column as the carry-chain LAB, row 31 already used by LAB (38,31), but on the other side of the spine, so its own row-enable triple in frame 1836 is new: bits (1836,75,0),(1836,68,0) = 1, (1836,67,0) = 0). The placer takes the LAB as one more site list, the router builds the LE-input pips for it, the clock line is I5 like the other LABs.
+| design | LEs | LABs | result |
+|---|---|---|---|
+| echo_lr with 16 LEs pushed into LAB (37,31) by a placement bonus (echo_lr_route3jb) | 47 | 4 | PASS 3/3; control with the two row-enable bits cleared (route3jbzc): FAIL 3/3 (nothing echoed) = the new row enable is derived correctly |
+| echo_lr + 3 / 8 / 11 / 12-stage receive delay line (echo_dl_k3, _k8, _k11, _k12; verilog work/d34/d3j_src/) | 50 / 55 / 58 / 59 | 4 | PASS (k3, k8, k12 one run; k11 3/3); k11 controls: LE-input bit control FAIL 3/3, row-enable control FAIL 3/3 |
+| same, 13 / 14 stages with the old fixed port order (_k13, echo_dl, seeds 7 and 11, variant with an AND per stage) | 60 / 61 / 62 | 4 | FAIL (different modes: nothing, 0xFF stream, bit-shifted bytes); not the 4th LAB (the 47-LE design with 16 LEs there passes) and not a clock problem; fixed by D34-3k (free LUT port choice + proven buffer table): the 61-LE design passes |
+Logs work/logs/d34_3j_board.txt. Simulation of the delay-line design: echo of 0x55 0xA3 0x00 0xFF 0x31 correct. LED expectation for echo_dl / echo_lr family: after one 518-byte run (last byte 0x06) LED5 + LED6 on, rest off; after a plain load all off; control images all off.
+
+## D34-3k. The router chooses the LUT input port; proven LE_BUFFER table (2026-12-21)
+Each LUT input is now a sink that can reach any free data port of its LE (a-d; carry LEs a, b; the pad-fixed receive port stays), the router takes the cheapest coded LE-input pip, a port is used by one input per LE, and the LUT mask is re-permuted to the ports it chose (about 70 % of the ports differ from the fixed order; the 47-LE designs route in 4-5 negotiation rounds without any seed, the fixed order needed a seed for one design). The root-buffer rule gained a table of (LAB, buffer) pairs driven by register outputs in board-proven images of D34-3c/3d/3h/3i/3j/3k (97 pairs in 71 LE slots over the four LABs); a slot of a LAB with a proven buffer uses it, otherwise the previous rule.
+| design | LEs | result |
+|---|---|---|
+| echo_lr, free ports (echo_lr_route3k) | 47 | PASS 3/3; control (a LE-input bit of a moved LE cleared) FAIL 3/3 |
+| echo_led, free ports (echo_led_route3k) | 47 | PASS 3/3; control FAIL 3/3 |
+| echo_lr, free ports + proven table (echo_lr_route3kp) | 47 | PASS (1 run) |
+| echo_dl, free ports + proven table, 4 LABs (echo_dl_route3k) | 61 | PASS 3/3; control (echo_dl_route3kz) FAIL 3/3 |
+Log work/logs/d34_3k_board.txt. The 61-LE design that failed in D34-3j with the fixed port order now works, so the port order (and possibly the buffer choice of the new LAB) was the weak point, not the fourth LAB. Which of the two (ports vs proven buffers) is responsible was not separated.
