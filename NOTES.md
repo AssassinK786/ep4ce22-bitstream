@@ -2499,3 +2499,17 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
 - Fix: work/d29/ioroute.py accepts LI(7)/LI(8) <- BLK_CLK_LIM entries seen in >= 2 designs (the one-design / LI 33,34 entries stay unused: their bit sets are not clean); work/d34/farbuild.py counts code bits that Quartus has even if they are outside the generic block. Backups *.bak_d34_2o.
 - Far design: **28 of 29 hops now come from tables** (only LE_BUFFER(12,5,6) -> C4(12,1,50) keeps Quartus's bits). 48 bits matched, 0 extra. Image byte-identical to the 2n image (sha 29d53d67). Control with the hop's code cleared differs from it (12 bits vs Quartus), so the table code is what writes the bit. d29wm11 identical, iocodes.tab unchanged.
 - Remaining uncoded hop needs a training sample: a bottom-edge LAB driving C4 index 50 (LE_BUFFER index 6, dx 0).
+
+## D34-2l-e. Bottom-edge C4(x,1,50) as a destination learned; far design 29/29 hops from tables (2026-12-21, 12:47-13:10)
+- New tiny Quartus 13.1 designs (work/d34/mk_e.py; each chain: input -> FF in LAB row y=5 -> far FF -> output, FF locations by LogicLock-free location assignments; 10-25 s per fit): e101 (x=12,16,20 LE index 6), e103 (6 chains, x=8..26), e111/e112 (x=12 only, different far targets) and the control-ish e102/e104/e113-e116. Locations FF_X.._N must be odd N (even N is illegal); x=13 is not a LAB column.
+- **LE_BUFFER(12,5,6) -> C4(12,1,50) occurs in 3 designs** (e101, e111, e112; routing report checked). e103 also gives LE_BUFFER(26,5,7) -> C4(25,1,50) (2 designs with a second one in the older set); e115 gives C4(12,1,49).
+- Why the old learner had no key: bulk_predict.place() cannot place a C4 with index >= 24, which only exists as a renumbered wire at the bottom edge. New work/d34/edgec4.py (60 s) learns these muxes per node and source: bits in frames CB[x]+13..+22 that are 1 in all designs driving the node from that source and 0 in all other designs; only clean (<= 4 bits), >= 2-design entries kept -> work/d34/edgec4.json (9 entries). Code for LE_BUFFER 6 -> C4(12,1,50): frames CB+19 and CB+21, line byte 65, bit 6 (idx 49 uses byte 70, same pattern; (25,1,50): CB+19/+20). work/d29/ioroute.py reads it (new first branch in _code). Training lists train_io_d34.txt / train_d34.txt got e101 e103 e104 e111 e112 e115. Backups *.bak_d34_2le.
+- Far design: **29 of 29 hops from tables**, 50 bits matched, 0 extra, 1 missing = the known lumped IO-tile bit of C4(38,33,1)->LI(39,34,10) (not in Quartus's image). The new hop matches Quartus 2/2. Image byte-identical to the 2n image (sha 29d53d67). Control with that hop's code cleared differs from the Quartus image by 20 bits.
+- d29wm11 IDENT; `make test` 0 DIFFER/FAIL; switch_check ALL IDENTICAL.
+
+## D34-2p. Board: far image 100 % from tables (2026-12-21, 13:06-13:10)
+- SRAM only, serial port free, no loader running, 9600 baud, 518 bytes x 3 runs (log work/logs/d34_2le_board.txt):
+  - t6_echo baseline PASS 3/3 (before and after).
+  - **d34le** (all 29 hops from tables): **PASS 3/3**.
+  - Control **d34lez** (code of LE_BUFFER(12,5,6) -> C4(12,1,50) cleared): **FAIL 3/3** (received 0).
+- Board left on t6_echo.
