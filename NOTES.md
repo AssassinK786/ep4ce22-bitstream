@@ -2468,3 +2468,10 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
   - Control **d34lbz** (code of the new JTAG-row hop R24(27,21,0)->R24(9,21,14) cleared): **FAIL 3/3** (received 0).
   - Control **d34lbc** (code of the new LAB-control hop LI(38,32,8)->LAB_CONTROL_MUX(38,32,1) cleared): **FAIL 3/3** (received 0). This control mux drives the TX register (38,32), so with its select cleared the echo stops.
   - The board was left on t6_echo.
+
+## D34-2l-c. JTAG-row R24 wires as a source (2026-12-21, 09:05-09:20; no Quartus, no board)
+- work/d34/jtagsrc.py (1 min) collects the codes of training hops whose source is an R24 (9, y 18..21, i > 0). There are 396 keys, but few repeat at one exact position, and the far hop R24(9,21,14) -> C16(11,5,1) has no training sample.
+- Source naming, found from the data: for 9 C16 destinations fed by such a wire, search for the start column S of a normal R24(S,y,0) whose general-table key gives the same code. 7 of 9 have a unique S, and it is **S = X - 24**, with X the mux column from 2l-b: (21,15) X 29 -> S 5; (21,16) 31 -> 7; (20,13) 25 -> 1; (20,16) 31 -> 7; (20,17) 33 -> 9; (18,12) 24 -> 0; (21,14) 27 -> 3. So the renumbered wire is the normal R24 that starts 24 columns left of its mux. The 2 without a match are (21,12), where S = -1 is off the chip edge, and (21,23), where index 23 is outside the 2l-b pattern.
+- work/d29/ioroute.py: as a source, a JTAG-row R24 with X - 24 >= 0 is looked up as R24(X-24, y, 0).
+- Far design: **R24(9,21,14) -> C16(11,5,1) now matches Quartus 2/2**. No-code hops 4 -> **3**. Bits **45 matched, 0 extra**, and the 1 IO-tile bit that is in our code but not in Quartus's image remains. iocodes.tab regenerated: **unchanged**. d29wm11 bit-identical.
+- `make test` all pass; switch_check all identical.

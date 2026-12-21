@@ -62,6 +62,7 @@ def _code(u, v):
     if _jr(v) is not None:                                   # D34-2l-b: learned per (source type, dx, dy, idx), >= 2 designs
         e = JR24[f"{v[2]},{v[3]}"]["codes"].get(f"{u[0]},{u[1]-v[1]},{u[2]-v[2]},{u[3]}")
         return [(CB[_jr(v)] + f,) + INV[LIN(*RW[v[2]]) + l] for f, l in e[0]] if e else None
+    if _jr(u) is not None and _jr(u) - 24 >= 0: u = ("R24", _jr(u) - 24, u[2], 0)   # D34-2l-c: as a source it is the normal R24 starting at X - 24 (7/9 training C16 hops)
     if v[0] in ("LAB_CONTROL_MUX", "BLK_CLK_LIM") or (v[0] == "LOCAL_INTERCONNECT" and u[0] == "BLK_CLK_LIM"):
         e = LABCTL.get(f"{v[0]}|{v[3]}|{u[0]}|{u[3]}|{u[1]-v[1]}|{u[2]-v[2]}")
         if not e or e["designs"] < 5: return None   # 3-design LI entries contradicted the far design
