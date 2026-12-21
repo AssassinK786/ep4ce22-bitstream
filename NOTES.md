@@ -2591,3 +2591,16 @@ Also found: the router images up to 3c cleared 2 bits that belong to the first h
 
 ### D34-3d LED check (visual, 21 Dec ~17:55)
 echo_led design (UART echo + 8-bit Johnson counter stepping once per echoed byte), image echo_led_route3dy after exactly one 518-byte echo run (PASS): LED0-LED5 on, LED6-LED7 off = Johnson step 6 (518 mod 16), as expected. This also confirms the LED0 pad route after the pad-hop-clearing fix.
+Addendum D34-3g (clock stage): the wrapper can also build the 3e variant (`--clock model`): the clock tree, row enables and LAB clock lines (all I5) come from the bit models instead of the reference image, only the 3 residual LAB-level bits of D34-3e are copied from the reference image. That image is written next to the normal one; it is built and checked (0 wire conflicts, 0 orphan bits) but is not byte-compared with the D34-3e board images, because the exact settings of those runs were not logged (6 settings tried: 525-735 bits differ, as expected from different placements and port picks; the router bits are not a clock matter). The stage tools were also changed by the D34-3e work after the byte-identity dry runs above (pad-route hop bits are no longer cleared), so a rerun today differs from those three 3c/3d images in the LED0 pad-route bits.
+
+## D34-3h. A third design straight from verilog, never compiled by Quartus (2026-12-21)
+Design: UART echo as before (8N1, 9600 baud, 4x tick) plus a UART-controlled LED register: at the end of every echoed byte the LED register loads that byte bit-reversed (LED7 = bit 0 of the byte, LED0 = bit 7), so the LEDs show the last received byte mirrored. Different from D34-3d (Johnson counter, no data path): here an 8-bit register with a load enable per bit sits behind the receive shifter. 47 LEs (15-LE carry chain, 10 IO-fixed), 3 LABs full but one slot; it went through the wrapper in one command (yosys, pack, placement cost 166, port seed 2, own router, proven-buffer rule), ~25 s, no Quartus. Seeds 1, 2, 3 all routed. Simulation (iverilog): 0x31 -> LEDs 10001100, 0xA3 -> 11000101 as designed.
+| image | clock bits | result (518 B x3, 9600 baud) |
+|---|---|---|
+| echo_lr_route3h_open.rbf | reference image | PASS 3/3 |
+| echo_lr_route3hm_open.rbf | clock model (+3 residual bits) | PASS 3/3 |
+| control: 1 router-only bit of a LE-input pip cleared | reference image | FAIL 3/3 (nothing echoed) |
+Expected LED pattern (visual check later, not observed): the last byte of the 518-byte test stream is 0x06 (00000110b), so after a run LED5 and LED6 are on and the other six off (an unmirrored echo design would show LED1 and LED2); after a plain load all eight are off; the control image echoes nothing, all off. Same caveat as D34-3d: the LED register is only checked through what the echo sees.
+
+### D34-3h LED check (visual, 21 Dec ~18:03)
+echo_lr design (UART echo + LED register = bit-reversed last byte), image echo_lr_route3hm (clock bits from the clock model) after exactly one 518-byte echo run (PASS): LED5 + LED6 on, rest off = 0x06 reversed, as expected (an unreversed echo would show LED1 + LED2).
