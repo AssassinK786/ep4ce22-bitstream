@@ -2475,3 +2475,10 @@ Earlier quick check was invalid: single byte sent at 115200, test runs at 9600.
 - work/d29/ioroute.py: as a source, a JTAG-row R24 with X - 24 >= 0 is looked up as R24(X-24, y, 0).
 - Far design: **R24(9,21,14) -> C16(11,5,1) now matches Quartus 2/2**. No-code hops 4 -> **3**. Bits **45 matched, 0 extra**, and the 1 IO-tile bit that is in our code but not in Quartus's image remains. iocodes.tab regenerated: **unchanged**. d29wm11 bit-identical.
 - `make test` all pass; switch_check all identical.
+
+## D34-2l-d. Chip-edge wire C4(12,1,50) (2026-12-21, 09:26-09:50; no Quartus, no board)
+- **C4(12,1,50) -> R24(13,3,0) now has a code.** The general table already held a single code, ((-23,55),(-20,30)), seen in 2 designs. absbits failed with KeyError 13 because x = 13 is a non-LAB column with no CB base and the mux frames are negative, which the left-side case of the 2h/2k rule did not cover. Fix in work/d29/ioroute.py: a left-side mux (all frames < 0) of a **bottom-edge R24 (y <= 3)** in a non-LAB column is counted from the previous column, CB[x-1] + 35.
+- A first version without the R24/y <= 3 restriction changed 5 iocodes.tab entries and broke d29wm11 (bytes differed). That version was rejected, and the narrowed rule leaves iocodes.tab unchanged.
+- **LE_BUFFER(12,5,6) -> C4(12,1,50) still has no code.** The training set has no key at all for C4 index 50 fed by LE_BUFFER index 6 at dx 0. The codes are not conflicting; there is simply no sample. A training design with a bottom-edge LAB driving C4 index 50 downward is needed (a D34-1-style Quartus run).
+- Far design: no-code hops 3 -> **2** (BLK_CLK_LIM(38,32,5) -> LOCAL and the LE_BUFFER hop above). Bits **47 matched, 0 extra**, and 1 IO-tile bit remains in the lumped code. d29wm11 bit-identical.
+- `make test` all pass (0 DIFFER/FAIL); switch_check all identical.

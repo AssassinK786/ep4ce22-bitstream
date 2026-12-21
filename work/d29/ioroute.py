@@ -34,7 +34,8 @@ def absbits(v, rel):
     p = P.place(P.canon(v)); x, y, fr, b = p
     base = LIN(*RW[y]); out = []
     fmin = min((fr[0] + r[0]) if fr is not None else r[0] for r in rel) if rel else 0
-    cb = CB[x] if x in CB else CB[x + 1] - 35 if fmin >= 12 and x + 1 in CB else CB[x]   # D34-2h/2k: right-side mux (frames >= 12) of a wire in a non-LAB column (M9K x=22, x=42), counted from the next column's base
+    fmax = max((fr[0] + r[0]) if fr is not None else r[0] for r in rel) if rel else 0   # D34-2l-d: left-side mux (frames < 0) of a bottom-edge R24 (y <= 3) starting in a non-LAB column, counted from the previous column
+    cb = CB[x] if x in CB else CB[x + 1] - 35 if fmin >= 12 and x + 1 in CB else CB[x - 1] + 35 if fmax < 0 and x - 1 in CB and v[0] == "R24" and y <= 3 else CB[x]   # D34-2h/2k: right-side mux (frames >= 12) of a wire in a non-LAB column (M9K x=22, x=42), counted from the next column's base
     for r in rel:
         if fr is not None: r = (fr[0] + r[0], b + r[1])
         out.append((cb + r[0],) + INV[base + r[1]])
