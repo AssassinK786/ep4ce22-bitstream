@@ -63,7 +63,9 @@ python3 tools/route_solve.py          # bit <-> routing hop tags; route_holdout.
 python3 tools/lim_decode.py           # LUT-input mux codes, LAB-relative; lim_holdout.py checks it
 J=3 N=400 python3 tools/route_sparse.py && python3 tools/sparse_solve.py   # single-net specimens
 DESIGN=bl2_full python3 tools/blinky_gen.py   # model-only blinky; openFPGALoader -c usb-blaster <rbf>
-python3 tools/pnr/pnr.py design.v NAME [--pins NAME.pins]   # open flow: Verilog -> work/pnr_NAME_*.rbf
+python3 tools/pnr/pnr.py design.v NAME [--pins NAME.pins]   # open flow step 1: Verilog -> design directory work/NAME/
+python3 tools/pnr/emit.py NAME        # open flow step 2: -> work/NAME_open.rbf (load THIS file; adds the carry-in bits,
+                                      #   work/NAME/top.rbf is only the empty base image and NAME_model_only.rbf lacks the carry-ins)
 ```
 
 Builds go to `work/` (not tracked). Results are written to `fuzz/*.json`.
