@@ -1227,7 +1227,7 @@ LAB_X40_Y31.LE6.LUT.PERM[7:0] = 8'b01001011
 LAB_X40_Y31.LE6.CIN.CHAIN
 # --- LE configuration: USED, OSEL, registered LEs (FFPAIR, FF.D, CTRL ports) ---
 # OSEL.SECOND_PATH<p>: combinational LE output into the LE_BUFFER path p (C2BUF bit, frame +8; p = LE_BUFFER index - N). A registered LE has no OSEL feature (bit clear = registered).
-# OSEL.DIRECT_LINE (OUTSEL bit, frame +9, direct local line) is not emitted: no LE of our flow drives a local line.
+# OSEL.DIRECT_LINE (OUTSEL bit, frame +9): combinational LE whose direct line feeds a LOCAL_LINE -> LE input hop. LE<N>.FEEDBACK (frame -1, beside USED): register feeds its own LUT over the hard-wired path into DATAC. Neither is used by our flow today (own feedback goes over LE_BUFFER + LOCAL_INTERCONNECT, bit clear).
 # FFPAIR: register packed with the LUT of the same LE; FF.D.LUT: register D = LUT output (sdata/asdata not used).
 # CTRL.ACLR / CTRL.SCLR: per-LE enable bit of the LAB-wide signal; CTRL.ENA: marker only (clock enable is a LAB-wide bit pair).
 # Power-up level of every register is 0: no CRAM bit exists (init 1 is realised by logic inversion), so no POWERUP feature is emitted.
