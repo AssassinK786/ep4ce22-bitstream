@@ -34,7 +34,7 @@ Status: **decoded** = bits known and verified on hardware or against finished Qu
 | 24 | `PLL4.LF_R[4:0]`, `PLL4.CFG_CONST<k>` | Loop filter resistor code (binary); constant configuration bits (charge pump, LF C, K, VCO range) never varied | 5 / constants | partial | `PLL4.LF_R[4:0]` |
 | 25 | `PLL4.INCLK0.PIN_<pad>` | PLL input pin select | few | partial (low confidence) | `PLL4.INCLK0.PIN_R8` |
 | 26 | `IO.<PIN>.OUT_INVERT` | Output inversion per pin | 1 | decoded (per-pin table) | `IO.PIN_C11.OUT_INVERT` |
-| 27 | `IO.<PIN>.OE`, `.STANDARD.<std>`, `.DRIVE.<mA>`, `.PULLUP`, `.REG_IN`, `.REG_OUT` | Output enable, I/O standard, drive strength, pull-up, input / output register | - | placeholder (names only, no bits) | `IO.PIN_C11.DRIVE.8` |
+| 27 | `IO.<PIN>.OE`, `.STANDARD.<std>` (std name must not start with a digit, e.g. `LVTTL`), `.DRIVE.MA<mA>`, `.PULLUP`, `.REG_IN`, `.REG_OUT` | Output enable, I/O standard, drive strength, pull-up, input / output register | - | placeholder (names only, no bits) | `IO.PIN_C11.DRIVE.8` |
 | 28 | `OUTPATH.<PIN>_LINE<l>` | Alias for the block-input-mux select of one output pin (c10lp name); equal to the row 7 pip | 2-5 | decoded (alias) | `OUTPATH.D5_LINE3` |
 | 29 | `RAW.SET_F<f>_B<b>_P<p>` | Raw CRAM bit: frame, byte, bit; our triples (frame:byte:bit) map onto these (bit index base to be checked before use) | 1 | decoded (as a notation) | `RAW.SET_F108_B101_P7` |
 

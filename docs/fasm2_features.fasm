@@ -1,0 +1,123 @@
+# FASM v2 feature examples, EP4CE22 side (own flow)
+# Companion to fasm2_names_ep4ce22.md (same row numbers). One or more concrete lines per feature family,
+# readable by the standard `fasm` Python parser. Each family has a comment: row, family, status.
+# Status: decoded = bits known and checked on hardware or against finished Quartus designs;
+#         partial = some instances or part of the bits known; placeholder = name reserved, no bits yet.
+# Wire instances marked REAL exist in our routing graph (and rows 1-3, 7-9 also in a board-passing routed design,
+# see fasm2_example_echo.fasm). Everything marked ILLUSTRATIVE only shows the name format; values are not meaningful.
+# Coordinates are Quartus coordinates; N is 0 in every routing wire name.
+
+# Row 1: pip into a LOCAL_INTERCONNECT wire (C4 source). Status: decoded. REAL
+LOCAL_INTERCONNECT_X40_Y32_N0_I2.C4_X40_Y29_N0_I18
+LOCAL_INTERCONNECT_X41_Y31_N0_I13.C4_X41_Y29_N0_I22
+
+# Row 2: pip into a C4 wire. Status: decoded. REAL
+C4_X40_Y29_N0_I18.LE_BUFFER_X41_Y33_N0_I16
+C4_X1_Y2_N0_I0.C4_X1_Y0_N0_I10
+
+# Row 3: pip into an R4 wire. Status: decoded. REAL
+R4_X41_Y33_N0_I14.LE_BUFFER_X41_Y33_N0_I16
+R4_X1_Y1_N0_I0.C4_X0_Y1_N0_I13
+
+# Row 4: pip into a C16 wire. Status: partial (86 % of pips coded). REAL graph pips
+C16_X1_Y2_N0_I0.C4_X1_Y1_N0_I22
+C16_X1_Y2_N0_I0.R4_X0_Y1_N0_I7
+
+# Row 5: pip into an R24 wire. Status: partial (95 % of pips coded). REAL graph pips
+R24_X1_Y1_N0_I0.C4_X24_Y0_N0_I5
+R24_X1_Y1_N0_I0.C4_X24_Y1_N0_I16
+
+# Row 6: pip into a LAB control mux. Status: decoded as pips; ENA/ACLR/SCLR/SLOAD role per index not named. REAL
+LAB_CONTROL_MUX_X40_Y30_N0_I2.LOCAL_INTERCONNECT_X40_Y30_N0_I0
+LAB_CONTROL_MUX_X39_Y29_N0_I2.LOCAL_INTERCONNECT_X39_Y29_N0_I4
+
+# Row 7: I/O output path, local interconnect into the I/O block input mux. Status: decoded. REAL
+BLOCK_INPUT_MUX_X38_Y34_N0_I5.LOCAL_INTERCONNECT_X38_Y34_N0_I0
+BLOCK_INPUT_MUX_X39_Y34_N0_I0.LOCAL_INTERCONNECT_X39_Y34_N0_I9
+
+# Row 8: I/O input path, pad data into the fabric. Status: decoded. REAL
+C16_X51_Y29_N0_I1.IO_DATAIN_X51_Y34_N0_I0
+
+# Row 9: LE input select (LE<N> = Quartus N). Status: decoded. REAL
+LAB_X40_Y32.LE8.DATAA.LOCAL_INTERCONNECT_X40_Y32_N0_I2
+LAB_X6_Y9.LE6.DATAC.LOCAL_INTERCONNECT_X6_Y9_N0_I26
+
+# Rows 10-11: LUT truth table and input permutation (natural mode: INIT = our mask, PERM = 8'b01001011).
+# Status: decoded (logical value; CRAM bit order of the 16 bits not compared with the c10lp layout). REAL values from a routed design
+LAB_X37_Y28.LE12.LUT.INIT[15:0] = 16'h5555
+LAB_X37_Y28.LE12.LUT.PERM[7:0] = 8'b01001011
+# identity mode of the same kind of LE: PERM = 8'b11100100 (INIT re-indexed). ILLUSTRATIVE
+LAB_X5_Y7.LE2.LUT.INIT[15:0] = 16'h0F0F
+LAB_X5_Y7.LE2.LUT.PERM[7:0] = 8'b11100100
+
+# Row 12: LE output select. Status: partial. ILLUSTRATIVE
+LAB_X5_Y7.LE2.OSEL.DIRECT_LINE
+LAB_X5_Y7.LE3.OSEL.SECOND_PATH0
+
+# Row 13: LE in use. Status: decoded. ILLUSTRATIVE
+LAB_X5_Y7.LE2.USED
+
+# Row 14: register packed with the LUT of the same LE. Status: decoded. ILLUSTRATIVE
+LAB_X5_Y7.LE2.FFPAIR
+
+# Row 15: LE-level control port enables. Status: placeholder. ILLUSTRATIVE
+LAB_X5_Y7.LE2.CTRL.ACLR
+
+# Row 16: LAB clock source (row clock line select). Status: decoded for the LAB clock hop, names proposed. ILLUSTRATIVE
+LAB_X5_Y7.CLK0.ROW_CLK_LINE3
+LAB_X5_Y7.CLKDIRECT
+
+# Row 17: LAB control signals. Status: partial (muxes known, signal roles not mapped per index). ILLUSTRATIVE
+LAB_X5_Y7.CTRL.ACLR0.LOCAL_INTERCONNECT_X5_Y7_N0_I4
+LAB_X5_Y7.CTRL.ENA0.LOCAL_INTERCONNECT_X5_Y7_N0_I9
+
+# Row 18: global clock control input select. Status: partial (lines 18 and 19: pad and PLL output sources). Names real, no bits listed
+CLOCK.GCLK18.SEL.PIN_R8
+CLOCK.GCLK19.SEL.PLL4_C0
+
+# Row 19: global clock enable. Status: partial
+CLOCK.GCLK18.ENABLE
+
+# Row 20: spine segment of a global line. Status: decoded
+CLOCK.SPINE_X13_Y17.GCLK18
+
+# Row 21: row clock enable of a global line. Status: decoded
+CLOCK.ROW_X13_Y17.GCLK18
+
+# Row 22: PLL counters. Status: partial (fields decoded). Values are PLACEHOLDERS (zero), not a configuration
+PLL4.N.LOW[7:0] = 8'h00
+PLL4.N.HIGH[7:0] = 8'h00
+PLL4.C0.LOW[7:0] = 8'h00
+PLL4.C0.HIGH[7:0] = 8'h00
+PLL4.C0.ODD
+PLL4.C0.BYPASS
+
+# Row 23: PLL mode, feedback, self reset. Status: partial (feedback low confidence). Names only
+PLL4.MODE.NO_COMP
+PLL4.FEEDBACK.C0
+PLL4.SELF_RESET_ON_LOSS_LOCK
+
+# Row 24: PLL loop filter and constants. Status: partial. PLACEHOLDER value
+PLL4.LF_R[4:0] = 5'b00000
+PLL4.CFG_CONST0
+
+# Row 25: PLL input pin select. Status: partial (low confidence)
+PLL4.INCLK0.PIN_R8
+
+# Row 26: output inversion per pin. Status: decoded (per-pin table)
+IO.PIN_C11.OUT_INVERT
+
+# Row 27: I/O pin options. Status: placeholder (names only, no bits)
+# (a FASM feature part cannot start with a digit: drive is written DRIVE.MA8, not DRIVE.8; standards need a letter first)
+IO.PIN_C11.OE
+IO.PIN_C11.STANDARD.LVTTL
+IO.PIN_C11.DRIVE.MA8
+IO.PIN_C11.PULLUP
+IO.PIN_C11.REG_IN
+IO.PIN_C11.REG_OUT
+
+# Row 28: alias of the block-input-mux select of one output pin (c10lp name). Status: decoded (alias). ILLUSTRATIVE
+OUTPATH.D5_LINE3
+
+# Row 29: raw CRAM bit notation (frame, byte, bit). Status: decoded as a notation. ILLUSTRATIVE
+RAW.SET_F108_B101_P7
