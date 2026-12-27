@@ -16,7 +16,7 @@ Reach of this prototype (what is decoded today):
     a hop is used only if both its line code (li_struct) and its LUT-input code (lim_codes_ll) exist.
 usage: python3 tools/pnr/pnr.py design.v NAME [--labs 38,30:38,31:38,32] [--seed N]
 """
-import os, re, sys, json, math, random, shutil, subprocess, collections, itertools, tempfile, time
+import os, re, sys, json, math, zlib, random, shutil, subprocess, collections, itertools, tempfile, time
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, R + "/tools")
@@ -149,7 +149,10 @@ def add_io(ports, luts, dffs, pins, absorb=True):
             sys.exit(f"pnr: pin {pin} has no decoded path (run tools/pnr/io_probe.py {pin})")
         direction, bits = ports[pname]
         net = bits[bit]
-        if direction == "output" and net in INV_OUT and absorb and os.path.exists(R + "/fuzz/io_out_invert.json"):
+        _inv_tab = json.load(open(R + "/fuzz/io_out_invert.json")) if os.path.exists(R + "/fuzz/io_out_invert.json") else {}
+        if direction == "output" and net in INV_OUT:
+            print(f"pnr: note: output {pname}[{bit}] (pin {pin}) is driven by a power-up-high register (init 1) -> " + ("I/O-cell output inversion" if pin in _inv_tab else "no measured output-inversion bit for this pin, using an inverting output register (+1 cycle)"))
+        if direction == "output" and net in INV_OUT and absorb and pin in _inv_tab:
             own = [f for f in dffs if f["q"] == INV_OUT[net] and f["name"] not in fixed and f["name"] not in USER_PLACED]
             if own:                                 # stored (inverted) register at the slot, pin inverts it back
                 fixed[own[0]["name"]] = tuple(IO_SLOT[pin])
@@ -240,16 +243,42 @@ def alu_chain(name, c, m):
                 used.update(b for b in v if not isinstance(b, str))
     for pp in m["ports"].values():
         used.update(b for b in pp["bits"] if not isinstance(b, str))
-    for o in ("X", "CO"):
-        if any(used[b] > 1 for b in c["connections"][o] if not isinstance(b, str)):
-            sys.exit(f"pnr: {name}: $alu {o} output is used (only Y is supported)")
+    if any(used[b] > 1 for b in c["connections"]["X"] if not isinstance(b, str)):
+        sys.exit(f"pnr: {name}: $alu X output is used (only Y and the top carry-out are supported)")
+    COs = c["connections"]["CO"]
+    co_used = [k for k, b in enumerate(COs) if not isinstance(b, str) and used[b] > 1]
+    mid_co = [k for k in co_used if k != W - 1]      # carry-out of a lower bit (signed compare): a second, shorter chain
+    co_used = [k for k in co_used if k == W - 1]
     ext = lambda v, wid, sgn, i: v[i] if i < wid else (v[wid - 1] if sgn else "0")
     A, B = c["connections"]["A"], c["connections"]["B"]
     ci, bi = c["connections"]["CI"][0], c["connections"]["BI"][0]
-    if not isinstance(ci, str) or not isinstance(bi, str):
-        sys.exit(f"pnr: {name}: non-constant CI/BI not supported")
     out = []
     bits = [(ext(A, P["A_WIDTH"], P["A_SIGNED"], i), ext(B, P["B_WIDTH"], P["B_SIGNED"], i)) for i in range(W)]
+    allnets = [b for cc in m["cells"].values() for v in cc["connections"].values() for b in v if not isinstance(b, str)]
+    nxt = [max(allnets + [0]) + 1000 + (zlib.crc32(name.encode()) & 0xffff) * 100]
+    def newnet():
+        nxt[0] += 1
+        return nxt[0]
+    bi_net = None
+    if not isinstance(bi, str):                      # non-constant BI: b' = b ^ BI in a plain LUT per bit (no third operand port)
+        bi_net = bi
+        nb = []
+        for i, (a_, b_) in enumerate(bits):
+            y = newnet()
+            if isinstance(b_, str):
+                out.append({"name": f"{name}_bx{i}", "ins": [bi], "out": y, "init": [int(b_), 1 - int(b_)]})
+            else:
+                out.append({"name": f"{name}_bx{i}", "ins": [b_, bi], "out": y, "init": [0, 1, 1, 0]})
+            nb.append((a_, y))
+        bits = nb
+        bi = "0"
+    pre = None
+    if not isinstance(ci, str):                      # non-constant CI: a leading LE (a = CI, b = 1, cin 0) puts CI on the carry line
+        pre = {"name": f"{name}_ci", "ins": [ci], "out": newnet(), "init": None,
+               "arith": {"chain": name, "i": 0, "a": ci, "b": "1", "bi": 0, "n": W + 1, "ci": 0, "cnet": None}}
+        out.append(pre)
+        ci = "0"
+    off = 1 if pre else 0
     start, first_cin = 0, int(ci)
     a0, b0 = bits[0]
     # Like Quartus: when bit 0 has a constant operand, it is a plain LE and the chain starts at bit 1
@@ -278,9 +307,26 @@ def alu_chain(name, c, m):
             ins.append(first_cin[1])
         ins = list(dict.fromkeys(ins))
         out.append({"name": f"{name}_b{i}", "ins": ins, "out": c["connections"]["Y"][i], "init": None,
-                    "arith": {"chain": name, "i": i - start, "a": a, "b": b, "bi": int(bi), "n": W - start,
+                    "arith": {"chain": name, "i": i - start + off, "a": a, "b": b, "bi": int(bi), "n": W - start + off + (1 if co_used else 0),
                               "ci": first_cin if i == start and not isinstance(first_cin, tuple) else 0,
                               "cnet": list(first_cin[1:]) if i == start and isinstance(first_cin, tuple) else None}})
+    if co_used:                                      # top carry-out = sum bit of one more LE with a = b = 0
+        ii = W - start + off
+        out.append({"name": f"{name}_co", "ins": [], "out": COs[W - 1], "init": None,
+                    "arith": {"chain": name, "i": ii, "a": "0", "b": "0", "bi": 0, "n": ii + 1, "ci": 0, "cnet": None}})
+    for k in mid_co:
+        sub = {"parameters": dict(c["parameters"]), "connections": dict(c["connections"]), "type": c["type"]}
+        sub["parameters"]["Y_WIDTH"] = format(k + 1, "032b")
+        sub["connections"]["Y"] = [newnet() for _ in range(k + 1)]
+        sub["connections"]["X"] = ["0"] * (k + 1)
+        sub["connections"]["CO"] = ["0"] * k + [COs[k]]
+        for kk in ("A", "B"):
+            sub["connections"][kk] = sub["connections"][kk][:k + 1]
+            sub["parameters"][kk + "_WIDTH"] = format(len(sub["connections"][kk]), "032b")
+        out.extend(alu_chain(f"{name}_c{k}", sub, m))
+    if pre:
+        for e in out:
+            if e.get("arith"): e["arith"]["n"] = W + off + (1 if co_used else 0)
     return out
 
 
