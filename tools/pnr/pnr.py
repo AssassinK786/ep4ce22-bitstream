@@ -365,10 +365,28 @@ def push_back(ports, luts, dffs):
     fanout = collections.Counter(n_ for l in luts for n_ in l["ins"])
     fanout.update(f["d"] for f in dffs)
     outnets = {b for (dirn, bits) in ports.values() if dirn == "output" for b in bits}
+    ints = [n_ for l in luts for n_ in l["ins"] + [l["out"]] if isinstance(n_, int)] + [x for f in dffs for x in (f["d"], f["q"]) if isinstance(x, int)]
+    nid = [max(ints + [0]) + 500000]
     for f in [f for f in dffs if f.get("init1")]:
         q, qs = f["q"], f"{f['name']}_qn"          # qs: the stored (inverted) value
         f["q"] = qs; f["q_orig"] = q
-        for l in luts:                              # readers: invert that input in the LUT
+        qi = None                                   # shared inverter for arithmetic readers (no LUT table to fold into)
+        for l in list(luts):                        # readers: invert that input in the LUT
+            if q not in l["ins"]:
+                continue
+            if l["init"] is None:                   # arithmetic LE: read ~qs through an inverting LUT
+                if qi is None:
+                    nid[0] += 1                     # arithmetic fields treat strings as constants: use a fresh integer net
+                    qi = {"name": f"{f['name']}_qinv", "ins": [qs], "out": nid[0], "init": [1, 0]}
+                    luts.append(qi)
+                l["ins"] = [qi["out"] if n_ == q else n_ for n_ in l["ins"]]
+                ar = l.get("arith") or {}
+                for k in ("a", "b"):
+                    if ar.get(k) == q:
+                        ar[k] = qi["out"]
+                if ar.get("cnet") and ar["cnet"][0] == q:
+                    ar["cnet"] = [qi["out"]] + list(ar["cnet"][1:])
+                continue
             for j, n_ in enumerate(l["ins"]):
                 if n_ == q:
                     l["ins"][j] = qs
@@ -380,7 +398,7 @@ def push_back(ports, luts, dffs):
         d = f["d"]                                  # D side: store ~D
         if d == q:                                  # x <= x (holds): stored value holds too
             f["d"] = qs
-        elif d in by_out and fanout[d] == 1:
+        elif d in by_out and fanout[d] == 1 and by_out[d]["init"] is not None:
             by_out[d]["init"] = [1 - v for v in by_out[d]["init"]]
         else:
             nl = {"name": f"{f['name']}_dinv", "ins": [d], "out": f"{f['name']}_dinvw", "init": [1, 0]}
